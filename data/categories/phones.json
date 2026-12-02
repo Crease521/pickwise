@@ -1103,6 +1103,521 @@
       ],
       "confidence": "medium",
       "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "redmi-k90",
+      "name": "REDMI K90",
+      "brand": "小米",
+      "price": 2617,
+      "priceNote": "12GB+256GB 京东券后价",
+      "released": "2025-10",
+      "scores": {
+        "performance": 91,
+        "camera": 78,
+        "battery": 95,
+        "display": 89,
+        "build": 82,
+        "portability": 66,
+        "system": 80
+      },
+      "features": [
+        "ip68",
+        "nfc"
+      ],
+      "fitFor": "两千多要旗舰芯和大电池，次要拍照",
+      "notFor": "常拍远景、需要长焦防抖的人",
+      "pros": [
+        "7100mAh 配 100W，重度用一天还有富余",
+        "这个价位给到 2.5 倍长焦、超声波指纹和 IP68，外围比同价位齐"
+      ],
+      "cons": [
+        "2.5 倍长焦没有光学防抖，夜景和远摄容易糊",
+        "206g 偏重，长时间单手握持压手"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.59 英寸 1.5K 120Hz"
+        },
+        {
+          "label": "重量",
+          "value": "206g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "7100mAh / 100W"
+        },
+        {
+          "label": "芯片",
+          "value": "骁龙 8 至尊版"
+        }
+      ],
+      "sources": [
+        {
+          "label": "京东选购指南",
+          "url": "https://dir.jd.com/guide/jd-geo-guide-hong-mi-qian-yuan-shou-ji-v1"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "honor-x70",
+      "name": "荣耀 X70",
+      "brand": "荣耀",
+      "price": 1649,
+      "priceNote": "8GB+128GB 京东在售价",
+      "released": "2025-07",
+      "scores": {
+        "performance": 70,
+        "camera": 66,
+        "battery": 97,
+        "display": 79,
+        "build": 78,
+        "portability": 76,
+        "system": 82
+      },
+      "features": [
+        "ip68"
+      ],
+      "fitFor": "预算一千五上下，最看重续航和耐用",
+      "notFor": "要打大型游戏或需要多摄的人",
+      "pros": [
+        "8300mAh 实测视频播放约 45 小时，中度用两天一充",
+        "IP69K 满级防水加 2.5 米十面抗摔，同价位防护规格最高"
+      ],
+      "cons": [
+        "骁龙 6 Gen4 性能偏弱，重载游戏要降画质",
+        "只有一颗主摄，前置仅 800 万，影像上限低"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.79 英寸 1080P+ 120Hz"
+        },
+        {
+          "label": "重量",
+          "value": "199g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "8300mAh / 80W"
+        },
+        {
+          "label": "芯片",
+          "value": "骁龙 6 Gen4"
+        }
+      ],
+      "sources": [
+        {
+          "label": "中关村在线",
+          "url": "https://wap.zol.com.cn/2133/2132773/index.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "oneplus-ace6",
+      "name": "一加 Ace 6",
+      "brand": "一加",
+      "price": 2525,
+      "priceNote": "12GB+256GB 京东券后价",
+      "released": "2025-10",
+      "scores": {
+        "performance": 93,
+        "camera": 74,
+        "battery": 96,
+        "display": 88,
+        "build": 80,
+        "portability": 64,
+        "system": 82
+      },
+      "features": [
+        "nfc"
+      ],
+      "fitFor": "主要用来打游戏，预算两千五左右",
+      "notFor": "要长焦拍照、或在意外观质感的人",
+      "pros": [
+        "165Hz 直屏配骁龙 8 至尊版，实测某 FPS 手游三小时平均 164.5 帧",
+        "7800mAh + 120W，16 分钟充到一半，旁路供电边充边玩不烫手"
+      ],
+      "cons": [
+        "213g 横握打游戏时间长了坠手",
+        "只有主摄加 800 万超广角，没有长焦，影像明显偏弱"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.83 英寸 1.5K 165Hz"
+        },
+        {
+          "label": "重量",
+          "value": "213g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "7800mAh / 120W"
+        },
+        {
+          "label": "芯片",
+          "value": "骁龙 8 至尊版"
+        }
+      ],
+      "sources": [
+        {
+          "label": "一加官网",
+          "url": "https://www.oneplus.com/cn/ace-6"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "vivo-y500",
+      "name": "vivo Y500",
+      "brand": "vivo",
+      "price": 1994,
+      "priceNote": "12GB+256GB 京东在售价",
+      "released": "2025-09",
+      "scores": {
+        "performance": 66,
+        "camera": 62,
+        "battery": 96,
+        "display": 76,
+        "build": 74,
+        "portability": 64,
+        "system": 82
+      },
+      "features": [
+        "ip68",
+        "nfc"
+      ],
+      "fitFor": "外勤、跑工地或给长辈，要大电池抗摔",
+      "notFor": "玩游戏、或对拍照有要求的人",
+      "pros": [
+        "8200mAh，中度使用两天一充",
+        "IP69+/IP68 防水加五星抗摔，700% 大音量，外勤场景实用"
+      ],
+      "cons": [
+        "天玑 7300 性能有限，半小时高负载就发热掉帧",
+        "副摄是 200 万凑数，前置 800 万画质一般，213g 偏厚"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.77 英寸 1080P 120Hz"
+        },
+        {
+          "label": "重量",
+          "value": "213g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "8200mAh / 90W"
+        },
+        {
+          "label": "芯片",
+          "value": "天玑 7300"
+        }
+      ],
+      "sources": [
+        {
+          "label": "中关村在线",
+          "url": "https://wap.zol.com.cn/2140/2139352/index.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "realme-gt8",
+      "name": "真我 GT8",
+      "brand": "真我",
+      "price": 2895,
+      "priceNote": "12GB+256GB 京东自营",
+      "released": "2025-10",
+      "scores": {
+        "performance": 93,
+        "camera": 86,
+        "battery": 93,
+        "display": 93,
+        "build": 80,
+        "portability": 62,
+        "system": 76
+      },
+      "features": [
+        "nfc"
+      ],
+      "fitFor": "三千以内想要 2K 屏和潜望长焦",
+      "notFor": "在意系统干净度、或介意重量的人",
+      "pros": [
+        "3000 元档少见的 2K 144Hz 直屏加 5000 万潜望长焦",
+        "7000mAh + 100W，骁龙 8 至尊版配独显芯片，高帧游戏和续航兼顾"
+      ],
+      "cons": [
+        "214g 偏重，加壳后长时间单手握持坠手",
+        "realme UI 资讯推送多，需要手动关；长焦夜景只算够用"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.79 英寸 2K 144Hz"
+        },
+        {
+          "label": "重量",
+          "value": "214g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "7000mAh / 100W"
+        },
+        {
+          "label": "影像",
+          "value": "主摄 + 潜望长焦"
+        }
+      ],
+      "sources": [
+        {
+          "label": "太平洋电脑网",
+          "url": "https://g.pconline.com.cn/x/2181/21811299.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "oneplus-15",
+      "name": "一加 15",
+      "brand": "一加",
+      "price": 4499,
+      "priceNote": "12GB+256GB 官方价（国补后约 3,909）",
+      "released": "2025-10",
+      "scores": {
+        "performance": 96,
+        "camera": 84,
+        "battery": 95,
+        "display": 92,
+        "build": 88,
+        "portability": 66,
+        "system": 84
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
+      "fitFor": "要旗舰性能和大电池，主要用来打游戏看片",
+      "notFor": "以拍照为主、追求远摄画质的人",
+      "pros": [
+        "7300mAh + 120W，重度用一天以上不用惦记充电",
+        "165Hz 直屏配 Gen5 与冰河散热，大型游戏帧率和温控口碑好"
+      ],
+      "cons": [
+        "长焦只有 3.5 倍且算法一般，远摄和夜拍不够看",
+        "211-215g 偏重，少数首批用户反馈首次充电发热"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.78 英寸 1.5K 165Hz"
+        },
+        {
+          "label": "重量",
+          "value": "211g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "7300mAh / 120W + 50W 无线"
+        },
+        {
+          "label": "芯片",
+          "value": "第五代骁龙 8 至尊版"
+        }
+      ],
+      "sources": [
+        {
+          "label": "中关村在线",
+          "url": "https://wap.zol.com.cn/2146/2145479/index.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "honor-magic8",
+      "name": "荣耀 Magic8",
+      "brand": "荣耀",
+      "price": 4199,
+      "priceNote": "12GB+256GB 官方渠道报价",
+      "released": "2025-10",
+      "scores": {
+        "performance": 96,
+        "camera": 87,
+        "battery": 94,
+        "display": 91,
+        "build": 89,
+        "portability": 72,
+        "system": 88
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
+      "fitFor": "要轻薄、长续航、又要能拍远景的主力机",
+      "notFor": "需要 3D 人脸识别、或追求极致快充的人",
+      "pros": [
+        "205g 直屏机身里塞了 7000mAh，还能保留 3 倍潜望",
+        "实测重度用 1.5 天，两天一充是评价里最高频的好评"
+      ],
+      "cons": [
+        "90W 有线比 Pro 的 120W 慢一截，着急出门时差别明显",
+        "没有 3D 人脸，只有超声波指纹；3 倍长焦底小于 Pro"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.58 英寸 1.5K 120Hz"
+        },
+        {
+          "label": "重量",
+          "value": "205g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "7000mAh / 90W + 80W 无线"
+        },
+        {
+          "label": "影像",
+          "value": "6400 万 3 倍潜望"
+        }
+      ],
+      "sources": [
+        {
+          "label": "中关村在线",
+          "url": "https://wap.zol.com.cn/2145/2144212/index.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "huawei-mate80",
+      "name": "华为 Mate 80",
+      "brand": "华为",
+      "price": 4449,
+      "priceNote": "12GB+256GB 京东活动价（国补后约 3,949）",
+      "released": "2025-11",
+      "scores": {
+        "performance": 80,
+        "camera": 94,
+        "battery": 84,
+        "display": 89,
+        "build": 93,
+        "portability": 68,
+        "system": 91
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "satellite",
+        "nfc"
+      ],
+      "fitFor": "商务出差、看重信号和卫星消息、拍照要还原真实",
+      "notFor": "重度手游玩家、或要一整天重度续航的人",
+      "pros": [
+        "5.5 倍潜望长焦是这个价位少见的光学焦段，红枫影像直出可用",
+        "3D 人脸加侧边指纹，解锁几乎无感；50W 无线充得快"
+      ],
+      "cons": [
+        "麒麟 9020 只够日常，原神高画质会掉帧发热",
+        "5750mAh 低于同价位 7000mAh 机型，高强度用下午就得充电"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.75 英寸 1.5K 120Hz"
+        },
+        {
+          "label": "重量",
+          "value": "217g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "5750mAh / 66W + 50W 无线"
+        },
+        {
+          "label": "影像",
+          "value": "5000 万可变光圈 + 5.5 倍潜望"
+        }
+      ],
+      "sources": [
+        {
+          "label": "京东选购指南",
+          "url": "https://dir.jd.com/guide/jd-geo-guide-hua-wei-mate80-xi-lie-v1"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "iphone-17",
+      "name": "iPhone 17",
+      "brand": "苹果",
+      "price": 5799,
+      "priceNote": "256GB 京东自营（国补加换新最低约 4,799）",
+      "released": "2025-09",
+      "scores": {
+        "performance": 94,
+        "camera": 88,
+        "battery": 76,
+        "display": 92,
+        "build": 94,
+        "portability": 96,
+        "system": 96
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
+      "fitFor": "用苹果生态、要一台能用五六年的主力机",
+      "notFor": "要拍远景、或不能忍受慢充的人",
+      "pros": [
+        "标准版首次给了 120Hz 自适应刷新，起步存储升到 256GB 且价格没涨",
+        "A19 能效出色，官方视频续航 30 小时，177g 机身轻"
+      ],
+      "cons": [
+        "没有独立长焦，2 倍变焦是主摄裁切，远摄吃亏",
+        "40W 有线偏慢、3692mAh 电池小，重度用户下午要找充电器"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.3 英寸 120Hz ProMotion"
+        },
+        {
+          "label": "重量",
+          "value": "177g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "3692mAh / 40W"
+        },
+        {
+          "label": "芯片",
+          "value": "A19"
+        }
+      ],
+      "sources": [
+        {
+          "label": "苹果新闻稿",
+          "url": "https://www.apple.com.cn/newsroom/2025/09/apple-debuts-iphone-17"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
     }
   ]
 }

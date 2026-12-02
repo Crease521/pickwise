@@ -22,7 +22,11 @@ const BRAND_BONUS = 4;
  */
 const VALUE_BONUS_CAP = 3;
 /** 结果页最多展示几款 */
-const MAX_RESULTS = 3;
+/**
+ * 展示几款。原先 3 款：库里只有十款时够用，补齐到二十多款之后，
+ * 前三名往往只是同一价位段的三款，用户会觉得"选择面就这么窄"。
+ */
+const MAX_RESULTS = 5;
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 

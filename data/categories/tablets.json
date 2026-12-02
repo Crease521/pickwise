@@ -759,6 +759,227 @@
       ],
       "confidence": "medium",
       "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "matepad-115-2026",
+      "name": "华为 MatePad 11.5 2026",
+      "brand": "华为",
+      "price": 2099,
+      "priceNote": "8GB+128GB 华为商城（原价 2,599）",
+      "released": "2026-07",
+      "scores": {
+        "performance": 72,
+        "screen": 80,
+        "battery": 92,
+        "portability": 82,
+        "ecosystem": 74,
+        "accessory": 80
+      },
+      "features": [
+        "pencil",
+        "keyboard"
+      ],
+      "fitFor": "上网课、记笔记，预算两千出头",
+      "notFor": "要打大型游戏、或跑桌面级软件的人",
+      "pros": [
+        "515g / 6.1mm 好带，10100mAh 官方视频约 14 小时",
+        "柔光版抗反射口碑好，配华为笔记和多屏协同，网课场景对得上"
+      ],
+      "cons": [
+        "麒麟 T82B 只够日常，大型游戏和专业软件跑不了",
+        "LCD 对比度和亮度有限，少数到手有屏幕划痕的个案"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "11.5 英寸 2.5K 120Hz LCD"
+        },
+        {
+          "label": "重量",
+          "value": "515g"
+        },
+        {
+          "label": "电池",
+          "value": "10100mAh / 40W"
+        },
+        {
+          "label": "芯片",
+          "value": "麒麟 T82B"
+        }
+      ],
+      "sources": [
+        {
+          "label": "华为商城",
+          "url": "https://www.vmall.com/product/10086070683245.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "vivo-pad5-pro",
+      "name": "vivo Pad5 Pro",
+      "brand": "vivo",
+      "price": 2804,
+      "priceNote": "柔光版 8GB+256GB 京东自营",
+      "released": "2025-04",
+      "scores": {
+        "performance": 90,
+        "screen": 90,
+        "battery": 95,
+        "portability": 44,
+        "ecosystem": 60,
+        "accessory": 74
+      },
+      "features": [
+        "pencil",
+        "keyboard"
+      ],
+      "fitFor": "放家里看片、分屏办公，需要大屏和大电池",
+      "notFor": "通勤携带、单手拿着用的人",
+      "pros": [
+        "13 英寸 3.1K 144Hz 配 8 扬声器，追剧和分屏沉浸感突出",
+        "12050mAh 续航扎实，重度用一天还能剩两成"
+      ],
+      "cons": [
+        "637g 加 13 英寸，通勤携带累，单手久握手腕酸",
+        "66W 充满约 1.5 小时，边充边玩发热明显"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "13 英寸 3.1K 144Hz"
+        },
+        {
+          "label": "重量",
+          "value": "637g"
+        },
+        {
+          "label": "电池",
+          "value": "12050mAh / 66W"
+        },
+        {
+          "label": "芯片",
+          "value": "天玑 9400"
+        }
+      ],
+      "sources": [
+        {
+          "label": "vivo 官网",
+          "url": "https://www.vivo.com.cn/vivo/vivopad5pro"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "redmi-pad-2-pro",
+      "name": "REDMI Pad 2 Pro",
+      "brand": "小米",
+      "price": 1899,
+      "priceNote": "8GB+128GB 小米京东自营（页面约 2,069）",
+      "released": "2026-01",
+      "scores": {
+        "performance": 70,
+        "screen": 82,
+        "battery": 94,
+        "portability": 50,
+        "ecosystem": 58,
+        "accessory": 66
+      },
+      "features": [
+        "pencil",
+        "keyboard"
+      ],
+      "fitFor": "一千八左右要大屏给孩子看网课",
+      "notFor": "打大型游戏、或需要经常带走的人",
+      "pros": [
+        "12.1 英寸 2.5K 配 12000mAh，这个价位屏幕和续航给得足",
+        "保留 3.5mm 耳机孔和 2TB 卡扩展，预置 PC 级 WPS"
+      ],
+      "cons": [
+        "骁龙 7s 性能上限低，王者团战会掉帧",
+        "33W 充电偏慢，610g 加 12 英寸手持玩游戏很吃力"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "12.1 英寸 2.5K 120Hz"
+        },
+        {
+          "label": "重量",
+          "value": "610g"
+        },
+        {
+          "label": "电池",
+          "value": "12000mAh / 33W"
+        },
+        {
+          "label": "芯片",
+          "value": "骁龙 7s Gen4"
+        }
+      ],
+      "sources": [
+        {
+          "label": "京东消费决策中心",
+          "url": "https://dir.jd.com/wiki/jd-geo-detail-xiao-mi-redmi-pad-2-pro-v1"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "legion-y700-5",
+      "name": "联想拯救者 Y700 五代",
+      "brand": "联想",
+      "price": 3498,
+      "priceNote": "12GB+256GB 京东自营参考价（首发 3,999）",
+      "released": "2026-03",
+      "scores": {
+        "performance": 94,
+        "screen": 86,
+        "battery": 84,
+        "portability": 92,
+        "ecosystem": 54,
+        "accessory": 62
+      },
+      "features": [],
+      "fitFor": "专门用来打手游，想要小尺寸高性能",
+      "notFor": "要记笔记、当生产力工具的人",
+      "pros": [
+        "8.8 英寸里性能释放最强，165Hz 高刷加 480Hz 触控采样，FPS 跟手",
+        "9000mAh、双 USB-C、旁路充电，重度手游适配好"
+      ],
+      "cons": [
+        "仅 Wi-Fi 版，没有蜂窝版本；800nit 户外亮度一般",
+        "系统杀后台、更新不积极是常见吐槽"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "8.8 英寸 2.5K 165Hz"
+        },
+        {
+          "label": "重量",
+          "value": "360g"
+        },
+        {
+          "label": "电池",
+          "value": "9000mAh / 68W"
+        },
+        {
+          "label": "芯片",
+          "value": "第五代骁龙 8 至尊版"
+        }
+      ],
+      "sources": [
+        {
+          "label": "联想商城",
+          "url": "https://www.lenovo.com.cn/wiki/product-1054304.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
     }
   ]
 }
