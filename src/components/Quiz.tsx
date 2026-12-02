@@ -7,17 +7,19 @@ interface Props {
   category: Category;
   onSubmit: (answers: Answers) => void;
   onBack: () => void;
+  /** 从结果页退回来时带上上次的作答，直接回到最后一步，不用重答一遍 */
+  initial?: Answers | null;
 }
 
 const MAX_PROFILES = 2;
 const MAX_FEATURES = 3;
 
-export function Quiz({ category, onSubmit, onBack }: Props) {
-  const [step, setStep] = useState(0);
-  const [budget, setBudget] = useState(category.budget.default);
-  const [profiles, setProfiles] = useState<string[]>([]);
-  const [features, setFeatures] = useState<string[]>([]);
-  const [brands, setBrands] = useState<string[]>([]);
+export function Quiz({ category, onSubmit, onBack, initial }: Props) {
+  const [step, setStep] = useState(initial ? 2 : 0);
+  const [budget, setBudget] = useState(initial?.budget ?? category.budget.default);
+  const [profiles, setProfiles] = useState<string[]>(initial?.profiles ?? []);
+  const [features, setFeatures] = useState<string[]>(initial?.features ?? []);
+  const [brands, setBrands] = useState<string[]>(initial?.brands ?? []);
 
   const brandList = useMemo(() => brandsOf(category), [category]);
 
@@ -183,6 +185,7 @@ export function Quiz({ category, onSubmit, onBack }: Props) {
         </section>
       )}
 
+      <div className="actions-dock">
       <div className="actions">
         {step > 0 && (
           <button className="btn btn-secondary" onClick={() => setStep(step - 1)}>
@@ -196,6 +199,7 @@ export function Quiz({ category, onSubmit, onBack }: Props) {
         >
           {isLast ? '看推荐结果' : '下一步'}
         </button>
+      </div>
       </div>
       {step === 1 && profiles.length === 0 && (
         <p className="sub" style={{ marginTop: 10 }}>

@@ -385,12 +385,25 @@ input[type='range'] {
   margin: 0 0 12px;
 }
 
+/* 问答页的操作栏吸在底部：手机上主按钮经常落在首屏之外，得下滑才看得见 */
+.actions-dock {
+  position: sticky;
+  bottom: 0;
+  margin-top: 26px;
+  padding: 12px 0 14px;
+  background: linear-gradient(to bottom, rgba(246, 246, 244, 0) 0%, var(--bg) 26%);
+}
+
 /* 底部操作栏 */
 .actions {
   display: flex;
   gap: 10px;
-  margin-top: 32px;
+  margin-top: 18px;
   align-items: center;
+}
+
+.actions-dock .actions {
+  margin-top: 0;
 }
 
 .btn {
