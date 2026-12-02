@@ -51,7 +51,7 @@ Web 与安卓共用一份代码、一份数据。
 ## 快速开始
 
 ```bash
-git clone <你的仓库地址>
+git clone https://github.com/Crease521/pickwise.git
 cd pickwise
 npm install
 npm run dev          # 本地开发，默认 http://localhost:5173
@@ -74,7 +74,7 @@ cd android && ./gradlew assembleRelease   # 签名 APK（侧载）
 cd android && ./gradlew bundleRelease     # 签名 AAB（上架）
 ```
 
-签名密钥、版本号规则、各商店提交要求见 [发布与上架](docs/RELEASE.md)。**密钥库丢失 = 永远无法更新，务必先读那一节。**
+签名密钥、版本号规则与各商店提交要求见 [发布与上架](docs/RELEASE.md)。签名密钥丢失将导致应用永久无法更新。
 
 ---
 
@@ -130,11 +130,11 @@ docs/                数据手册与截图
 
 ---
 
-## 数据现状（重要，别跳过）
+## 数据时效
 
 目前收录的机型评分与价格是**示例数据**，最近校准时间写在每个品类文件的 `dataVersion` 字段里。数据超过 6 个月时，界面会主动提示「价格可能已变化」。
 
-这个提示是刻意保留的：**电子产品推荐工具的信用，建立在「敢承认自己什么时候会过期」上。**
+提示不是缺陷而是设计：**电子产品推荐工具的信用，建立在肯承认数据何时会过期上。**
 
 ---
 

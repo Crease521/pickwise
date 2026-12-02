@@ -1,24 +1,24 @@
 # 发布与上架
 
-## 一、先看这条
+## 一、签名密钥
 
-**`pickwise-release.jks` 丢了，这个 App 就永远无法更新。**
+**签名密钥一旦丢失，应用将永久无法更新。**
 
-应用商店只认签名证书。换一个密钥重新签名，等于发布了一个全新的应用：老用户装不上更新、评分和下载量从零开始，且没有任何补救手段。
+应用商店只认签名证书。换一个密钥重新签名，等于发布了一个全新的应用：老用户装不上更新，评分和下载量从零开始，且没有任何补救手段。
 
-所以：
+因此签名密钥必须满足：
 
-1. 密钥库和口令**不要放在仓库里**（已在 `.gitignore` 中排除）。
-2. 至少备份到两处离线介质：密码管理器 + 一个加密 U 盘/网盘。
-3. 备份包含三样：`pickwise-release.jks`、store 口令、alias（`pickwise`）。
-4. 口令**不要通过聊天工具传递**。
+1. 密钥库和口令**不进入版本库**（已在 `.gitignore` 中排除 `*.jks` 与 `keystore.properties`）。
+2. 至少备份到两处离线介质：密码管理器 + 一个加密 U 盘或离线网盘。
+3. 备份需包含三部分：密钥库文件、store 口令、别名 `pickwise`。
+4. 口令不通过即时通讯工具传递。
 
-本机当前的位置（仓库之外）：
+密钥库存放在仓库之外的任意目录，构建时通过 `android/keystore.properties` 指向它：
 
 ```
-C:\Users\Administrator\.pickwise-secrets\
-├── pickwise-release.jks      # 密钥库，4096 位 RSA，有效期 10000 天
-└── passwords.json            # 口令与别名
+<密钥库目录>/
+├── pickwise-release.jks      # 4096 位 RSA，有效期 10000 天
+└── passwords.json            # 口令与别名（使用口令管理器时可省略）
 ```
 
 证书指纹（用于核对各渠道签名是否一致）：
@@ -27,14 +27,14 @@ C:\Users\Administrator\.pickwise-secrets\
 SHA-256: F5:72:76:E2:E5:24:7D:77:D6:92:7D:44:61:3D:1A:25:7F:6C:37:1C:3B:EC:AC:CB:83:4F:FA:AA:CE:0C:E5:19
 ```
 
-> 已经装了 debug 版的人，必须卸载才能装签名版（签名不同，Android 不允许覆盖）。之后所有版本都用同一个 release 密钥，才能正常升级。
+> debug 签名版与 release 签名版互不兼容，切换时需先卸载。此后所有版本都使用同一个 release 密钥，才能正常覆盖升级。
 
 ## 二、本地出包
 
 签名信息从 `android/keystore.properties` 读取（同样不进仓库）：
 
 ```properties
-storeFile=C:/Users/Administrator/.pickwise-secrets/pickwise-release.jks
+storeFile=<密钥库目录>/pickwise-release.jks
 storePassword=****
 keyAlias=pickwise
 keyPassword=****
