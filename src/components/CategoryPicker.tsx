@@ -43,6 +43,11 @@ export function CategoryPicker({ categories, onPick }: Props) {
       <p className="home-note">
         所有机型由社区人工维护，不含广告和返利链接。推荐结果完全在本地计算，不上传任何作答数据。
         价格会随市场变化，下单前请以电商实时价为准。
+        <br />
+        <a href="./privacy.html" style={{ color: 'var(--accent-ink)' }}>
+          隐私政策
+        </a>
+        ：我们没有服务器保存你的数据，也没有统计和广告 SDK。
       </p>
     </>
   );

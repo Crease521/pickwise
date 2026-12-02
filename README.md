@@ -4,6 +4,7 @@
 
 **在线试用** → <https://crease521.github.io/pickwise/>
 **安卓安装包** → [最新 Release](https://github.com/Crease521/pickwise/releases/latest)：`.apk` 侧载安装，`.aab` 提交应用商店（Android 7.0+，release 签名）
+**隐私政策** → <https://crease521.github.io/pickwise/privacy.html>（不收集任何数据，可对照源码核实）
 
 用问答的方式帮非数码爱好者做购买决策：**预算 → 用途 → 硬性要求 → 给出 3 款推荐**，并且对每一款都说清楚「为什么适合你」和「哪里会踩坑」。
 
