@@ -819,6 +819,290 @@
         "grade": "95 新 12+256",
         "checkedAt": "2026-12"
       }
+    },
+    {
+      "id": "oppo-find-x10",
+      "name": "OPPO Find X10",
+      "brand": "OPPO",
+      "price": 5499,
+      "priceNote": "12GB+256GB 官方价（京东补贴后约 4,674-4,899）",
+      "released": "2026-09",
+      "scores": {
+        "performance": 93,
+        "camera": 95,
+        "battery": 96,
+        "display": 89,
+        "build": 88,
+        "portability": 68,
+        "system": 87
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
+      "fitFor": "要影像旗舰又要长续航，出差多、拍照多的人",
+      "notFor": "在意机身重量、习惯单手持握的人",
+      "pros": [
+        "双 2 亿像素加哈苏调校，65mm 长焦拍人像和远景是这代最集中的好评点",
+        "8000mAh 电池配 80W，通勤加拍照混合用一天还有富余"
+      ],
+      "cons": [
+        "216g 明显偏重，躺着刷手机手腕压力大",
+        "8000mAh 配 80W 从零充满耗时长，重度游戏有卡顿反馈"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.59 英寸 1.5K 120Hz"
+        },
+        {
+          "label": "重量",
+          "value": "216g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "8000mAh / 80W 有线 + 50W 无线"
+        },
+        {
+          "label": "影像",
+          "value": "双 2 亿 + 哈苏"
+        }
+      ],
+      "sources": [
+        {
+          "label": "OPPO 官网参数",
+          "url": "https://www.oppo.com/cn/smartphones/series-find-x/find-x10/specs/"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "oppo-reno17",
+      "name": "OPPO Reno17",
+      "brand": "OPPO",
+      "price": 3599,
+      "priceNote": "8GB+256GB 官方价（国补后约 3,099；12+256 为 3,799）",
+      "released": "2026-11",
+      "scores": {
+        "performance": 76,
+        "camera": 86,
+        "battery": 94,
+        "display": 87,
+        "build": 84,
+        "portability": 72,
+        "system": 86
+      },
+      "features": [
+        "ip68",
+        "nfc"
+      ],
+      "fitFor": "预算三千多，想要真潜望长焦和大电池的人",
+      "notFor": "在意跑分、常玩大型游戏的人",
+      "pros": [
+        "四颗摄像头全 5000 万且带 3.5 倍潜望，同价位少见",
+        "8000mAh 是 Reno 系列史上最大，配 IP66/68/69 防护"
+      ],
+      "cons": [
+        "芯片换成第四代骁龙 7，安兔兔约 101 万，比上代明显退步",
+        "起步只有 8GB 运存，80W 充满约 90 分钟"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.56 英寸 1.5K 120Hz"
+        },
+        {
+          "label": "重量",
+          "value": "206g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "8000mAh / 80W"
+        },
+        {
+          "label": "影像",
+          "value": "四摄 5000 万 + 3.5× 潜望"
+        }
+      ],
+      "sources": [
+        {
+          "label": "OPPO 官网参数",
+          "url": "https://www.oppo.com/cn/smartphones/series-reno/reno17/specs/"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "iqoo-z11",
+      "name": "iQOO Z11",
+      "brand": "iQOO",
+      "price": 1999,
+      "priceNote": "8GB+256GB 官方价（12+256 为 2,299）",
+      "released": "2026-03",
+      "scores": {
+        "performance": 84,
+        "camera": 68,
+        "battery": 97,
+        "display": 88,
+        "build": 74,
+        "portability": 64,
+        "system": 80
+      },
+      "features": [
+        "ip68",
+        "nfc"
+      ],
+      "fitFor": "预算两千、最看重续航和游戏帧率的学生党",
+      "notFor": "需要长焦和超广角拍照的人",
+      "pros": [
+        "9020mAh 配 90W，两天一充在这个价位极少见，实测原神 59.6 帧",
+        "6.83 英寸 1.5K 165Hz 屏，IP68/69、NFC、红外都给齐"
+      ],
+      "cons": [
+        "影像只有主摄加一颗景深，没有超广角和长焦，夜景噪点明显",
+        "塑胶中框质感一般，216.5g 偏重，屏下指纹位置偏低"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.83 英寸 1.5K 165Hz"
+        },
+        {
+          "label": "重量",
+          "value": "216.5g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "9020mAh / 90W"
+        },
+        {
+          "label": "影像",
+          "value": "5000 万单主摄"
+        }
+      ],
+      "sources": [
+        {
+          "label": "中关村在线",
+          "url": "https://wap.zol.com.cn/2162/2161619/index.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "redmi-note15",
+      "name": "REDMI Note 15",
+      "brand": "小米",
+      "price": 1399,
+      "priceNote": "8GB+128GB 京东自营参考价",
+      "released": "2025-08",
+      "scores": {
+        "performance": 68,
+        "camera": 70,
+        "battery": 88,
+        "display": 75,
+        "build": 70,
+        "portability": 90,
+        "system": 78
+      },
+      "features": [],
+      "fitFor": "给长辈换机、或当备用机，预算一千五以内",
+      "notFor": "要刷公交门禁、或需要长焦的人",
+      "pros": [
+        "178g 加 5800mAh，长辈中度使用可两天一充，机身轻不坠手",
+        "6.77 英寸 3200nits OLED 配 300% 大音量双扬，夜里看得清、外放够响"
+      ],
+      "cons": [
+        "不支持 NFC，刷公交门禁得加钱上 Pro",
+        "主摄没有光学防抖，夜景成片率低；骁龙 6 Gen3 只够日常"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.77 英寸 1080P 120Hz"
+        },
+        {
+          "label": "重量",
+          "value": "178g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "5800mAh / 45W"
+        },
+        {
+          "label": "影像",
+          "value": "5000 万主摄（无 OIS）"
+        }
+      ],
+      "sources": [
+        {
+          "label": "京东消费决策中心",
+          "url": "https://dir.jd.com/wiki/jd-geo-detail-redmi-note-15-v1"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "samsung-s26",
+      "name": "三星 Galaxy S26",
+      "brand": "三星",
+      "price": 7799,
+      "priceNote": "12GB+256GB 京东自营参考价（国行仅此容量）",
+      "released": "2026-03",
+      "scores": {
+        "performance": 94,
+        "camera": 86,
+        "battery": 72,
+        "display": 88,
+        "build": 92,
+        "portability": 96,
+        "system": 88
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
+      "fitFor": "只要小屏旗舰、单手操作优先，且不在意充电速度",
+      "notFor": "重度使用、需要大电池和快充的人",
+      "pros": [
+        "167g / 7.2mm 的小屏直屏手感是最大共识，做工与 IP68 防护获好评",
+        "夜景和色彩表现稳定，One UI 系统广告少、可玩性高"
+      ],
+      "cons": [
+        "国行只有 12+256 一个容量档，没有更大存储可选",
+        "4300mAh 配 25W 明显落后同价位，重度使用一天两充"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.3 英寸 FHD+ 120Hz"
+        },
+        {
+          "label": "重量",
+          "value": "167g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "4300mAh / 25W"
+        },
+        {
+          "label": "影像",
+          "value": "5000 万 + 3× 长焦"
+        }
+      ],
+      "sources": [
+        {
+          "label": "三星官网",
+          "url": "https://www.samsung.com.cn/smartphones/galaxy-s/galaxy-s26-white-256gb-sm-s9420zwgchc"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
     }
   ]
 }

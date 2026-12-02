@@ -532,6 +532,233 @@
         "checkedAt": "2026-12",
         "source": "https://dir.jd.com/guide/jd-geo-guide-er-shou-lian-xiang-ping-ban-dian-nao-v1"
       }
+    },
+    {
+      "id": "xiaomi-pad-8",
+      "name": "小米平板 8",
+      "brand": "小米",
+      "price": 2749,
+      "priceNote": "8GB+256GB 京东（第三方约 2,421）",
+      "released": "2025-09",
+      "scores": {
+        "performance": 84,
+        "screen": 88,
+        "battery": 90,
+        "portability": 84,
+        "ecosystem": 66,
+        "accessory": 74
+      },
+      "features": [
+        "pencil",
+        "keyboard"
+      ],
+      "fitFor": "两千多想要大屏高刷看网课、追剧的学生",
+      "notFor": "需要指纹解锁、蜂窝网络或大容量存储的人",
+      "pros": [
+        "11.2 英寸 3.2K 144Hz 屏，文字锐利滑动跟手，无 PWM 调光",
+        "5.75mm / 485g 拿着不压手，9200mAh 日常一天一充"
+      ],
+      "cons": [
+        "没有指纹、不支持存储扩展、无蜂窝与 GPS、机身无 IP 防护",
+        "8+256 属于够用而非富余，多开应用最先吃紧"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "11.2 英寸 3.2K 144Hz LCD"
+        },
+        {
+          "label": "重量",
+          "value": "485g"
+        },
+        {
+          "label": "电池",
+          "value": "9200mAh / 45W"
+        },
+        {
+          "label": "芯片",
+          "value": "骁龙 8s Gen4"
+        }
+      ],
+      "sources": [
+        {
+          "label": "京东消费决策中心",
+          "url": "https://dir.jd.com/wiki/jd-geo-detail-xiao-mi-ping-ban-pad8-v1"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "oppo-pad-4-pro",
+      "name": "OPPO Pad 4 Pro 13.2",
+      "brand": "OPPO",
+      "price": 3599,
+      "priceNote": "12GB+512GB 国补价（常卖 4,299）",
+      "released": "2025-04",
+      "scores": {
+        "performance": 92,
+        "screen": 92,
+        "battery": 96,
+        "portability": 46,
+        "ecosystem": 62,
+        "accessory": 78
+      },
+      "features": [
+        "pencil",
+        "keyboard"
+      ],
+      "fitFor": "放家里当影音和剪辑大屏，不常带出门",
+      "notFor": "通勤携带、躺床上举着用的人",
+      "pros": [
+        "13.2 英寸 3.4K 7:5 大屏配 8 扬声器，看剧看文档的沉浸感是核心加分项",
+        "骁龙 8 至尊版 + 12140mAh，多任务和剪辑掉帧少，续航被反复夸耐用"
+      ],
+      "cons": [
+        "675g 加 13.2 英寸，基本属于固定桌面设备",
+        "不支持 SIM 卡和 SD 扩展，少数评价反映屏幕发灰、触控不跟手"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "13.2 英寸 3.4K 7:5"
+        },
+        {
+          "label": "重量",
+          "value": "675g"
+        },
+        {
+          "label": "电池",
+          "value": "12140mAh"
+        },
+        {
+          "label": "芯片",
+          "value": "骁龙 8 至尊版"
+        }
+      ],
+      "sources": [
+        {
+          "label": "京东消费决策中心",
+          "url": "https://dir.jd.com/wiki/jd-geo-detail-oppo-pad-4-pro-v1"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "honor-pad-10",
+      "name": "荣耀平板 10",
+      "brand": "荣耀",
+      "price": 1899,
+      "priceNote": "8GB+128GB Wi-Fi 荣耀商城到手价",
+      "released": "2025-05",
+      "scores": {
+        "performance": 76,
+        "screen": 84,
+        "battery": 92,
+        "portability": 66,
+        "ecosystem": 58,
+        "accessory": 68
+      },
+      "features": [
+        "pencil",
+        "keyboard"
+      ],
+      "fitFor": "给孩子上网课，看重护眼和时长管控",
+      "notFor": "要打大型游戏、或需要高性能的人",
+      "pros": [
+        "12.1 英寸 2.5K 120Hz 类纸柔光屏，反光少、低蓝光无频闪",
+        "10100mAh 追剧一天不用带充电器，学习空间和家长管控是加分项"
+      ],
+      "cons": [
+        "标称 66W 但评价反映充电偏慢，随附充电器功率对不上",
+        "高负载有卡顿发热，定位是学习影音板；手写笔需另购"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "12.1 英寸 2.5K 120Hz"
+        },
+        {
+          "label": "重量",
+          "value": "525g"
+        },
+        {
+          "label": "电池",
+          "value": "10100mAh / 66W"
+        },
+        {
+          "label": "芯片",
+          "value": "第三代骁龙 7"
+        }
+      ],
+      "sources": [
+        {
+          "label": "荣耀官网",
+          "url": "https://www.honor.com/cn/tablets/honor-pad-10"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "samsung-tab-s11",
+      "name": "三星 Galaxy Tab S11",
+      "brand": "三星",
+      "price": 7499,
+      "priceNote": "12GB+128GB Wi-Fi 官方价（京东常卖约 5,799）",
+      "released": "2025-09",
+      "scores": {
+        "performance": 90,
+        "screen": 93,
+        "battery": 78,
+        "portability": 90,
+        "ecosystem": 72,
+        "accessory": 90
+      },
+      "features": [
+        "pencil",
+        "keyboard",
+        "oled",
+        "desktop_app"
+      ],
+      "fitFor": "要手写笔和桌面模式、当成轻办公设备用的人",
+      "notFor": "追求性价比、或需要长续航的人",
+      "pros": [
+        "5.5mm / 469g 是 11 英寸档最薄最轻的一档，AMOLED 120Hz 观感到位",
+        "标配 S Pen，支持 DeX 桌面模式，是这批里唯一带完整手写生态的"
+      ],
+      "cons": [
+        "国行 12+128 官方 7,499，同价位国产平板能给到 12+512 和万级电池",
+        "8400mAh 是同类里偏小的，大屏高刷下续航余量紧"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "11 英寸 2.5K AMOLED 120Hz"
+        },
+        {
+          "label": "重量",
+          "value": "469g"
+        },
+        {
+          "label": "电池",
+          "value": "8400mAh"
+        },
+        {
+          "label": "芯片",
+          "value": "天玑 9400+"
+        }
+      ],
+      "sources": [
+        {
+          "label": "三星官网",
+          "label2": "",
+          "url": "https://www.samsung.com.cn/tablets/galaxy-tab-s11/buy/"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
     }
   ]
 }
