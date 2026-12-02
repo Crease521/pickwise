@@ -181,6 +181,35 @@ test('相同输入结果稳定（纯函数，无随机）', () => {
   );
 });
 
+test('场景隐含要求会过滤候选，且不会给出空结果', () => {
+  const cat = {
+    id: 't', name: '测试', fallbackProfile: 'gaming', dataVersion: '2026-12',
+    axes: [{ id: 'performance', label: '性能' }],
+    profiles: [{ id: 'gaming', label: '打游戏', weights: { performance: 1 }, requires: ['dgpu'] }],
+    features: [{ id: 'dgpu', label: '独立显卡' }],
+    budget: { min: 0, max: 99999, step: 100, default: 8000, presets: [] },
+    models: [
+      { id: 'light', name: '核显轻薄本', brand: 'X', price: 6000, priceNote: '', released: '2026',
+        scores: { performance: 95 }, features: [], fitFor: '', notFor: '', pros: [], cons: [], specs: [] },
+      { id: 'game', name: '游戏本', brand: 'Y', price: 7000, priceNote: '', released: '2026',
+        scores: { performance: 70 }, features: ['dgpu'], fitFor: '', notFor: '', pros: [], cons: [], specs: [] },
+    ],
+  };
+  const answers = { budget: 8000, profiles: ['gaming'], features: [], brands: [] };
+  const r = recommend(cat, answers);
+
+  // 核显本性能分更高，但"打游戏"必须带独显，所以它不该出现在推荐里
+  assert.deepEqual(r.picked.map((p) => p.model.id), ['game']);
+  assert.equal(r.profileRequirement.applied, true);
+  assert.deepEqual(r.profileRequirement.labels, ['独立显卡']);
+
+  // 预算只够核显本时，放弃这条筛选，让核显本回到结果里，
+  // 而不是返回空列表（否则用户看到的是"什么都没有"，而不是"这个预算没有游戏本"）
+  const poor = recommend(cat, { ...answers, budget: 5500 });
+  assert.equal(poor.profileRequirement.applied, false);
+  assert.deepEqual(poor.picked.map((p) => p.model.id), ['light']);
+});
+
 test('价格时效按机型统计，不按品类一刀切', () => {
   const base = { models: [], axes: [], profiles: [], features: [], dataVersion: '2025-01' };
   const mk = (id, at) => ({ id, name: id, brand: 'B', price: 100, priceNote: '', released: '2026-01',

@@ -13,6 +13,11 @@ export interface Axis {
 
 /** 使用场景画像：决定各评分轴的权重 */
 export interface Profile {
+  /**
+   * 该场景隐含的硬性要求（如"重度游戏"必须带独显）。
+   * 放在数据里而不是写死在引擎里，换品类不用改代码。
+   */
+  requires?: string[];
   id: string;
   label: string;
   /** 小白视角的描述，比如"每天通勤挤地铁，想安静一点" */
@@ -135,9 +140,17 @@ export interface NearMiss {
   gap: number;
 }
 
+export interface ProfileRequirement {
+  /** 命中的要求名称，如 ["独立显卡"] */
+  labels: string[];
+  /** 是否真的用它做了筛选（预算内没有符合机型时会放弃筛选） */
+  applied: boolean;
+}
+
 export interface RecommendResult {
   picked: Recommendation[];
   nearMiss: NearMiss[];
+  profileRequirement?: ProfileRequirement;
   /** 品类内被排除的机型总数，用于"共筛掉 N 款"的说明 */
   screenedOut: number;
   /** 数据版本提示 */

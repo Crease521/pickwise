@@ -24,6 +24,11 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
   const [showCompare, setShowCompare] = useState(false);
 
   const fresh = freshness(category);
+  // 场景名称用于解释"为什么只看某类机型"
+  const profileLabels = answers.profiles
+    .map((id) => category.profiles.find((p) => p.id === id)?.label)
+    .filter(Boolean)
+    .join('、');
   const compareModels = result.picked
     .filter((r) => compareIds.includes(r.model.id))
     .map((r) => r.model);
@@ -48,6 +53,13 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
           从 {category.models.length} 款里筛出 {result.picked.length} 款
           {result.screenedOut > 0 && `，另有 ${result.screenedOut} 款因条件不符被排除`}。
         </p>
+        {result.profileRequirement && (
+          <p className="scene-note">
+            {result.profileRequirement.applied
+              ? `「${profileLabels}」只看${result.profileRequirement.labels.join('、')}的机型。`
+              : `「${profileLabels}」通常需要${result.profileRequirement.labels.join('、')}，但预算内没有符合条件的机型，下面按全部机型排序。`}
+          </p>
+        )}
         {fresh.stale > 0 && (
           <div className="data-note">
             {fresh.fresh > 0

@@ -85,8 +85,9 @@ function check(file, category) {
     if (!(typeof model.price === 'number' && model.price > 0)) {
       at(`机型 ${tag} 的 price 必须是正数`);
     }
-    if (!/^\d{4}-\d{2}$/.test(model.released ?? '')) {
-      at(`机型 ${tag} 的 released 需形如 2024-10`);
+    // 允许只写年份：部分机型上市月份未公开，宁缺月份也不要编一个
+    if (!/^\d{4}(-\d{2})?$/.test(model.released ?? '')) {
+      at(`机型 ${tag} 的 released 需形如 2024-10 或 2024`);
     }
 
     for (const axisId of axisIds) {

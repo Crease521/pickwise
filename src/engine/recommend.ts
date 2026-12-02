@@ -103,19 +103,57 @@ export function recommend(category: Category, answers: Answers): RecommendResult
   const weights = normalizeWeights(category, answers.profiles);
   const budgetCap = answers.budget * (1 + BUDGET_TOLERANCE);
 
-  const qualified: { model: Model; base: number; contributions: Contribution[] }[] = [];
-  const blocked: { model: Model; reason: string }[] = [];
+  /**
+   * 场景隐含要求：例如"重度游戏"必须带独显。
+   * 不满足的机型直接不参与排序——把核显轻薄本排进游戏推荐，
+   * 比"预算内没有游戏本"更伤人。但若预算内一台都不满足，就放弃这条筛选，
+   * 由"差一点入选"告诉用户差在哪，而不是给一个空结果。
+   */
+  const requiredByProfile = [
+    ...new Set(
+      answers.profiles.flatMap(
+        (id) => category.profiles.find((p) => p.id === id)?.requires ?? [],
+      ),
+    ),
+  ];
+  const requirementLabels = requiredByProfile.map(
+    (id) => category.features.find((f) => f.id === id)?.label ?? id,
+  );
 
+  /**
+   * 顺序很重要：先按预算和用户勾选的硬性要求分池，再套场景隐含要求。
+   * 反过来的话，"预算内买不到独显本"会被误判成"已按独显筛选"，
+   * 结果是返回空推荐而不是告诉用户预算不够。
+   */
+  const blocked: { model: Model; reason: string }[] = [];
+  const eligible: Model[] = [];
   for (const model of category.models) {
-    const missing = missingFeatures(category, model, answers.features);
     if (model.price > budgetCap) {
       blocked.push({ model, reason: `超出预算 ¥${Math.round(model.price - answers.budget)}` });
       continue;
     }
+    const missing = missingFeatures(category, model, answers.features);
     if (missing.length > 0) {
       blocked.push({ model, reason: `没有「${missing.join('、')}」` });
       continue;
     }
+    eligible.push(model);
+  }
+
+  let pool = eligible;
+  let profileRequirementApplied = false;
+  if (requiredByProfile.length > 0) {
+    const strict = eligible.filter((m) =>
+      requiredByProfile.every((id) => m.features.includes(id)),
+    );
+    if (strict.length > 0) {
+      pool = strict;
+      profileRequirementApplied = true;
+    }
+  }
+
+  const qualified: { model: Model; base: number; contributions: Contribution[] }[] = [];
+  for (const model of pool) {
     const contributions = contributionsOf(category, model, weights);
     qualified.push({ model, base: baseOf(contributions), contributions });
   }
@@ -177,6 +215,10 @@ export function recommend(category: Category, answers: Answers): RecommendResult
   return {
     picked: scored.slice(0, MAX_RESULTS),
     nearMiss,
+    profileRequirement:
+      requiredByProfile.length > 0
+        ? { labels: requirementLabels, applied: profileRequirementApplied }
+        : undefined,
     screenedOut: blocked.length,
     dataVersion: category.dataVersion,
   };
