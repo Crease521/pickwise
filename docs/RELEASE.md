@@ -91,6 +91,8 @@ gh secret set ANDROID_KEY_PASSWORD
 
 **版本号规则**：`versionCode` 每次上架必须递增（改 `android/app/build.gradle`），`versionName` 与 git tag 保持一致。商店会拒收 versionCode 不增的包。
 
+更新应用版本时，同时更新 `package.json`、`package-lock.json` 和 README 顶部发布徽章 URL 中的版本号。徽章随版本更换 URL，便于 GitHub 重新加载图片。`npm run validate` 会检查 README、Android 和项目版本是否一致，在标签构建时也会核对 Git 标签。
+
 ## 四、上架前必须具备的材料
 
 缺任何一项都会被退回，这些无法由代码解决：

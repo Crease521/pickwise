@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Crease521/pickwise/releases/latest"><img src="https://img.shields.io/github/v/release/Crease521/pickwise?style=flat-square&amp;color=19735f" alt="最新版本"></a>
+  <a href="https://github.com/Crease521/pickwise/releases/latest"><img src="https://img.shields.io/badge/release-v0.2.2-19735f?style=flat-square" alt="最新版本"></a>
   <a href="https://github.com/Crease521/pickwise/stargazers"><img src="https://img.shields.io/github/stars/Crease521/pickwise?style=flat-square&amp;logo=github&amp;color=19735f" alt="GitHub 星标"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-19735f?style=flat-square" alt="MIT 许可证"></a>
   <a href="https://crease521.github.io/pickwise/"><img src="https://img.shields.io/badge/platform-Web%20%7C%20Android-19735f?style=flat-square" alt="支持 Web 和 Android"></a>
