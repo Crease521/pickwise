@@ -9,7 +9,7 @@
     "min": 1000,
     "max": 10000,
     "step": 100,
-    "default": 4000,
+    "default": 4500,
     "presets": [
       {
         "label": "2000 以内",
@@ -164,6 +164,122 @@
     }
   ],
   "models": [
+    {
+      "id": "vivo-x300",
+      "name": "vivo X300",
+      "brand": "vivo",
+      "price": 4599,
+      "priceNote": "12GB+256GB 官方价",
+      "released": "2025-10",
+      "scores": {
+        "performance": 92,
+        "camera": 95,
+        "battery": 92,
+        "display": 89,
+        "build": 90,
+        "portability": 90,
+        "system": 88
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
+      "fitFor": "单手操作党，主要拍人拍娃、要求直出就好看",
+      "notFor": "需要大屏追剧、或要装大量视频素材的人",
+      "pros": [
+        "小直屏手感在同价位里稀缺，单手回消息不费劲",
+        "蔡司长焦成片偏自然，人像肤色不过度美颜"
+      ],
+      "cons": [
+        "外放音质一般，看剧建议戴耳机",
+        "存储版本选择少，且不支持扩展卡"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.31 英寸 1.5K 120Hz 直屏"
+        },
+        {
+          "label": "重量",
+          "value": "约 190g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "6040mAh / 90W"
+        },
+        {
+          "label": "影像",
+          "value": "2 亿主摄 + 蔡司 APO 潜望长焦"
+        }
+      ],
+      "sources": [
+        {
+          "label": "京东参数与口碑",
+          "url": "https://dir.jd.com/wiki/jd-geo-detail-vivo-x300-v1"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "xiaomi-17",
+      "name": "小米 17",
+      "brand": "小米",
+      "price": 4099,
+      "priceNote": "12GB+256GB 官方标价（首发 4499）",
+      "released": "2025-09",
+      "scores": {
+        "performance": 96,
+        "camera": 88,
+        "battery": 96,
+        "display": 90,
+        "build": 91,
+        "portability": 88,
+        "system": 85
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
+      "fitFor": "想要旗舰性能又嫌大砖头重、最在意续航的人",
+      "notFor": "常拍远景、需要潜望长焦的人",
+      "pros": [
+        "6.3 英寸机身里塞了 7000mAh，重度用接近两天一充",
+        "第五代骁龙 8 至尊版，日常和主流游戏都留有余量"
+      ],
+      "cons": [
+        "长焦只有 60mm 等效，拍远靠裁切，画质掉得快",
+        "小机身散热面积有限，连续高画质游戏一小时以上会降频"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.3 英寸 1.5K 120Hz"
+        },
+        {
+          "label": "重量",
+          "value": "191g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "7000mAh / 100W + 50W 无线"
+        },
+        {
+          "label": "影像",
+          "value": "50MP 主摄 + 60mm 长焦 + 超广角"
+        }
+      ],
+      "sources": [
+        {
+          "label": "中关村在线参数页",
+          "url": "https://wap.zol.com.cn/2143/2142373/index.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
     {
       "id": "xiaomi-15",
       "name": "小米 15",
@@ -523,8 +639,8 @@
       "id": "huawei-mate70",
       "name": "华为 Mate 70",
       "brand": "华为",
-      "price": 5499,
-      "priceNote": "12GB+256GB 官方价",
+      "price": 4599,
+      "priceNote": "12GB+512GB 参考价（中关村在线）",
       "released": "2024-11",
       "scores": {
         "performance": 82,
@@ -577,14 +693,15 @@
           "url": "https://consumer.huawei.com/cn/phones/mate70/"
         }
       ],
-      "confidence": "low"
+      "confidence": "low",
+      "priceCheckedAt": "2026-12"
     },
     {
       "id": "iqoo-neo10",
       "name": "iQOO Neo10",
       "brand": "iQOO",
-      "price": 2299,
-      "priceNote": "12GB+256GB 官方价",
+      "price": 2075,
+      "priceNote": "12GB+256GB 渠道价（近期 1939-2199）",
       "released": "2024-11",
       "scores": {
         "performance": 90,
@@ -634,7 +751,8 @@
           "url": "https://www.vivo.com.cn/vivo/iqooneo10"
         }
       ],
-      "confidence": "low"
+      "confidence": "low",
+      "priceCheckedAt": "2026-12"
     }
   ]
 }
