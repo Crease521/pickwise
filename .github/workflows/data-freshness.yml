@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '0 1 1 * *'
   workflow_dispatch:
+    inputs:
+      as_of:
+        description: '按指定月份计算（YYYY-MM），留空用当前时间。用于预览半年后的情况'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -24,7 +29,16 @@ jobs:
       # 脚本只打印过期数量，Markdown 报告写到 freshness-report.md
       - name: 生成核价报告
         id: report
-        run: echo "count=$(node scripts/check-freshness.mjs)" >> "$GITHUB_OUTPUT"
+        env:
+          AS_OF: ${{ inputs.as_of }}
+        run: |
+          if [ -n "$AS_OF" ]; then
+            COUNT=$(node scripts/check-freshness.mjs "--as-of=$AS_OF")
+          else
+            COUNT=$(node scripts/check-freshness.mjs)
+          fi
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "过期机型数：$COUNT"
 
       - name: 创建或更新提醒 Issue
         if: steps.report.outputs.count != '0'
