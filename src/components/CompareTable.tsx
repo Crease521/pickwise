@@ -33,7 +33,7 @@ export function CompareTable({ category, items, purchaseMode, onClose }: Props) 
     >
       <div className="sheet">
         <div className="compare-head">
-          <h3 id="compare-title">横向对比</h3>
+          <h2 id="compare-title">横向对比</h2>
           <button className="ghost-btn" onClick={close}>关闭</button>
         </div>
         <p className="compare-scroll-hint">左右滑动查看完整对比</p>

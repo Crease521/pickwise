@@ -101,10 +101,12 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <button className="brand" onClick={goHome} aria-label="回到首页">
-          <strong>挑明白</strong>
-          <span>PICKWISE</span>
+          <span className="brand-mark" aria-hidden="true" />
+          <span className="brand-name"><strong>挑明白</strong><small>PICKWISE</small></span>
         </button>
-        {page !== 'pick' && (
+        {page === 'pick' ? (
+          <span className="topbar-note">数码选购指南</span>
+        ) : (
           <button className="ghost-btn" onClick={goHome}>
             换品类
           </button>
