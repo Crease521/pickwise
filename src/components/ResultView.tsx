@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type { Answers, Category, Recommendation, RecommendResult } from '../types';
-import { verdict } from '../engine/recommend';
+import { budgetLimit, verdict } from '../engine/recommend';
 import { freshness } from '../data';
 import { usedPriceHint } from '../engine/used-price';
-import { hasStreetPrice, priceBasis } from '../engine/effective-price';
+import { hasStreetPrice, priceBasis, priceLabel } from '../engine/effective-price';
 import { explainWhyNot } from '../engine/why-not';
 import { CompareTable } from './CompareTable';
 
@@ -16,6 +16,7 @@ interface Props {
 }
 
 const pct = (weight: number) => Math.round(weight * 100);
+const MAX_COMPARE = 3;
 
 function labelOf(category: Category, id: string) {
   return category.features.find((f) => f.id === id)?.label ?? id;
@@ -32,41 +33,48 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
     .map((id) => category.profiles.find((p) => p.id === id)?.label)
     .filter(Boolean)
     .join('、');
-  const compareModels = result.picked
-    .filter((r) => compareIds.includes(r.model.id))
-    .map((r) => r.model);
+  const compareItems = result.picked.filter((item) => compareIds.includes(item.model.id));
+  const mode = answers.purchaseMode;
+  const budget = `¥${answers.budget.toLocaleString()}`;
+  const limit = budgetLimit(answers.budget, answers.allowOverBudget);
+  const budgetSummary = limit > answers.budget
+    ? `预算 ${budget} · 可放宽至 ¥${limit.toLocaleString()}`
+    : `预算 ${budget} · 严格上限`;
+  const modeLabel = mode === 'used' ? '只看二手' : mode === 'any' ? '全新与二手都看' : '只看全新';
 
   const toggleCompare = (id: string) => {
     setCompareIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : prev.length >= 3 ? prev : [...prev, id],
+      prev.includes(id) ? prev.filter((x) => x !== id) : prev.length >= MAX_COMPARE ? prev : [...prev, id],
     );
   };
 
   return (
     <>
       <div className="result-head">
-        <h2>{verdict(result)}</h2>
+        <h2 id="screen-heading" tabIndex={-1}>{verdict(result)}</h2>
+        <div className="result-summary">
+          <div>
+            <strong>{budgetSummary}</strong>
+            <p>{profileLabels} · {modeLabel}</p>
+          </div>
+          <button className="ghost-btn" onClick={onAdjust}>修改条件</button>
+        </div>
         <p>
-          按预算 ¥{answers.budget.toLocaleString()}、场景
-          {answers.profiles
-            .map((id) => category.profiles.find((p) => p.id === id)?.label ?? id)
-            .filter(Boolean)
-            .map((label) => `「${label}」`)
-            .join('')}
-          从 {category.models.length} 款里筛出 {result.picked.length} 款
-          {result.screenedOut > 0 && `，另有 ${result.screenedOut} 款因条件不符被排除`}。
+          共检查 {category.models.length} 款机型，推荐 {result.picked.length} 款
+          {result.screenedOut > 0 && `，${result.screenedOut} 款因条件不符被排除`}。
+          {answers.brands.length > 0 && !result.brandFallback && '符合条件的偏好品牌已优先排列。'}
         </p>
         {result.brandFallback && (
           <div className="brand-fallback">
             你选了「{result.brandFallback.requested.join('、')}」，但
             {result.brandFallback.cheapest
-              ? `预算内没有合格的机型——该品牌最便宜的 ${result.brandFallback.cheapest.name} 到手 ¥${result.brandFallback.cheapest.price.toLocaleString()}，${
+              ? `当前条件下没有合格的机型。所选品牌中最便宜的是 ${result.brandFallback.cheapest.name}，参考价 ¥${result.brandFallback.cheapest.price.toLocaleString()}，${
                   result.brandFallback.cheapest.gap > 0
                     ? `超出预算 ¥${result.brandFallback.cheapest.gap.toLocaleString()}`
-                    : '但与你的硬性要求不符'
+                    : '其余条件未全部满足'
                 }。`
-              : '该品类目前没有收录这个品牌。'}
-            下面是其他品牌的结果。
+              : mode === 'used' ? '所选品牌暂无可用的二手报价。' : '清单暂无所选品牌的机型。'}
+            {result.picked.length > 0 && '下面是其他品牌的结果。'}
           </div>
         )}
         {result.profileRequirement && (
@@ -89,8 +97,8 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
       {result.picked.length === 0 ? (
         <div className="empty">
           {answers.purchaseMode === 'used'
-            ? '这个品类没有可用的二手报价，试试「都看」或「只要全新」。'
-            : '没有机型同时满足预算和硬性要求。试着提高预算、或去掉一个硬性条件再看。'}
+            ? '没有二手机型同时符合当前条件。可以考虑放宽预算、减少硬性要求，或试试「都看」。'
+            : '可以考虑放宽预算或减少硬性要求，再看一次推荐。'}
         </div>
       ) : (
         <div className="cards">
@@ -103,9 +111,10 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
               answers={answers}
               detailOpen={openDetail === item.model.id}
               onToggleDetail={() =>
-                setOpenDetail(openDetail === item.model.id ? null : item.model.id)
+                setOpenDetail((current) => current === item.model.id ? null : item.model.id)
               }
               compareSelected={compareIds.includes(item.model.id)}
+              compareDisabled={compareIds.length >= MAX_COMPARE && !compareIds.includes(item.model.id)}
               onToggleCompare={() => toggleCompare(item.model.id)}
               top={index > 0 ? result.picked[0] : null}
             />
@@ -117,24 +126,28 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
         <section className="nearmiss">
           <h3>差一点就入选的</h3>
           <p className="sub">它们某方面不错，但没完全对上你的条件——如果愿意让步，可以看看。</p>
-          {result.nearMiss.map((item) => (
-            <div key={item.model.id} className="nm-item">
-              <span>
-                {item.model.name}
-                <span style={{ color: 'var(--muted)', marginLeft: 8 }}>
-                  ¥{item.model.price.toLocaleString()}
-                </span>
-              </span>
-              <span className="reason">{item.reason}</span>
-            </div>
-          ))}
+          {result.nearMiss.map(({ model, reason }) => {
+            const price = mode === 'used' && !model.usedPrice ? null : priceBasis(model, mode);
+            return (
+              <div key={model.id} className="nm-item">
+                <div>
+                  <strong>{model.name}</strong>
+                  {price && <small>{priceLabel(model, price.basis)} ¥{price.value.toLocaleString()}</small>}
+                </div>
+                <span className="reason">{reason}</span>
+              </div>
+            );
+          })}
         </section>
       )}
 
-      {compareIds.length >= 2 && (
+      {compareIds.length > 0 && (
         <div className="compare-bar">
-          <span>已选 {compareIds.length} 款</span>
-          <button onClick={() => setShowCompare(true)}>开始对比</button>
+          <span aria-live="polite">
+            已选 {compareIds.length} / {MAX_COMPARE} 款
+            {compareIds.length === 1 && ' · 再选一款'}
+          </span>
+          <button disabled={compareIds.length < 2} onClick={() => setShowCompare(true)}>开始对比</button>
         </div>
       )}
 
@@ -150,7 +163,8 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
       {showCompare && (
         <CompareTable
           category={category}
-          models={compareModels}
+          items={compareItems}
+          purchaseMode={mode}
           onClose={() => setShowCompare(false)}
         />
       )}
@@ -166,6 +180,7 @@ interface CardProps {
   detailOpen: boolean;
   onToggleDetail: () => void;
   compareSelected: boolean;
+  compareDisabled: boolean;
   onToggleCompare: () => void;
   /** 第一名，用于解释备选为什么没被选中 */
   top: Recommendation | null;
@@ -179,33 +194,40 @@ function ModelCard({
   detailOpen,
   onToggleDetail,
   compareSelected,
+  compareDisabled,
   onToggleCompare,
   top,
 }: CardProps) {
   const { model } = item;
-  const whyNot = top && rank > 0 ? explainWhyNot(top, item) : null;
-  // 这张卡片是按二手价算的吗？是的话价格行要换口径，否则"¥1,700"会被当成全新价
-  const price = priceBasis(model, answers.purchaseMode ?? 'any');
+  const whyNot = top && rank > 0 ? explainWhyNot(top, item, answers.purchaseMode) : null;
+  const price = priceBasis(model, answers.purchaseMode);
+  const overBudget = price.value - answers.budget;
+  const offer = price.basis === 'used' ? model.usedPrice : model.streetPrice;
+  const checkedAt = offer?.checkedAt ?? model.priceCheckedAt;
+  const priceNote = price.basis === 'used' ? model.usedPrice?.grade : model.streetPrice?.note ?? model.priceNote;
   const wanted = answers.features;
 
   return (
     <article className={`card${rank === 0 ? ' top' : ''}`}>
       <div className="card-head">
         <div>
-          <div className="rank">{rank === 0 ? '最匹配' : `备选 ${rank}`}</div>
+          <div className="rank">{rank === 0 ? '首选' : `备选 ${rank}`}</div>
           <h3 className="model-name">{model.name}</h3>
           <div className="price-line">
-            <span>
-              <b>¥{price.value.toLocaleString()}</b>
-            </span>
-            <span>
-              {' '}
-              · {price.basis === 'used' ? `按二手价计算（${model.usedPrice?.grade}）` : model.priceNote}
-            </span>
-            {hasStreetPrice(model) && (
-              <span className="was-price">标价 ¥{model.price.toLocaleString()}</span>
+            <b>¥{price.value.toLocaleString()}</b>
+            <span>{priceLabel(model, price.basis)}</span>
+            {overBudget > 0 && <span className="over-budget">超预算 ¥{overBudget.toLocaleString()}</span>}
+          </div>
+          <div className="price-meta">
+            {priceNote && <div>{priceNote}</div>}
+            {checkedAt && `${checkedAt} 核价 · `}{model.released} 上市
+            {price.basis === 'new' && hasStreetPrice(model) && ` · 标价 ¥${model.price.toLocaleString()}`}
+            {offer?.source && (
+              <>
+                {' · '}
+                <a href={offer.source} target="_blank" rel="noreferrer noopener">报价来源</a>
+              </>
             )}
-            <span style={{ color: 'var(--muted)' }}> · {model.released} 上市</span>
           </div>
           {(() => {
             const hint = usedPriceHint(model);
@@ -216,7 +238,7 @@ function ModelCard({
         </div>
         <div className="match">
           <div className="num">
-            {Math.round(item.match)}
+            {item.match}
             <small>%</small>
           </div>
           <div className="cap">匹配度</div>
@@ -318,11 +340,17 @@ function ModelCard({
         </div>
       )}
 
-      <button className="compare-pick" aria-pressed={compareSelected} onClick={onToggleCompare}>
+      <button
+        className="compare-pick"
+        aria-label={`对比 ${model.name}`}
+        aria-pressed={compareSelected}
+        disabled={compareDisabled}
+        onClick={onToggleCompare}
+      >
         <span className="box" aria-hidden="true">
           {compareSelected ? '✓' : ''}
         </span>
-        加入对比
+        {compareSelected ? '已加入对比' : '加入对比'}
       </button>
     </article>
   );

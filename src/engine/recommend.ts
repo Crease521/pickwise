@@ -11,8 +11,12 @@ import type {
 } from '../types';
 import { priceBasis } from './effective-price.ts';
 
-/** 预算弹性：实际到手价常低于官方标价，允许超出预算 12% 仍参与推荐 */
+/** 用户允许放宽预算时，最多增加 12%。 */
 export const BUDGET_TOLERANCE = 0.12;
+
+export function budgetLimit(budget: number, allowOverBudget = true): number {
+  return allowOverBudget ? Number((budget + budget * BUDGET_TOLERANCE).toFixed(2)) : budget;
+}
 /** 品牌偏好是"软加分"，不硬砍，因为很多人本来就想换品牌试试 */
 const BRAND_BONUS = 4;
 /**
@@ -115,7 +119,7 @@ function missingFeatures(category: Category, model: Model, wanted: string[]): st
  */
 export function recommend(category: Category, answers: Answers): RecommendResult {
   const weights = normalizeWeights(category, answers.profiles);
-  const budgetCap = answers.budget * (1 + BUDGET_TOLERANCE);
+  const budgetCap = budgetLimit(answers.budget, answers.allowOverBudget);
 
   /**
    * 场景隐含要求：例如"重度游戏"必须带独显。
@@ -149,7 +153,8 @@ export function recommend(category: Category, answers: Answers): RecommendResult
     }
     const spend = priceBasis(model, answers.purchaseMode).value;
     if (spend > budgetCap) {
-      blocked.push({ model, reason: `超出预算 ¥${Math.round(spend - answers.budget)}` });
+      const gap = (spend - answers.budget).toLocaleString('zh-CN', { maximumFractionDigits: 2 });
+      blocked.push({ model, reason: `超出预算 ¥${gap}` });
       continue;
     }
     const missing = missingFeatures(category, model, answers.features);
@@ -252,23 +257,21 @@ export function recommend(category: Category, answers: Answers): RecommendResult
   let brandFallback: BrandFallback | undefined;
   if (wantedBrands.length > 0 && preferred.length === 0) {
     const cheap = category.models
-      .filter((m) => wantedBrands.includes(m.brand))
+      .filter((m) => wantedBrands.includes(m.brand) && (answers.purchaseMode !== 'used' || m.usedPrice))
       .sort(
         (a, b) =>
           priceBasis(a, answers.purchaseMode).value - priceBasis(b, answers.purchaseMode).value,
       );
-    brandFallback = {
-      requested: wantedBrands,
-      cheapest: cheap[0]
-        ? {
-            name: cheap[0].name,
-            price: priceBasis(cheap[0], answers.purchaseMode).value,
-            gap: Math.round(
-              priceBasis(cheap[0], answers.purchaseMode).value - answers.budget,
-            ),
-          }
-        : undefined,
-    };
+    brandFallback = { requested: wantedBrands };
+    const [cheapest] = cheap;
+    if (cheapest) {
+      const price = priceBasis(cheapest, answers.purchaseMode).value;
+      brandFallback.cheapest = {
+        name: cheapest.name,
+        price,
+        gap: Number((price - answers.budget).toFixed(2)),
+      };
+    }
   }
 
   return {
@@ -279,7 +282,7 @@ export function recommend(category: Category, answers: Answers): RecommendResult
       requiredByProfile.length > 0
         ? { labels: requirementLabels, applied: profileRequirementApplied }
         : undefined,
-    screenedOut: blocked.length,
+    screenedOut: category.models.length - pool.length,
     dataVersion: category.dataVersion,
   };
 }
@@ -287,8 +290,8 @@ export function recommend(category: Category, answers: Answers): RecommendResult
 /** 结果页的一句话结论，比如"这 3 款能满足你 85% 的需求" */
 export function verdict(result: RecommendResult): string {
   if (result.picked.length === 0) {
-    return '按你现在的条件，清单里没有完全对得上的机型，看看下面「差一点」的选项。';
+    return '暂时没有符合条件的机型';
   }
   const top = result.picked[0];
-  return `最贴合你需求的是 ${top.model.name}，匹配度 ${top.match}%。`;
+  return `优先推荐 ${top.model.name}`;
 }

@@ -97,11 +97,7 @@ export interface Model {
   confidence?: 'high' | 'medium' | 'low';
   /** 该机型价格最后一次核对的月份（YYYY-MM）。缺省表示尚未核价。 */
   priceCheckedAt?: string;
-  /**
-   * 二手参考价。只用来展示"买二手能省多少"，不参与推荐排序：
-   * 二手没有保修、电池有损耗、成色不可控，风险结构和全新机不同，
-   * 要不要承担这个风险应该由用户自己决定，不该被算进匹配度。
-   */
+  /** 二手参考价。根据购买方式，区间上限可用于预算和性价比计算。 */
   usedPrice?: UsedPrice;
   /** 实际到手价。缺省表示该机型没有单独核实过到手价，按 price 计。 */
   streetPrice?: StreetPrice;
@@ -140,6 +136,8 @@ export type PurchaseMode = 'new' | 'any' | 'used';
 
 export interface Answers {
   budget: number;
+  /** 是否允许在预算基础上增加 12%。旧作答沿用弹性预算。 */
+  allowOverBudget?: boolean;
   /** 使用场景，1-2 个 */
   profiles: string[];
   /** 硬性要求 */

@@ -52,3 +52,8 @@ export function effectivePrice(model: Model): number {
 export function hasStreetPrice(model: Model): boolean {
   return typeof model.streetPrice?.typical === 'number' && model.streetPrice.typical > 0;
 }
+
+export function priceLabel(model: Model, basis: PriceBasis['basis']): string {
+  if (basis === 'used') return '二手估价上限';
+  return hasStreetPrice(model) ? '全新参考到手价' : '全新参考价';
+}

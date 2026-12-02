@@ -1,48 +1,75 @@
-import type { Category, Model } from '../types';
+import { useLayoutEffect, useRef } from 'react';
+import type { Category, PurchaseMode, Recommendation } from '../types';
+import { priceBasis, priceLabel } from '../engine/effective-price';
 
 interface Props {
   category: Category;
-  models: Model[];
+  items: Recommendation[];
+  purchaseMode?: PurchaseMode;
   onClose: () => void;
 }
 
-export function CompareTable({ category, models, onClose }: Props) {
-  if (models.length === 0) return null;
+export function CompareTable({ category, items, purchaseMode, onClose }: Props) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) dialog.showModal();
+  }, []);
 
-  const bestOf = (pick: (m: Model) => number) => Math.max(...models.map(pick));
+  const columns = items.map(({ model, match }) => ({ model, match, price: priceBasis(model, purchaseMode) }));
+  const lowest = Math.min(...columns.map(({ price }) => price.value));
+  const close = () => dialogRef.current?.close();
 
   return (
-    <div className="overlay" role="dialog" aria-modal="true" onClick={onClose}>
-      <div className="sheet" onClick={(e) => e.stopPropagation()}>
-        <h3>横向对比</h3>
-        <div className="table-wrap">
+    <dialog
+      className="compare-dialog"
+      data-columns={columns.length}
+      ref={dialogRef}
+      aria-labelledby="compare-title"
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) close();
+      }}
+    >
+      <div className="sheet">
+        <div className="compare-head">
+          <h3 id="compare-title">横向对比</h3>
+          <button className="ghost-btn" onClick={close}>关闭</button>
+        </div>
+        <p className="compare-scroll-hint">左右滑动查看完整对比</p>
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="机型对比表">
           <table className="cmp">
             <thead>
               <tr>
-                <th>项目</th>
-                {models.map((m) => (
-                  <th key={m.id}>{m.name}</th>
+                <th scope="col">项目</th>
+                {columns.map(({ model }) => (
+                  <th scope="col" key={model.id}>{model.name}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th>参考价</th>
-                {models.map((m) => (
-                  <td key={m.id} className={m.price === Math.min(...models.map((x) => x.price)) ? 'best' : ''}>
-                    ¥{m.price.toLocaleString()}
+                <th scope="row">参考价</th>
+                {columns.map(({ model, price }) => (
+                  <td key={model.id} className={price.value === lowest ? 'best' : ''}>
+                    ¥{price.value.toLocaleString()}
+                    <small>{priceLabel(model, price.basis)}</small>
                   </td>
                 ))}
               </tr>
+              <tr>
+                <th scope="row">匹配度</th>
+                {columns.map(({ model, match }) => <td key={model.id}>{match}%</td>)}
+              </tr>
               {category.axes.map((axis) => {
-                const best = bestOf((m) => m.scores[axis.id] ?? 0);
+                const best = Math.max(...columns.map(({ model }) => model.scores[axis.id] ?? 50));
                 return (
                   <tr key={axis.id}>
-                    <th>{axis.label}</th>
-                    {models.map((m) => {
-                      const value = m.scores[axis.id] ?? 50;
+                    <th scope="row">{axis.label}</th>
+                    {columns.map(({ model }) => {
+                      const value = model.scores[axis.id] ?? 50;
                       return (
-                        <td key={m.id} className={value === best ? 'best' : ''}>
+                        <td key={model.id} className={value === best ? 'best' : ''}>
                           {value}
                         </td>
                       );
@@ -51,32 +78,27 @@ export function CompareTable({ category, models, onClose }: Props) {
                 );
               })}
               <tr>
-                <th>适合谁</th>
-                {models.map((m) => (
-                  <td key={m.id}>{m.fitFor}</td>
+                <th scope="row">适合谁</th>
+                {columns.map(({ model }) => (
+                  <td key={model.id}>{model.fitFor}</td>
                 ))}
               </tr>
               <tr>
-                <th>注意事项</th>
-                {models.map((m) => (
-                  <td key={m.id}>{m.cons[0]}</td>
+                <th scope="row">注意事项</th>
+                {columns.map(({ model }) => (
+                  <td key={model.id}>{model.cons[0]}</td>
                 ))}
               </tr>
               <tr>
-                <th>上市时间</th>
-                {models.map((m) => (
-                  <td key={m.id}>{m.released}</td>
+                <th scope="row">上市时间</th>
+                {columns.map(({ model }) => (
+                  <td key={model.id}>{model.released}</td>
                 ))}
               </tr>
             </tbody>
           </table>
         </div>
-        <div className="actions">
-          <button className="btn btn-secondary" onClick={onClose} style={{ flex: 1 }}>
-            关闭
-          </button>
-        </div>
       </div>
-    </div>
+    </dialog>
   );
 }

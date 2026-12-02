@@ -1,160 +1,179 @@
-import { useMemo, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import type { Answers, Category, PurchaseMode } from '../types';
 import { brandsOf, hasUsedData } from '../data';
+import { BUDGET_TOLERANCE, budgetLimit } from '../engine/recommend';
+
+export const QUIZ_STEPS = ['budget', 'profiles', 'requirements'] as const;
+const stepLabels = ['预算', '用途', '选购条件'];
+const MAX_PROFILES = 2;
+const MAX_FEATURES = 3;
+const MAX_BUDGET = 999_999;
+
+const purchaseOptions: [PurchaseMode, string][] = [
+  ['any', '都看'],
+  ['new', '只要全新'],
+  ['used', '只看二手'],
+];
 
 interface Props {
   category: Category;
-  onSubmit: (answers: Answers) => void;
+  step: (typeof QUIZ_STEPS)[number];
+  answers: Answers;
+  onChange: Dispatch<SetStateAction<Answers>>;
+  onNext: () => void;
   onBack: () => void;
-  /** 从结果页退回来时带上上次的作答，直接回到最后一步，不用重答一遍 */
-  initial?: Answers | null;
+  onSubmit: () => void;
 }
 
-const MAX_PROFILES = 2;
-const MAX_FEATURES = 3;
+export function Quiz({ category, step, answers, onChange, onNext, onBack, onSubmit }: Props) {
+  const { budget, allowOverBudget, profiles, features, brands, purchaseMode } = answers;
+  const stepIndex = QUIZ_STEPS.indexOf(step);
+  const budgetValid = Number.isInteger(budget) && budget > 0 && budget <= MAX_BUDGET;
+  const canNext = budgetValid && (step === 'budget' || profiles.length > 0);
+  const usedAvailable = hasUsedData(category);
 
-export function Quiz({ category, onSubmit, onBack, initial }: Props) {
-  const [step, setStep] = useState(initial ? 2 : 0);
-  const [budget, setBudget] = useState(initial?.budget ?? category.budget.default);
-  const [profiles, setProfiles] = useState<string[]>(initial?.profiles ?? []);
-  const [features, setFeatures] = useState<string[]>(initial?.features ?? []);
-  const [brands, setBrands] = useState<string[]>(initial?.brands ?? []);
-  const usedAvailable = useMemo(() => hasUsedData(category), [category]);
-  const [purchaseMode, setPurchaseMode] = useState<PurchaseMode>(
-    initial?.purchaseMode === 'used' && !usedAvailable ? 'any' : (initial?.purchaseMode ?? 'any'),
-  );
-
-  const brandList = useMemo(() => brandsOf(category), [category]);
-
-  /**
-   * 用函数式更新，不要读闭包里的 list。
-   * 否则两次点击落在同一个渲染周期时（快速连点、程序化点击）后一次会覆盖前一次，
-   * 表现为"明明点了两个场景，只选中了一个"。
-   */
-  const toggle = (
-    setList: Dispatch<SetStateAction<string[]>>,
-    id: string,
-    max: number,
-  ) => {
-    setList((prev) => {
-      if (prev.includes(id)) return prev.filter((x) => x !== id);
-      // 到达上限时挤掉最早选的那项，比直接禁用按钮更不容易让人困惑
-      return prev.length >= max ? [...prev.slice(1), id] : [...prev, id];
+  const update = (changes: Partial<Answers>) => onChange((prev) => ({ ...prev, ...changes }));
+  const toggle = (key: 'profiles' | 'features' | 'brands', id: string, max = Infinity) => {
+    onChange((prev) => {
+      const selected = prev[key];
+      if (selected.includes(id)) return { ...prev, [key]: selected.filter((value) => value !== id) };
+      if (selected.length >= max) return prev;
+      return { ...prev, [key]: [...selected, id] };
     });
-  };
-
-  const canNext = step === 0 || (step === 1 && profiles.length > 0) || step === 2;
-  const isLast = step === 2;
-
-  const submit = () => {
-    onSubmit({ budget, profiles, features, brands, purchaseMode });
   };
 
   return (
     <>
       <div className="quiz-head">
-        <button className="ghost-btn" onClick={onBack} aria-label="返回品类选择">
-          ←
+        <button className="ghost-btn" onClick={onBack}>
+          ← {step === 'budget' ? '品类' : '上一步'}
         </button>
-        <div className="progress" role="presentation">
-          <i style={{ width: `${((step + 1) / 3) * 100}%` }} />
-        </div>
-        <span className="step-count">
-          {step + 1} / 3
-        </span>
+        <ol className="quiz-steps" aria-label={`${category.name}选购步骤`}>
+          {stepLabels.map((label, index) => (
+            <li key={label} aria-current={index === stepIndex ? 'step' : undefined}>
+              {label}
+            </li>
+          ))}
+        </ol>
       </div>
 
-      {step === 0 && (
+      {step === 'budget' && (
         <section className="question">
-          <h2>你大概想花多少钱？</h2>
-          <p className="sub">
-            按「能接受的上限」选就行，不用卡太死。参考价通常有活动空间，我会把略超预算但仍值得考虑的也挑出来。
-          </p>
-          <div className="budget-value">
-            ¥{budget.toLocaleString()}
-            <small>以内</small>
+          <h2 id="screen-heading" tabIndex={-1}>你大概想花多少钱？</h2>
+          <p className="sub">输入预算上限，或者用滑块和快捷金额调整。</p>
+          <div className="budget-panel">
+            <label className="budget-label" htmlFor="budget-amount">预算上限</label>
+            <div className="budget-entry">
+              <span aria-hidden="true">¥</span>
+              <input
+                type="number"
+                id="budget-amount"
+                inputMode="numeric"
+                min={1}
+                max={MAX_BUDGET}
+                step={1}
+                required
+                value={budget || ''}
+                onChange={(event) => update({ budget: Number(event.target.value) })}
+                aria-invalid={!budgetValid}
+                aria-describedby={!budgetValid ? 'budget-error' : undefined}
+              />
+            </div>
+            {!budgetValid && <p id="budget-error" className="budget-error">请输入 1 到 999,999 之间的整数金额。</p>}
+            <input
+              type="range"
+              min={category.budget.min}
+              max={category.budget.max}
+              step={category.budget.step}
+              value={budget}
+              onChange={(event) => update({ budget: Number(event.target.value) })}
+              aria-label="常用预算区间"
+            />
+            <div className="range-ends">
+              <span>¥{category.budget.min.toLocaleString()}</span>
+              <span>¥{category.budget.max.toLocaleString()}</span>
+            </div>
+            <div className="chips" aria-label="快捷金额" role="group">
+              {category.budget.presets.map((preset) => (
+                <button
+                  key={preset.value}
+                  className="chip"
+                  aria-pressed={budget === preset.value}
+                  onClick={() => update({ budget: preset.value })}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
           </div>
-          <input
-            type="range"
-            min={category.budget.min}
-            max={category.budget.max}
-            step={category.budget.step}
-            value={budget}
-            onChange={(e) => setBudget(Number(e.target.value))}
-            aria-label="预算上限"
-          />
-          <div className="range-ends">
-            <span>¥{category.budget.min.toLocaleString()}</span>
-            <span>¥{category.budget.max.toLocaleString()}+</span>
-          </div>
-          <div className="chips">
-            {category.budget.presets.map((preset) => (
-              <button
-                key={preset.value}
-                className="chip"
-                aria-pressed={budget === preset.value}
-                onClick={() => setBudget(preset.value)}
-              >
-                {preset.label}
-              </button>
-            ))}
-          </div>
+
+          <label className="budget-policy">
+            <input
+              type="checkbox"
+              checked={allowOverBudget === true}
+              onChange={(event) => update({ allowOverBudget: event.target.checked })}
+            />
+            <span>
+              <strong>也看略超预算的机型</strong>
+              <small>
+                {allowOverBudget && budgetValid
+                  ? `最多选到 ¥${budgetLimit(budget).toLocaleString()}，超出金额会标在结果中。`
+                  : `开启后，最多上浮 ${BUDGET_TOLERANCE * 100}%。`}
+              </small>
+            </span>
+          </label>
         </section>
       )}
 
-      {step === 1 && (
+      {step === 'profiles' && (
         <section className="question">
-          <h2>你主要拿它干什么？</h2>
-          <p className="sub">最多选 2 个。场景决定了我在各项能力上给你分配多少权重。</p>
+          <h2 id="screen-heading" tabIndex={-1}>你主要拿它干什么？</h2>
+          <p className="sub">请选择 1 至 2 个用途。用途会决定推荐时更看重哪些能力。</p>
           <div className="profile-grid">
             {category.profiles.map((profile) => {
               const active = profiles.includes(profile.id);
-              const blocked = !active && profiles.length >= MAX_PROFILES;
               return (
                 <button
                   key={profile.id}
                   className="profile-card"
                   aria-pressed={active}
-                  onClick={() => toggle(setProfiles, profile.id, MAX_PROFILES)}
-                  style={blocked ? { opacity: 0.55 } : undefined}
+                  disabled={!active && profiles.length >= MAX_PROFILES}
+                  onClick={() => toggle('profiles', profile.id, MAX_PROFILES)}
                 >
-                  <span className="check" aria-hidden="true">
-                    {active ? '✓' : ''}
-                  </span>
+                  <span className="check" aria-hidden="true">{active ? '✓' : ''}</span>
                   <span>
                     <span className="label">{profile.label}</span>
-                    <span className="desc" style={{ display: 'block' }}>
-                      {profile.desc}
-                    </span>
+                    <span className="desc">{profile.desc}</span>
                   </span>
                 </button>
               );
             })}
           </div>
+          <p className="selection-note" aria-live="polite">
+            已选 {profiles.length} / {MAX_PROFILES}
+            {profiles.length === MAX_PROFILES && ' · 取消一个后可以换选'}
+          </p>
         </section>
       )}
 
-      {step === 2 && (
+      {step === 'requirements' && (
         <section className="question">
-          <h2>有什么是必须的？</h2>
-          <p className="sub">最多选 3 个。选了就是硬性条件，不满足的机型会被直接排除。</p>
+          <h2 id="screen-heading" tabIndex={-1}>有哪些选购条件？</h2>
+          <p className="sub">硬性要求和品牌偏好均可跳过。</p>
 
           <div className="field-block">
             <h3>硬性要求</h3>
-            <p className="sub">不确定就都别选，我会按主流水准推荐。</p>
+            <p className="sub">最多选 {MAX_FEATURES} 项。缺少任一项的机型会被排除。</p>
             <div className="chips">
               {category.features.map((feature) => {
                 const active = features.includes(feature.id);
-                const blocked = !active && features.length >= MAX_FEATURES;
                 return (
                   <button
                     key={feature.id}
                     className="chip"
                     aria-pressed={active}
-                    onClick={() => toggle(setFeatures, feature.id, MAX_FEATURES)}
-                    disabled={blocked}
-                    title={feature.hint}
+                    onClick={() => toggle('features', feature.id, MAX_FEATURES)}
+                    disabled={!active && features.length >= MAX_FEATURES}
                   >
                     {feature.label}
                     {feature.hint && <span className="hint">{feature.hint}</span>}
@@ -168,51 +187,34 @@ export function Quiz({ category, onSubmit, onBack, initial }: Props) {
             <h3>购买方式</h3>
             <p className="sub">
               {usedAvailable
-                ? '二手同款通常便宜三到五成，新品有保修。选「都看」时，二手更便宜就按二手价算。'
-                : '这个品类暂未收录二手报价，只能按全新推荐。'}
+                ? '选「都看」时，每款按全新参考价和二手估价上限中较低的金额计算。'
+                : '这个品类暂未收录二手报价，按全新参考价计算。'}
             </p>
             <div className="chips">
-              {(
-                [
-                  ['any', '都看'],
-                  ['new', '只要全新'],
-                  ['used', '只看二手'],
-                ] as [PurchaseMode, string][]
-              ).map(([id, label]) => {
-                const disabled = id === 'used' && !usedAvailable;
-                return (
-                  <button
-                    key={id}
-                    className="chip"
-                    aria-pressed={purchaseMode === id}
-                    disabled={disabled}
-                    onClick={() => setPurchaseMode(id)}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
+              {purchaseOptions.map(([id, label]) => (
+                <button
+                  key={id}
+                  className="chip"
+                  aria-pressed={purchaseMode === id}
+                  disabled={id === 'used' && !usedAvailable}
+                  onClick={() => update({ purchaseMode: id })}
+                >
+                  {label}
+                </button>
+              ))}
             </div>
           </div>
 
           <div className="field-block">
             <h3>品牌偏好</h3>
-            <p className="sub">
-              选填。选了就优先推荐这些品牌；如果预算内买不到，会告诉你差多少钱。
-            </p>
+            <p className="sub">符合条件的偏好品牌会优先显示。</p>
             <div className="chips">
-              {brandList.map((brand) => (
+              {brandsOf(category).map((brand) => (
                 <button
                   key={brand}
                   className="chip"
                   aria-pressed={brands.includes(brand)}
-                  onClick={() =>
-                    setBrands(
-                      brands.includes(brand)
-                        ? brands.filter((b) => b !== brand)
-                        : [...brands, brand],
-                    )
-                  }
+                  onClick={() => toggle('brands', brand)}
                 >
                   {brand}
                 </button>
@@ -222,27 +224,19 @@ export function Quiz({ category, onSubmit, onBack, initial }: Props) {
         </section>
       )}
 
+      {step !== 'budget' && !budgetValid && <p className="budget-error">请返回预算步骤填写有效金额。</p>}
+      {step === 'requirements' && profiles.length === 0 && <p className="budget-error">请返回上一步选择用途。</p>}
       <div className="actions-dock">
-      <div className="actions">
-        {step > 0 && (
-          <button className="btn btn-secondary" onClick={() => setStep(step - 1)}>
-            上一步
+        <div className="actions">
+          <button
+            className="btn btn-primary"
+            disabled={!canNext}
+            onClick={step === 'requirements' ? onSubmit : onNext}
+          >
+            {step === 'requirements' ? '看推荐结果' : `下一步 · ${stepLabels[stepIndex + 1]}`}
           </button>
-        )}
-        <button
-          className="btn btn-primary"
-          disabled={!canNext}
-          onClick={() => (isLast ? submit() : setStep(step + 1))}
-        >
-          {isLast ? '看推荐结果' : '下一步'}
-        </button>
+        </div>
       </div>
-      </div>
-      {step === 1 && profiles.length === 0 && (
-        <p className="sub" style={{ marginTop: 10 }}>
-          至少选一个场景，不然我没法判断该看重什么。
-        </p>
-      )}
     </>
   );
 }
