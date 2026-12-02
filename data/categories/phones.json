@@ -7,7 +7,7 @@
   "currency": "CNY",
   "budget": {
     "min": 1000,
-    "max": 10000,
+    "max": 15000,
     "step": 100,
     "default": 4500,
     "presets": [
@@ -24,8 +24,16 @@
         "value": 4500
       },
       {
-        "label": "6000 以上",
+        "label": "6500 左右",
         "value": 6500
+      },
+      {
+        "label": "10000 以内",
+        "value": 10000
+      },
+      {
+        "label": "12000 以内",
+        "value": 12000
       }
     ]
   },
@@ -1640,6 +1648,508 @@
         "checkedAt": "2026-12",
         "source": "https://dir.jd.com/wiki/jd-geo-detail-ping-guo-iphone-17-v1"
       }
+    },
+    {
+      "id": "iphone-18-pro",
+      "name": "iPhone 18 Pro",
+      "brand": "苹果",
+      "price": 9999,
+      "priceNote": "256GB Apple 中国大陆官网价",
+      "released": "2026-09",
+      "scores": {
+        "performance": 98,
+        "camera": 97,
+        "battery": 88,
+        "display": 96,
+        "build": 93,
+        "portability": 75,
+        "system": 96
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
+      "fitFor": "常拍视频、想要独立长焦，同时希望机身比 Pro Max 小一圈的人",
+      "notFor": "想要最轻便的 iPhone，或经常长时间户外拍摄且更看重续航的人",
+      "pros": [
+        "6.3 英寸机身，比同代 Pro Max 轻 38 克",
+        "主摄支持可变光圈，另有独立的 4 倍光学长焦"
+      ],
+      "cons": [
+        "211 克，握持负担明显高于 iPhone 17 标准版",
+        "长时间拍摄时，续航余量比同代 Pro Max 小"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.3 英寸 OLED，最高 120Hz"
+        },
+        {
+          "label": "重量",
+          "value": "211g"
+        },
+        {
+          "label": "续航",
+          "value": "官方视频播放最长 34 小时"
+        },
+        {
+          "label": "影像",
+          "value": "可变光圈主摄 + 4 倍光学长焦"
+        },
+        {
+          "label": "芯片",
+          "value": "A20 Pro"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Apple 中国大陆官方售价",
+          "url": "https://www.apple.com.cn/shop/buy-iphone/iphone-18-pro"
+        },
+        {
+          "label": "Apple 中国大陆规格",
+          "url": "https://www.apple.com.cn/iphone-18-pro/specs/"
+        },
+        {
+          "label": "Tom’s Guide 实测",
+          "url": "https://www.tomsguide.com/phones/iphones/iphone-18-pro-and-pro-max-review"
+        },
+        {
+          "label": "TechRadar 实测",
+          "url": "https://www.techradar.com/phones/iphone/iphone-18-pro-and-iphone-18-pro-max-review"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "iphone-18-pro-max",
+      "name": "iPhone 18 Pro Max",
+      "brand": "苹果",
+      "price": 10999,
+      "priceNote": "256GB Apple 中国大陆官网价",
+      "released": "2026-09",
+      "scores": {
+        "performance": 98,
+        "camera": 97,
+        "battery": 96,
+        "display": 97,
+        "build": 93,
+        "portability": 47,
+        "system": 96
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
+      "fitFor": "习惯双手用大屏 iPhone，经常出差、拍长视频或需要更多续航余量的人",
+      "notFor": "经常单手操作、喜欢轻便手机，或只需要和 Pro 相同影像硬件的人",
+      "pros": [
+        "6.9 英寸大屏，预览视频和编辑素材更从容",
+        "独立续航测试中比同代 Pro 撑得更久"
+      ],
+      "cons": [
+        "249 克、宽约 78 毫米，小手单手握持和裤袋携带都更吃力",
+        "后摄硬件与 Pro 相同，差价主要换来大屏和更长续航"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.9 英寸 OLED，最高 120Hz"
+        },
+        {
+          "label": "重量",
+          "value": "249g"
+        },
+        {
+          "label": "续航",
+          "value": "官方视频播放最长 43 小时"
+        },
+        {
+          "label": "影像",
+          "value": "与同代 Pro 相同的后摄系统"
+        },
+        {
+          "label": "芯片",
+          "value": "A20 Pro"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Apple 中国大陆官方售价",
+          "url": "https://www.apple.com.cn/shop/buy-iphone/iphone-18-pro/mjy64ch/a"
+        },
+        {
+          "label": "Apple 中国大陆规格",
+          "url": "https://www.apple.com.cn/iphone-18-pro/specs/"
+        },
+        {
+          "label": "Tom’s Guide 实测",
+          "url": "https://www.tomsguide.com/phones/iphones/iphone-18-pro-and-pro-max-review"
+        },
+        {
+          "label": "TechRadar 实测",
+          "url": "https://www.techradar.com/phones/iphone/iphone-18-pro-and-iphone-18-pro-max-review"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "vivo-x500-pro",
+      "name": "vivo X500 Pro",
+      "brand": "vivo",
+      "price": 6499,
+      "priceNote": "12GB+256GB 国行官方参考价",
+      "released": "2026-09",
+      "scores": {
+        "performance": 97,
+        "camera": 94,
+        "battery": 93,
+        "display": 94,
+        "build": 92,
+        "portability": 84,
+        "system": 90
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
+      "fitFor": "经常拍人像和旅行记录，偏爱小尺寸机身，又想要独立长焦的人",
+      "notFor": "经常从看台拍演出或球赛，优先考虑长焦画质和大屏的人",
+      "pros": [
+        "6.36 英寸机身，约 192–197 克，比同系列 Pro Max 更容易单手拿稳",
+        "3.5 倍光学长焦便于拍人像和稍远处的景物"
+      ],
+      "cons": [
+        "远距离拍摄时，长焦硬件和裁切余量弱于 Pro Max",
+        "6.36 英寸屏幕适合携带，横屏剪片和长时间观影的可用面积较小"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.36 英寸，最高 144Hz"
+        },
+        {
+          "label": "重量",
+          "value": "约 192–197g，因配色而异"
+        },
+        {
+          "label": "电池/充电",
+          "value": "6510mAh / 90W 有线 / 40W 无线"
+        },
+        {
+          "label": "影像",
+          "value": "6400 万像素长焦，3.5 倍光学变焦"
+        }
+      ],
+      "sources": [
+        {
+          "label": "vivo 国行规格与售价",
+          "url": "https://www.vivo.com.cn/vivo/param/x500pro"
+        },
+        {
+          "label": "Digital Trends 实机评测",
+          "url": "https://www.digitaltrends.com/phones/vivo-x500-pro-review/"
+        },
+        {
+          "label": "Indian Express 实机评测",
+          "url": "https://indianexpress.com/article/technology/tech-reviews/vivo-x500-pro-review-10981352/"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "vivo-x500-pro-max",
+      "name": "vivo X500 Pro Max",
+      "brand": "vivo",
+      "price": 6999,
+      "priceNote": "12GB+256GB 国行标准版官方参考价",
+      "released": "2026-09",
+      "scores": {
+        "performance": 97,
+        "camera": 98,
+        "battery": 97,
+        "display": 96,
+        "build": 93,
+        "portability": 58,
+        "system": 90
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
+      "fitFor": "经常拍演出、远景或旅行视频，愿意用大机身换取长焦和续航的人",
+      "notFor": "偏爱单手握持，或希望基础容量版本就支持卫星通信的人",
+      "pros": [
+        "2 亿像素长焦，拍较远主体时比同系列 Pro 更有裁切余量",
+        "6.85 英寸屏幕加 8000mAh 电池，适合长时间户外拍摄"
+      ],
+      "cons": [
+        "约 225–229 克，连拍或长时间举机比 Pro 更累",
+        "标价对应标准版，卫星通信需看另售版本"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.85 英寸，最高 144Hz"
+        },
+        {
+          "label": "重量",
+          "value": "约 225–229g，因配色而异"
+        },
+        {
+          "label": "电池/充电",
+          "value": "8000mAh / 90W 有线 / 40W 无线"
+        },
+        {
+          "label": "影像",
+          "value": "2 亿像素蔡司 APO 长焦"
+        }
+      ],
+      "sources": [
+        {
+          "label": "vivo 国行规格与售价",
+          "url": "https://m.vivo.com.cn/vivo/param/x500promax"
+        },
+        {
+          "label": "GSMArena 实机评测",
+          "url": "https://www.gsmarena.com/vivo_x500_pro_max-review-3009.php"
+        },
+        {
+          "label": "Tom’s Guide 拍摄体验",
+          "url": "https://www.tomsguide.com/phones/i-tested-the-vivo-x500-pro-max-for-3-weeks-and-it-officially-dethroned-the-iphone-18-pro-max-as-my-daily-camera"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "xiaomi-18-pro",
+      "name": "小米 18 Pro",
+      "brand": "小米",
+      "price": 5999,
+      "priceNote": "12GB+256GB 国行小米商城参考价",
+      "released": "2026-09",
+      "scores": {
+        "performance": 96,
+        "camera": 95,
+        "battery": 94,
+        "display": 94,
+        "build": 92,
+        "portability": 79,
+        "system": 85
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
+      "fitFor": "想用后摄自拍、在意快充，又希望机身比大屏旗舰容易携带的人",
+      "notFor": "习惯用大屏看文档、玩游戏，或主要追求连续重度使用时的最长续航的人",
+      "pros": [
+        "6.4 英寸主屏，机身比同代 Pro Max 小",
+        "背屏可辅助后摄自拍，国行 7000mAh 电池支持有线和无线快充"
+      ],
+      "cons": [
+        "约 203 克，小尺寸机身也有一定坠手感",
+        "正屏和电池都小于同代 Pro Max，长时间看视频或游戏的余量更少"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.4 英寸主屏 + 2.7 英寸背屏"
+        },
+        {
+          "label": "重量",
+          "value": "约 203g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "7000mAh / 100W 有线 / 50W 无线"
+        },
+        {
+          "label": "芯片",
+          "value": "第六代骁龙 8 至尊版"
+        }
+      ],
+      "sources": [
+        {
+          "label": "小米商城官方起售价",
+          "url": "https://www.mi.com/shop/aptitude/list?id=62"
+        },
+        {
+          "label": "小米 18 Pro 国行产品页",
+          "url": "https://www.mi.com/prod/xiaomi-18-pro"
+        },
+        {
+          "label": "IT之家国行发布信息",
+          "url": "https://www.ithome.com/0/100/6426.htm"
+        },
+        {
+          "label": "Tom’s Guide 性能实测",
+          "url": "https://www.tomsguide.com/phones/android-phones/i-just-tested-a-phone-with-the-same-chip-that-should-power-samsung-galaxy-s27-and-the-results-are-disappointing"
+        },
+        {
+          "label": "COMPUTER BILD 系列测试",
+          "url": "https://www.computerbild.de/artikel/Tests-Handy-Xiaomi-18-Pro-Max-im-Test-Heisst-nicht-mehr-Ultra-ist-es-aber-4b7b36f-42370121.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "xiaomi-18-pro-max",
+      "name": "小米 18 Pro Max",
+      "brand": "小米",
+      "price": 6999,
+      "priceNote": "12GB+256GB 国行小米商城参考价",
+      "released": "2026-09",
+      "scores": {
+        "performance": 98,
+        "camera": 97,
+        "battery": 99,
+        "display": 96,
+        "build": 92,
+        "portability": 52,
+        "system": 85
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
+      "fitFor": "通勤或出差经常用大屏看内容，同时需要长续航和快充的人",
+      "notFor": "想要轻巧机身，或经常把屏幕转给别人从侧面一起看的人",
+      "pros": [
+        "国行 8500mAh 电池，大屏看视频和导航时有更充足的电量余量",
+        "6.9 英寸主屏适合阅读，背屏可辅助用后摄取景"
+      ],
+      "cons": [
+        "约 235 克，长时间拿在手里或塞进小口袋会更有负担",
+        "防窥效果随观看角度而变，开启时侧面一起看不方便"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.9 英寸主屏 + 2.9 英寸背屏"
+        },
+        {
+          "label": "重量",
+          "value": "约 235g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "8500mAh / 100W 有线 / 50W 无线"
+        },
+        {
+          "label": "芯片",
+          "value": "第六代骁龙 8 超级至尊版"
+        }
+      ],
+      "sources": [
+        {
+          "label": "小米商城官方起售价",
+          "url": "https://www.mi.com/shop/aptitude/list?id=62"
+        },
+        {
+          "label": "小米 18 Pro Max 国行产品页",
+          "url": "https://www.mi.com/prod/xiaomi-18-pro-max"
+        },
+        {
+          "label": "充电头网国行充电实测",
+          "url": "https://www.chongdiantou.com/archives/1792459919710.html"
+        },
+        {
+          "label": "TechRadar 实机评测",
+          "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-18-pro-max-review"
+        },
+        {
+          "label": "Tom’s Guide 防窥屏实测",
+          "url": "https://www.tomsguide.com/phones/android-phones/the-xiaomi-18-pro-max-has-a-built-in-privacy-display-and-its-borderline-useless-compared-to-the-galaxy-s26-ultra"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "oppo-find-x10-pro-max",
+      "name": "OPPO Find X10 Pro Max",
+      "brand": "OPPO",
+      "price": 6799,
+      "priceNote": "12GB+256GB 国行官方参考价",
+      "released": "2026-09",
+      "scores": {
+        "performance": 97,
+        "camera": 98,
+        "battery": 97,
+        "display": 96,
+        "build": 93,
+        "portability": 53,
+        "system": 90
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
+      "fitFor": "旅行时常拍风景和演出，需要宽广视角、独立长焦和充足续航的人",
+      "notFor": "经常单手拍摄，或想用标配直接获得外接超长焦镜头的人",
+      "pros": [
+        "超广角、主摄和独立长焦覆盖三类常用构图，适合在旅行中切换",
+        "国行 8000mAh 电池，适合长时间在外拍摄和导航"
+      ],
+      "cons": [
+        "约 233–235 克，大机身加上较大的相机模组，携带时存在感明显",
+        "演出用外接长焦镜头为可选配件，基础机型价格不含镜头"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.78 英寸，最高 144Hz"
+        },
+        {
+          "label": "重量",
+          "value": "约 233–235g，因配色而异"
+        },
+        {
+          "label": "电池",
+          "value": "8000mAh（典型容量）"
+        },
+        {
+          "label": "影像",
+          "value": "主摄、超广角和长焦均为 2 亿像素"
+        }
+      ],
+      "sources": [
+        {
+          "label": "OPPO 官方商城 12GB+256GB",
+          "url": "https://www.opposhop.cn/cn/web/products/45198.html"
+        },
+        {
+          "label": "OPPO 国行规格",
+          "url": "https://www.oppo.com/cn/smartphones/series-find-x/find-x10-pro-max/specs/"
+        },
+        {
+          "label": "IT之家国行价格记录",
+          "url": "https://m.ithome.com/html/1005943.htm"
+        },
+        {
+          "label": "TechRadar 实机评测",
+          "url": "https://www.techradar.com/phones/oppo-phones/oppo-find-x10-pro-max-review"
+        },
+        {
+          "label": "PhoneArena 实机评测",
+          "url": "https://www.phonearena.com/reviews/oppo-find-x10-pro-max-review_id8058"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
     }
   ]
 }
