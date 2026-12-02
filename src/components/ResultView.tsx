@@ -3,6 +3,7 @@ import type { Answers, Category, Recommendation, RecommendResult } from '../type
 import { verdict } from '../engine/recommend';
 import { freshness } from '../data';
 import { usedPriceHint } from '../engine/used-price';
+import { hasStreetPrice } from '../engine/effective-price';
 import { CompareTable } from './CompareTable';
 
 interface Props {
@@ -172,9 +173,12 @@ function ModelCard({
           <h3 className="model-name">{model.name}</h3>
           <div className="price-line">
             <span>
-              <b>¥{model.price.toLocaleString()}</b>
+              <b>¥{(model.streetPrice?.typical ?? model.price).toLocaleString()}</b>
             </span>
             <span> · {model.priceNote}</span>
+            {hasStreetPrice(model) && (
+              <span className="was-price">标价 ¥{model.price.toLocaleString()}</span>
+            )}
             <span style={{ color: 'var(--muted)' }}> · {model.released} 上市</span>
           </div>
           {(() => {

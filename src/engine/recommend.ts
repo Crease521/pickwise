@@ -7,6 +7,7 @@ import type {
   RecommendResult,
   Recommendation,
 } from '../types';
+import { effectivePrice } from './effective-price.ts';
 
 /** 预算弹性：实际到手价常低于官方标价，允许超出预算 12% 仍参与推荐 */
 export const BUDGET_TOLERANCE = 0.12;
@@ -79,7 +80,11 @@ function valuePercentiles(scored: { model: Model; base: number }[]): Map<string,
   const map = new Map<string, number>();
   if (scored.length < 3) return map;
   const ratios = scored
-    .map((s) => ({ id: s.model.id, ratio: s.model.price > 0 ? s.base / s.model.price : 0 }))
+    .map((s) => {
+      // 每元买到多少分，按实际到手价算 —— 用标价会让国补机型显得不划算
+      const spend = effectivePrice(s.model);
+      return { id: s.model.id, ratio: spend > 0 ? s.base / spend : 0 };
+    })
     .sort((a, b) => a.ratio - b.ratio);
   ratios.forEach((r, index) => map.set(r.id, (index + 0.5) / ratios.length));
   return map;
@@ -128,8 +133,9 @@ export function recommend(category: Category, answers: Answers): RecommendResult
   const blocked: { model: Model; reason: string }[] = [];
   const eligible: Model[] = [];
   for (const model of category.models) {
-    if (model.price > budgetCap) {
-      blocked.push({ model, reason: `超出预算 ¥${Math.round(model.price - answers.budget)}` });
+    const spend = effectivePrice(model);
+    if (spend > budgetCap) {
+      blocked.push({ model, reason: `超出预算 ¥${Math.round(spend - answers.budget)}` });
       continue;
     }
     const missing = missingFeatures(category, model, answers.features);
@@ -200,7 +206,7 @@ export function recommend(category: Category, answers: Answers): RecommendResult
     };
   });
 
-  scored.sort((a, b) => b.match - a.match || a.model.price - b.model.price);
+  scored.sort((a, b) => b.match - a.match || effectivePrice(a.model) - effectivePrice(b.model));
 
   const best = scored[0]?.match ?? 0;
   const nearMiss: NearMiss[] = blocked

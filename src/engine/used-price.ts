@@ -1,4 +1,5 @@
 import type { Model } from '../types';
+import { effectivePrice } from './effective-price.ts';
 
 /**
  * 差价低于这个比例就不建议买二手：
@@ -21,11 +22,18 @@ export function usedPriceHint(model: Model): UsedHint | null {
   const used = model.usedPrice;
   if (!used) return null;
 
-  const save = model.price - used.high;
-  const pct = Math.round((save / model.price) * 100);
+  // 跟实际到手价比，而不是官方标价：
+  // 标价 1,899、国补后 1,163 的耳机，二手 1,000 看似省一半，实则只差一百多
+  const baseline = effectivePrice(model);
+  const save = baseline - used.high;
+  const pct = Math.round((save / baseline) * 100);
 
   if (save <= 0) {
-    return { tone: 'bad', text: `二手价已接近全新（${used.grade}），没有省钱空间` };
+    // 清仓或国补后，全新价可能已经低于二手挂牌价，这时买二手是纯亏
+    return {
+      tone: 'bad',
+      text: `二手 ${used.grade} 约 ¥${used.low.toLocaleString()}-${used.high.toLocaleString()}，与全新到手价（¥${baseline.toLocaleString()}）相当甚至更高，没有买二手的理由`,
+    };
   }
   if (pct < USED_WORTH_IT_PCT * 100) {
     return {

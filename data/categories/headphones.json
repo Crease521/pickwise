@@ -363,7 +363,7 @@
       "name": "AirPods Pro 3",
       "brand": "苹果",
       "price": 1899,
-      "priceNote": "官方价（国补后约 1,163，唯品会常卖 1,659）",
+      "priceNote": "官方标价（唯品会常卖 1,659）",
       "released": "2025-09",
       "scores": {
         "sound": 88,
@@ -421,6 +421,12 @@
         "grade": "9新 箱说全",
         "checkedAt": "2026-12",
         "source": "https://www.v2ex.com/amp/t/1250475"
+      },
+      "streetPrice": {
+        "typical": 1163,
+        "note": "国补 15% 后到手价（国补每人每年一次，需确认地区可用）",
+        "checkedAt": "2026-12",
+        "source": "https://software.it168.com/a2026/1112/6957/000006957464.shtml"
       }
     },
     {

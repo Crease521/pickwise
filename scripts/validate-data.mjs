@@ -125,6 +125,16 @@ function check(file, category) {
     if (model.priceCheckedAt !== undefined && !/^\d{4}-\d{2}$/.test(model.priceCheckedAt)) {
       at(`机型 ${tag} 的 priceCheckedAt 需形如 2026-12，当前为 ${model.priceCheckedAt}`);
     }
+    if (model.streetPrice) {
+      const sp = model.streetPrice;
+      if (!(sp.typical > 0)) at(`机型 ${tag} 的到手价必须大于 0`);
+      if (sp.typical > model.price) {
+        at(`机型 ${tag} 的到手价（${sp.typical}）高于标价（${model.price}），标价与到手价填反了？`);
+      }
+      if (!/^\d{4}-\d{2}$/.test(sp.checkedAt ?? '')) {
+        at(`机型 ${tag} 的到手价 checkedAt 需形如 2026-12`);
+      }
+    }
     if (model.usedPrice) {
       const u = model.usedPrice;
       if (!(u.low > 0 && u.high >= u.low)) {

@@ -12,6 +12,22 @@ export interface Axis {
 }
 
 /** 使用场景画像：决定各评分轴的权重 */
+/**
+ * 实际到手价：算上国补、平台券、促销后大多数人的真实成交价。
+ * 与 price（官方标价/参考价）分开存，因为两者常差 10-30%，
+ * 混用会让预算筛选和"二手划不划算"的判断同时失真。
+ */
+export interface StreetPrice {
+  /** 常见到手价（元） */
+  typical: number;
+  /** 优惠构成说明，如 "国补 15% 封顶 500" */
+  note?: string;
+  /** 最后核对月份（YYYY-MM） */
+  checkedAt: string;
+  /** 报价出处 */
+  source?: string;
+}
+
 export interface UsedPrice {
   /** 常见成交价的低值（元） */
   low: number;
@@ -87,6 +103,8 @@ export interface Model {
    * 要不要承担这个风险应该由用户自己决定，不该被算进匹配度。
    */
   usedPrice?: UsedPrice;
+  /** 实际到手价。缺省表示该机型没有单独核实过到手价，按 price 计。 */
+  streetPrice?: StreetPrice;
 }
 
 export interface Category {

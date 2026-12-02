@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { recommend, normalizeWeights } from '../src/engine/recommend.ts';
 import { freshness } from '../src/engine/freshness.ts';
 import { usedPriceHint } from '../src/engine/used-price.ts';
+import { effectivePrice } from '../src/engine/effective-price.ts';
 
 const load = (name) =>
   JSON.parse(readFileSync(new URL(`../data/categories/${name}.json`, import.meta.url), 'utf8'));
@@ -211,6 +212,44 @@ test('场景隐含要求会过滤候选，且不会给出空结果', () => {
   assert.deepEqual(poor.picked.map((p) => p.model.id), ['light']);
 });
 
+test('预算按实际到手价筛，不按官方标价', () => {
+  const cat = {
+    id: 't', name: '测试', fallbackProfile: 'p', dataVersion: '2026-12',
+    axes: [{ id: 'performance', label: '性能' }],
+    profiles: [{ id: 'p', label: '场景', weights: { performance: 1 } }],
+    features: [],
+    budget: { min: 0, max: 99999, step: 100, default: 5500, presets: [] },
+    models: [
+      // 标价 5,999 超预算，但国补后 5,199 买得到
+      { id: 'a', name: '标价高到手低', brand: 'X', price: 5999, priceNote: '', released: '2026',
+        scores: { performance: 90 }, features: [], fitFor: '', notFor: '', pros: [], cons: [], specs: [],
+        streetPrice: { typical: 5199, checkedAt: '2026-12' } },
+      // 没有到手价，按标价算，超预算
+      { id: 'b', name: '持平', brand: 'Y', price: 6200, priceNote: '', released: '2026',
+        scores: { performance: 80 }, features: [], fitFor: '', notFor: '', pros: [], cons: [], specs: [] },
+    ],
+  };
+  const r = recommend(cat, { budget: 5500, profiles: ['p'], features: [], brands: [] });
+  assert.deepEqual(r.picked.map((x) => x.model.id), ['a'], '到手价买得起就该入选');
+  assert.equal(r.nearMiss[0].model.id, 'b');
+
+  assert.equal(effectivePrice(cat.models[0]), 5199);
+  assert.equal(effectivePrice(cat.models[1]), 6200, '没填到手价就退回标价');
+});
+
+test('二手劝退以到手价为基准', () => {
+  const base = { id: 'x', name: 'X', brand: 'B', priceNote: '', released: '2026',
+    scores: {}, features: [], fitFor: '', notFor: '', pros: [], cons: [], specs: [] };
+  // 标价 1,899、国补后 1,163；二手 1,000 ~ 1,200
+  // 若按标价算，省 37% 显得划算；按到手价算只省 0-14%，应当劝退
+  const hint = usedPriceHint({
+    ...base, price: 1899,
+    streetPrice: { typical: 1163, checkedAt: '2026-12' },
+    usedPrice: { low: 950, high: 1200, grade: '9新', checkedAt: '2026-12' },
+  });
+  assert.equal(hint.tone, 'bad');
+});
+
 test('二手价只判断值不值，不参与排序', () => {
   const base = { id: 'x', name: 'X', brand: 'B', priceNote: '', released: '2026',
     scores: {}, features: [], fitFor: '', notFor: '', pros: [], cons: [], specs: [] };
@@ -228,7 +267,7 @@ test('二手价只判断值不值，不参与排序', () => {
   // 二手比全新还贵（清仓新机低于二手均价，真实发生过）
   const inverted = usedPriceHint({ ...base, price: 2583, usedPrice: { low: 2400, high: 2600, grade: '95 新', checkedAt: '2026-12' } });
   assert.equal(inverted.tone, 'bad');
-  assert.match(inverted.text, /没有省钱空间/);
+  assert.match(inverted.text, /没有买二手的理由/);
 
   // 没填二手价就不显示，不能造一个空提示
   assert.equal(usedPriceHint({ ...base, price: 3000 }), null);

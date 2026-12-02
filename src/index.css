@@ -457,6 +457,14 @@ input[type='range'] {
   font-size: 13.5px;
 }
 
+/* 到手价旁边的原标价，划掉表示参考 */
+.was-price {
+  margin-left: 6px;
+  color: var(--muted);
+  text-decoration: line-through;
+  font-size: 12.5px;
+}
+
 /* 二手参考价：省得多用中性色，省得少用警示色 */
 .used-hint {
   margin: 6px 0 0;
