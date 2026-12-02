@@ -496,6 +496,455 @@
       ],
       "confidence": "medium",
       "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "asus-tuf6-pro",
+      "name": "华硕天选 6 Pro",
+      "brand": "华硕",
+      "price": 8244,
+      "priceNote": "i7-14650HX + RTX 5060 16G+1TB 京东券后",
+      "released": "2025-05",
+      "scores": {
+        "performance": 93,
+        "portability": 42,
+        "battery": 50,
+        "screen": 84,
+        "build": 72,
+        "expand": 88
+      },
+      "features": [
+        "dgpu",
+        "upgradeable",
+        "thunderbolt",
+        "numpad"
+      ],
+      "fitFor": "要一台能带走的中端游戏本，预算八千多",
+      "notFor": "追求 240Hz 高刷、或在意外观做工的人",
+      "pros": [
+        "2.25kg 配 90Wh，同价位 16 英寸游戏本多在 2.4kg/80Wh，便携和离电续航都占优",
+        "双内存插槽双 M.2，带 RJ45 网口和 USB4，外接不用另买转接"
+      ],
+      "cons": [
+        "屏只有 165Hz，同价位竞品已到 240Hz，FPS 帧率上限吃亏",
+        "不支持指纹识别，低配 512GB 装两三个 3A 就满"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "16 英寸 2.5K 165Hz"
+        },
+        {
+          "label": "重量",
+          "value": "2.25kg"
+        },
+        {
+          "label": "电池",
+          "value": "90Wh"
+        },
+        {
+          "label": "CPU/GPU",
+          "value": "i7-14650HX + RTX 5060 115W"
+        }
+      ],
+      "sources": [
+        {
+          "label": "比价平台",
+          "url": "https://compare.fenxianglife.com/p/asus-6-pro-2025-vij74qojsz.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "hp-omen11",
+      "name": "惠普暗影精灵 11",
+      "brand": "惠普",
+      "price": 10999,
+      "priceNote": "i7-14650HX + RTX 5060 16G+1TB（监测期最高价，史低 7,279）",
+      "released": "2025-05",
+      "scores": {
+        "performance": 93,
+        "portability": 36,
+        "battery": 44,
+        "screen": 88,
+        "build": 74,
+        "expand": 84
+      },
+      "features": [
+        "dgpu",
+        "upgradeable",
+        "numpad"
+      ],
+      "fitFor": "要 240Hz 高刷屏打竞技游戏的玩家",
+      "notFor": "现在就想买的人——这个价位明显偏高",
+      "pros": [
+        "16 英寸 2.5K 240Hz、500nits，刷新率和亮度在一线品牌里靠前",
+        "i7-14650HX 16 核 24 线程，多开和剪辑渲染的多核余量足"
+      ],
+      "cons": [
+        "当前 10,999 是监测期最高价，比史低高 51%，此刻入手不划算",
+        "没有雷电/USB4，USB-C 只有一个，外接双屏要吃紧；2.43kg 也不便携"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "16 英寸 2.5K 240Hz"
+        },
+        {
+          "label": "重量",
+          "value": "2.43kg"
+        },
+        {
+          "label": "电池",
+          "value": "83Wh"
+        },
+        {
+          "label": "CPU/GPU",
+          "value": "i7-14650HX + RTX 5060"
+        }
+      ],
+      "sources": [
+        {
+          "label": "比价平台",
+          "url": "https://compare.fenxianglife.com/p/hp-11-2025-drcjpm2f2r.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "mechrevo-jiguangx",
+      "name": "机械革命极光 X 2026",
+      "brand": "机械革命",
+      "price": 8599,
+      "priceNote": "i7-13700HX + RTX 5060 16G+1TB 京东专营店",
+      "released": "2026",
+      "scores": {
+        "performance": 90,
+        "portability": 40,
+        "battery": 42,
+        "screen": 86,
+        "build": 68,
+        "expand": 88
+      },
+      "features": [
+        "dgpu",
+        "upgradeable",
+        "numpad"
+      ],
+      "fitFor": "预算八千五，只要满血显卡和大屏，不在乎牌子",
+      "notFor": "看重售后网点、或需要雷电接口的人",
+      "pros": [
+        "8,599 给到 115W 满血 RTX 5060 和 2.5K 180Hz 500nits 屏，显卡功耗没缩水",
+        "双内存插槽双 M.2，起步 16G/1TB 之后还能自己加到 32G 以上"
+      ],
+      "cons": [
+        "i7-13700HX 是 13 代平台，能效和离电续航落后 2026 款新 U",
+        "走第三方渠道，售后网点少于一线品牌；2.3kg 厚 22mm 偏厚"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "16 英寸 2.5K 180Hz"
+        },
+        {
+          "label": "重量",
+          "value": "2.3kg"
+        },
+        {
+          "label": "电池",
+          "value": "80Wh"
+        },
+        {
+          "label": "CPU/GPU",
+          "value": "i7-13700HX + RTX 5060 115W"
+        }
+      ],
+      "sources": [
+        {
+          "label": "比价平台",
+          "url": "https://compare.fenxianglife.com/p/mechrevo-x-2026-77pwziamlw.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "legion-r7000p-2026",
+      "name": "联想拯救者 R7000P 2026",
+      "brand": "联想",
+      "price": 10699,
+      "priceNote": "R9-8940HX + RTX 5060 16G+1TB（京东授权店国补价）",
+      "released": "2026",
+      "scores": {
+        "performance": 94,
+        "portability": 38,
+        "battery": 46,
+        "screen": 88,
+        "build": 78,
+        "expand": 88
+      },
+      "features": [
+        "dgpu",
+        "upgradeable",
+        "numpad"
+      ],
+      "fitFor": "要售后省心、打游戏兼顾剪片子的学生",
+      "notFor": "预算卡在八千、或需要雷电接口的人",
+      "pros": [
+        "240Hz 2.5K 屏加 115W 满血 RTX 5060，高负载不降频的用户反馈集中",
+        "80Wh 电池支持 140W PD 快充，RJ45、HDMI 2.1、SD 读卡器齐全"
+      ],
+      "cons": [
+        "同配比天选 6 Pro 贵约 2,400，溢价主要来自品牌和售后网络",
+        "没有雷电/USB4，社区反馈有少数 AMD 平台驱动小毛病，收货要验机"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "16 英寸 2.5K 240Hz"
+        },
+        {
+          "label": "重量",
+          "value": "2.35kg"
+        },
+        {
+          "label": "电池",
+          "value": "80Wh"
+        },
+        {
+          "label": "CPU/GPU",
+          "value": "R9-8940HX + RTX 5060"
+        }
+      ],
+      "sources": [
+        {
+          "label": "联想商城",
+          "url": "https://www.lenovo.com.cn/wiki/product-1057945.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "asus-vivobook-pro16",
+      "name": "华硕无畏 Pro 16 2026",
+      "brand": "华硕",
+      "price": 6799,
+      "priceNote": "Ultra 7 356H 16G+512G 京东自营（官方店约 6,085）",
+      "released": "2026",
+      "scores": {
+        "performance": 78,
+        "portability": 76,
+        "battery": 86,
+        "screen": 92,
+        "build": 80,
+        "expand": 70
+      },
+      "features": [
+        "thunderbolt",
+        "numpad"
+      ],
+      "fitFor": "要一块好屏看片、写东西，偶尔剪点视频",
+      "notFor": "要打大型游戏、或需要独显的人",
+      "pros": [
+        "16 英寸 165Hz OLED、1100 尼特、100% P3，同价位屏幕规格突出",
+        "1.69kg 在 16 英寸里偏轻，雷电 4 加全尺寸接口还带数字小键盘"
+      ],
+      "cons": [
+        "核显只有 4 个 Xe 核心，重 GPU 负载和大型游戏明显不够",
+        "16G+512G 起步，升到 32G+1T 要 8,499；OLED 镜面屏强光下反光"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "16 英寸 2.5K 165Hz OLED"
+        },
+        {
+          "label": "重量",
+          "value": "1.69kg"
+        },
+        {
+          "label": "电池",
+          "value": "80Wh"
+        },
+        {
+          "label": "CPU",
+          "value": "酷睿 Ultra 7 356H（核显）"
+        }
+      ],
+      "sources": [
+        {
+          "label": "比价平台",
+          "url": "https://compare.fenxianglife.com/p/asus-pro16-2026-yhky5dkqru.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "honor-magicbook-pro14",
+      "name": "荣耀 MagicBook Pro 14",
+      "brand": "荣耀",
+      "price": 6109,
+      "priceNote": "Ultra 5 225H 32G+1T 京东自营券后",
+      "released": "2025",
+      "scores": {
+        "performance": 74,
+        "portability": 90,
+        "battery": 94,
+        "screen": 92,
+        "build": 82,
+        "expand": 45
+      },
+      "features": [],
+      "fitFor": "要一整天不插电、屏幕好，主要写文档看资料",
+      "notFor": "需要独显、雷电接口或以后升级内存的人",
+      "pros": [
+        "92Wh 电池实测续航 12 小时以上，外出一天基本不用带充电器",
+        "1.37kg 配 3.1K 120Hz OLED，清晰度和色彩是好评最集中的点"
+      ],
+      "cons": [
+        "无独显也无雷电/USB4，外接高速扩展坞和图形任务受限",
+        "内存板载封顶 32GB 不可升级；高负载风扇声可闻，长时渲染会降频"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "14.6 英寸 3.1K 120Hz OLED"
+        },
+        {
+          "label": "重量",
+          "value": "1.37kg"
+        },
+        {
+          "label": "电池",
+          "value": "92Wh"
+        },
+        {
+          "label": "内存/硬盘",
+          "value": "32GB 板载 + 1TB"
+        }
+      ],
+      "sources": [
+        {
+          "label": "比价平台",
+          "url": "https://compare.fenxianglife.com/p/honor-magicbook-pro-14-2025-yrbzqzgijs.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "redmi-book-pro14",
+      "name": "Redmi Book Pro 14",
+      "brand": "小米",
+      "price": 6204,
+      "priceNote": "Ultra 5 225H 32G+1T 京东自营券后（16G+512G 约 5,014）",
+      "released": "2025",
+      "scores": {
+        "performance": 74,
+        "portability": 86,
+        "battery": 88,
+        "screen": 86,
+        "build": 78,
+        "expand": 60
+      },
+      "features": [
+        "thunderbolt"
+      ],
+      "fitFor": "预算六千，要雾面屏和齐全接口的学生",
+      "notFor": "要 OLED 观感、或需要独显的人",
+      "pros": [
+        "2.8K 120Hz 雾面 LCD，白天靠窗办公反光小，看文档比镜面 OLED 省心",
+        "80Wh 加 100W 快充，双硬盘位、雷电 4 和 HDMI 2.1 都给到"
+      ],
+      "cons": [
+        "内存板载封顶 32GB，无独显，大型游戏和三维渲染不适合",
+        "1.45kg 在 14 英寸里不算轻，离电性能下降、高负载风扇声明显"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "14 英寸 2.8K 120Hz LCD"
+        },
+        {
+          "label": "重量",
+          "value": "1.45kg"
+        },
+        {
+          "label": "电池",
+          "value": "80Wh"
+        },
+        {
+          "label": "内存/硬盘",
+          "value": "32GB 板载 + 1TB"
+        }
+      ],
+      "sources": [
+        {
+          "label": "比价平台",
+          "url": "https://compare.fenxianglife.com/p/redmi-book-pro-14-2025-3mwmhzvfej.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "dell-xps13-air",
+      "name": "戴尔 XPS 13 Air 2026",
+      "brand": "戴尔",
+      "price": 7649,
+      "priceNote": "Core 5 320 16G+512G 2.5K 触控（史低 6,799）",
+      "released": "2026",
+      "scores": {
+        "performance": 66,
+        "portability": 98,
+        "battery": 70,
+        "screen": 90,
+        "build": 90,
+        "expand": 30
+      },
+      "features": [
+        "thunderbolt",
+        "touch"
+      ],
+      "fitFor": "天天出差、包里越轻越好，只做文档和会议",
+      "notFor": "要接口齐全、或多任务重载的人",
+      "pros": [
+        "1.0kg / 12.7mm，这一档里便携性最好，CNC 铝外壳质感口碑好",
+        "2.5K 120Hz 触控屏配 500 尼特、100% P3，加人脸识别和预装 Office"
+      ],
+      "cons": [
+        "只有 2 个 USB-C，接投影或 U 盘必须带拓展坞",
+        "52Wh 电池偏小；7,600 元档别家普遍 32G+1T，这台只有 16G+512G"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "13.4 英寸 2.5K 120Hz 触控"
+        },
+        {
+          "label": "重量",
+          "value": "1.0kg"
+        },
+        {
+          "label": "电池",
+          "value": "52Wh"
+        },
+        {
+          "label": "CPU",
+          "value": "酷睿 5 320（核显）"
+        }
+      ],
+      "sources": [
+        {
+          "label": "京东选购指南",
+          "url": "https://dir.jd.com/guide/jd-geo-guide-dai-er-13-ying-cun-bi-ji-ben-dian-nao-v1"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
     }
   ]
 }
