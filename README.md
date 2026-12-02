@@ -3,7 +3,7 @@
 > 不懂参数的人，也能买到不后悔的电子产品。
 
 **在线试用** → <https://crease521.github.io/pickwise/>
-**安卓安装包** → [最新 Release](https://github.com/Crease521/pickwise/releases/latest)（debug 签名，可直接侧载，Android 7.0+）
+**安卓安装包** → [最新 Release](https://github.com/Crease521/pickwise/releases/latest)：`.apk` 侧载安装，`.aab` 提交应用商店（Android 7.0+，release 签名）
 
 用问答的方式帮非数码爱好者做购买决策：**预算 → 用途 → 硬性要求 → 给出 3 款推荐**，并且对每一款都说清楚「为什么适合你」和「哪里会踩坑」。
 
@@ -65,11 +65,15 @@ npm test             # 跑推荐引擎的行为测试
 npm run android:sync # 构建并把产物同步进安卓工程
 ```
 
-安卓打包（需要 JDK 17 + Android SDK，或用仓库里的 CI）：
+安卓打包（需要 JDK 21 + Android SDK，或用仓库里的 CI）：
 
 ```bash
-npx cap open android   # 用 Android Studio 打开，然后 Build APK
+npm run android:sync                  # 构建并同步进安卓工程
+cd android && ./gradlew assembleRelease   # 签名 APK（侧载）
+cd android && ./gradlew bundleRelease     # 签名 AAB（上架）
 ```
+
+签名密钥、版本号规则、各商店提交要求见 [发布与上架](docs/RELEASE.md)。**密钥库丢失 = 永远无法更新，务必先读那一节。**
 
 ---
 
