@@ -1,0 +1,57 @@
+name: 数据核价提醒
+
+# 每月 1 日早上 9 点（北京时间）检查一次：
+# 哪些机型的价格超过 6 个月没核对，列成一个 Issue，核对完自动关闭。
+on:
+  schedule:
+    - cron: '0 1 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # 脚本只打印过期数量，Markdown 报告写到 freshness-report.md
+      - name: 生成核价报告
+        id: report
+        run: echo "count=$(node scripts/check-freshness.mjs)" >> "$GITHUB_OUTPUT"
+
+      - name: 创建或更新提醒 Issue
+        if: steps.report.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="数据核价提醒：${{ steps.report.outputs.count }} 款机型待核对"
+          EXISTING=$(gh issue list --state open --search '数据核价提醒 in:title' \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --title "$TITLE" --body-file freshness-report.md
+            echo "已更新 Issue #$EXISTING"
+          else
+            gh issue create --title "$TITLE" --body-file freshness-report.md
+          fi
+
+      # 全部新鲜时把上一轮的提醒关掉，免得 Issue 列表里挂着已经解决的问题
+      - name: 全部新鲜则关闭旧 Issue
+        if: steps.report.outputs.count == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          EXISTING=$(gh issue list --state open --search '数据核价提醒 in:title' \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --comment "所有机型都在 6 个月内核对过，自动关闭。"
+            echo "已关闭 Issue #$EXISTING"
+          else
+            echo "没有待关闭的 Issue"
+          fi

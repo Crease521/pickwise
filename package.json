@@ -13,7 +13,8 @@
     "validate": "node scripts/validate-data.mjs",
     "android:sync": "npm run build && npx cap sync android",
     "android:open": "npx cap open android",
-    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "freshness": "node scripts/check-freshness.mjs"
   },
   "dependencies": {
     "@capacitor/app": "^9.0.2",
