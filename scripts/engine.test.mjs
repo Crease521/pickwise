@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { recommend, normalizeWeights } from '../src/engine/recommend.ts';
 import { freshness } from '../src/engine/freshness.ts';
+import { usedPriceHint } from '../src/engine/used-price.ts';
 
 const load = (name) =>
   JSON.parse(readFileSync(new URL(`../data/categories/${name}.json`, import.meta.url), 'utf8'));
@@ -208,6 +209,29 @@ test('场景隐含要求会过滤候选，且不会给出空结果', () => {
   const poor = recommend(cat, { ...answers, budget: 5500 });
   assert.equal(poor.profileRequirement.applied, false);
   assert.deepEqual(poor.picked.map((p) => p.model.id), ['light']);
+});
+
+test('二手价只判断值不值，不参与排序', () => {
+  const base = { id: 'x', name: 'X', brand: 'B', priceNote: '', released: '2026',
+    scores: {}, features: [], fitFor: '', notFor: '', pros: [], cons: [], specs: [] };
+
+  // 省得多：值得考虑
+  const worth = usedPriceHint({ ...base, price: 3000, usedPrice: { low: 1500, high: 1800, grade: '95 新', checkedAt: '2026-12' } });
+  assert.equal(worth.tone, 'ok');
+  assert.match(worth.text, /省约 ¥1,200（40%）/);
+
+  // 只省 10%：明确劝退，而不是含糊地说"能省一点"
+  const barely = usedPriceHint({ ...base, price: 3000, usedPrice: { low: 2600, high: 2700, grade: '99 新', checkedAt: '2026-12' } });
+  assert.equal(barely.tone, 'bad');
+  assert.match(barely.text, /不值得/);
+
+  // 二手比全新还贵（清仓新机低于二手均价，真实发生过）
+  const inverted = usedPriceHint({ ...base, price: 2583, usedPrice: { low: 2400, high: 2600, grade: '95 新', checkedAt: '2026-12' } });
+  assert.equal(inverted.tone, 'bad');
+  assert.match(inverted.text, /没有省钱空间/);
+
+  // 没填二手价就不显示，不能造一个空提示
+  assert.equal(usedPriceHint({ ...base, price: 3000 }), null);
 });
 
 test('价格时效按机型统计，不按品类一刀切', () => {

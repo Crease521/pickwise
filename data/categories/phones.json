@@ -337,7 +337,13 @@
         }
       ],
       "confidence": "medium",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 1450,
+        "high": 1700,
+        "grade": "95 新 12+256",
+        "checkedAt": "2026-12"
+      }
     },
     {
       "id": "iphone-16",
@@ -515,7 +521,13 @@
         }
       ],
       "confidence": "medium",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 2500,
+        "high": 2800,
+        "grade": "95 新 12+256",
+        "checkedAt": "2026-12"
+      }
     },
     {
       "id": "redmi-k80",
@@ -573,7 +585,13 @@
         }
       ],
       "confidence": "medium",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 1400,
+        "high": 1600,
+        "grade": "95 新 12+256",
+        "checkedAt": "2026-12"
+      }
     },
     {
       "id": "honor-magic7",
@@ -752,7 +770,13 @@
         }
       ],
       "confidence": "low",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 1400,
+        "high": 1600,
+        "grade": "95 新 12+256",
+        "checkedAt": "2026-12"
+      }
     }
   ]
 }

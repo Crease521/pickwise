@@ -125,6 +125,20 @@ function check(file, category) {
     if (model.priceCheckedAt !== undefined && !/^\d{4}-\d{2}$/.test(model.priceCheckedAt)) {
       at(`机型 ${tag} 的 priceCheckedAt 需形如 2026-12，当前为 ${model.priceCheckedAt}`);
     }
+    if (model.usedPrice) {
+      const u = model.usedPrice;
+      if (!(u.low > 0 && u.high >= u.low)) {
+        at(`机型 ${tag} 的二手价 low/high 不合法：${u.low}/${u.high}`);
+      }
+      // 二手价高于全新价，说明数据填反了或口径错了
+      if (u.high >= model.price) {
+        warnings.push(`${file}: 机型 ${tag} 的二手价上限（${u.high}）不低于全新价（${model.price}），请复核`);
+      }
+      if (!/^\d{4}-\d{2}$/.test(u.checkedAt ?? '')) {
+        at(`机型 ${tag} 的二手价 checkedAt 需形如 2026-12`);
+      }
+      if (!u.grade) at(`机型 ${tag} 的二手价缺少 grade（成色口径）`);
+    }
     if (!model.priceCheckedAt) {
       warnings.push(`${file}: 机型 ${tag} 尚未标注 priceCheckedAt（价格未核对）`);
     }

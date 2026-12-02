@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Answers, Category, Recommendation, RecommendResult } from '../types';
 import { verdict } from '../engine/recommend';
 import { freshness } from '../data';
+import { usedPriceHint } from '../engine/used-price';
 import { CompareTable } from './CompareTable';
 
 interface Props {
@@ -176,6 +177,11 @@ function ModelCard({
             <span> · {model.priceNote}</span>
             <span style={{ color: 'var(--muted)' }}> · {model.released} 上市</span>
           </div>
+          {(() => {
+            const hint = usedPriceHint(model);
+            if (!hint) return null;
+            return <p className={`used-hint ${hint.tone}`}>{hint.text}</p>;
+          })()}
         </div>
         <div className="match">
           <div className="num">

@@ -457,6 +457,25 @@ input[type='range'] {
   font-size: 13.5px;
 }
 
+/* 二手参考价：省得多用中性色，省得少用警示色 */
+.used-hint {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.used-hint.ok {
+  color: var(--muted);
+}
+
+.used-hint.bad {
+  color: #9a5b1e;
+  background: #fdf4e7;
+  border-radius: 6px;
+  padding: 5px 8px;
+  display: inline-block;
+}
+
 .scene-note {
   margin: -6px 0 18px;
   font-size: 12.5px;

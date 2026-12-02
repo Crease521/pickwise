@@ -12,6 +12,17 @@ export interface Axis {
 }
 
 /** 使用场景画像：决定各评分轴的权重 */
+export interface UsedPrice {
+  /** 常见成交价的低值（元） */
+  low: number;
+  /** 常见成交价的高值（元） */
+  high: number;
+  /** 成色与容量口径，如 "95 新 12+256" */
+  grade: string;
+  /** 最后核对月份（YYYY-MM） */
+  checkedAt: string;
+}
+
 export interface Profile {
   /**
    * 该场景隐含的硬性要求（如"重度游戏"必须带独显）。
@@ -68,6 +79,12 @@ export interface Model {
   confidence?: 'high' | 'medium' | 'low';
   /** 该机型价格最后一次核对的月份（YYYY-MM）。缺省表示尚未核价。 */
   priceCheckedAt?: string;
+  /**
+   * 二手参考价。只用来展示"买二手能省多少"，不参与推荐排序：
+   * 二手没有保修、电池有损耗、成色不可控，风险结构和全新机不同，
+   * 要不要承担这个风险应该由用户自己决定，不该被算进匹配度。
+   */
+  usedPrice?: UsedPrice;
 }
 
 export interface Category {
