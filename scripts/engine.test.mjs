@@ -213,6 +213,34 @@ test('场景隐含要求会过滤候选，且不会给出空结果', () => {
   assert.deepEqual(poor.picked.map((p) => p.model.id), ['light']);
 });
 
+test('勾了品牌，该品牌必须排在前面', () => {
+  const cat = {
+    id: 't', name: '测试', fallbackProfile: 'p', dataVersion: '2026-12',
+    axes: [{ id: 'performance', label: '性能' }],
+    profiles: [{ id: 'p', label: '场景', weights: { performance: 1 } }],
+    features: [],
+    budget: { min: 0, max: 99999, step: 100, default: 5000, presets: [] },
+    models: [
+      { id: 'a', name: '别家高分', brand: '小米', price: 4000, priceNote: '', released: '2026',
+        scores: { performance: 98 }, features: [], fitFor: '', notFor: '', pros: [], cons: [], specs: [] },
+      { id: 'b', name: '苹果低分', brand: '苹果', price: 4000, priceNote: '', released: '2026',
+        scores: { performance: 70 }, features: [], fitFor: '', notFor: '', pros: [], cons: [], specs: [] },
+    ],
+  };
+  const r = recommend(cat, { budget: 5000, profiles: ['p'], features: [], brands: ['苹果'] });
+  assert.equal(r.picked[0].model.id, 'b', '选中的品牌排第一，即使分数更低');
+  assert.equal(r.picked[1].model.id, 'a', '其他品牌接在后面，不是被删掉');
+  assert.equal(r.brandFallback, undefined);
+
+  // 预算内买不到所选品牌时，要明说差多少钱，而不是默默换品牌
+  const cat2 = { ...cat, models: [{ ...cat.models[1], price: 9000 }, cat.models[0]] };
+  const r2 = recommend(cat2, { budget: 5000, profiles: ['p'], features: [], brands: ['苹果'] });
+  assert.equal(r2.picked[0].model.id, 'a', '退回到其他品牌');
+  assert.ok(r2.brandFallback, '必须带出品牌回退说明');
+  assert.equal(r2.brandFallback.cheapest.name, '苹果低分');
+  assert.equal(r2.brandFallback.cheapest.gap, 4000);
+});
+
 test('备选要能说清输在哪，而不是只报个百分比', () => {
   const mk = (id, name, price, match, cs) => ({
     model: { id, name, brand: 'B', price, priceNote: '', released: '2026',

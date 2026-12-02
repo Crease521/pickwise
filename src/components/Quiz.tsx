@@ -162,7 +162,9 @@ export function Quiz({ category, onSubmit, onBack, initial }: Props) {
 
           <div className="field-block">
             <h3>品牌偏好</h3>
-            <p className="sub">选填。只在同等条件下加分，不会把其他品牌全砍掉。</p>
+            <p className="sub">
+              选填。选了就优先推荐这些品牌；如果预算内买不到，会告诉你差多少钱。
+            </p>
             <div className="chips">
               {brandList.map((brand) => (
                 <button

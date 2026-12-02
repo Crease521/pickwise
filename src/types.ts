@@ -184,10 +184,19 @@ export interface ProfileRequirement {
   applied: boolean;
 }
 
+export interface BrandFallback {
+  /** 用户勾选的品牌 */
+  requested: string[];
+  /** 该品牌里最便宜的一款（可能仍超预算） */
+  cheapest?: { name: string; price: number; gap: number };
+}
+
 export interface RecommendResult {
   picked: Recommendation[];
   nearMiss: NearMiss[];
   profileRequirement?: ProfileRequirement;
+  /** 勾了品牌但预算内没有合格机型时，用于如实说明 */
+  brandFallback?: BrandFallback;
   /** 品类内被排除的机型总数，用于"共筛掉 N 款"的说明 */
   screenedOut: number;
   /** 数据版本提示 */

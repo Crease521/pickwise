@@ -1,5 +1,6 @@
 import type {
   Answers,
+  BrandFallback,
   Category,
   Contribution,
   Model,
@@ -206,7 +207,18 @@ export function recommend(category: Category, answers: Answers): RecommendResult
     };
   });
 
-  scored.sort((a, b) => b.match - a.match || effectivePrice(a.model) - effectivePrice(b.model));
+  /**
+   * 品牌：用户勾了品牌就是明确约束，不是"同等条件下加分"。
+   * 先在同品牌内按匹配度排，再把其他品牌接在后面；
+   * 这样即便别家分数更高，也不会把用户已经选定的品牌挤下去。
+   */
+  const byMatch = (a: { match: number; model: Model }, b: { match: number; model: Model }) =>
+    b.match - a.match || effectivePrice(a.model) - effectivePrice(b.model);
+  const wantedBrands = answers.brands;
+  const preferred = scored.filter((r) => wantedBrands.includes(r.model.brand)).sort(byMatch);
+  const others = scored.filter((r) => !wantedBrands.includes(r.model.brand)).sort(byMatch);
+  scored.length = 0;
+  scored.push(...preferred, ...others);
 
   const best = scored[0]?.match ?? 0;
   const nearMiss: NearMiss[] = blocked
@@ -218,8 +230,30 @@ export function recommend(category: Category, answers: Answers): RecommendResult
     .sort((a, b) => a.gap - b.gap)
     .slice(0, 3);
 
+  /**
+   * 勾了品牌但预算内一台都不合格时，不能默默换成别家——
+   * 要告诉用户"你选的品牌差多少钱"，让他自己决定加预算还是换品牌。
+   */
+  let brandFallback: BrandFallback | undefined;
+  if (wantedBrands.length > 0 && preferred.length === 0) {
+    const cheap = category.models
+      .filter((m) => wantedBrands.includes(m.brand))
+      .sort((a, b) => effectivePrice(a) - effectivePrice(b));
+    brandFallback = {
+      requested: wantedBrands,
+      cheapest: cheap[0]
+        ? {
+            name: cheap[0].name,
+            price: effectivePrice(cheap[0]),
+            gap: Math.round(effectivePrice(cheap[0]) - answers.budget),
+          }
+        : undefined,
+    };
+  }
+
   return {
     picked: scored.slice(0, MAX_RESULTS),
+    brandFallback,
     nearMiss,
     profileRequirement:
       requiredByProfile.length > 0

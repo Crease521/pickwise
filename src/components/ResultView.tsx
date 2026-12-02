@@ -56,6 +56,19 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
           从 {category.models.length} 款里筛出 {result.picked.length} 款
           {result.screenedOut > 0 && `，另有 ${result.screenedOut} 款因条件不符被排除`}。
         </p>
+        {result.brandFallback && (
+          <div className="brand-fallback">
+            你选了「{result.brandFallback.requested.join('、')}」，但
+            {result.brandFallback.cheapest
+              ? `预算内没有合格的机型——该品牌最便宜的 ${result.brandFallback.cheapest.name} 到手 ¥${result.brandFallback.cheapest.price.toLocaleString()}，${
+                  result.brandFallback.cheapest.gap > 0
+                    ? `超出预算 ¥${result.brandFallback.cheapest.gap.toLocaleString()}`
+                    : '但与你的硬性要求不符'
+                }。`
+              : '该品类目前没有收录这个品牌。'}
+            下面是其他品牌的结果。
+          </div>
+        )}
         {result.profileRequirement && (
           <p className="scene-note">
             {result.profileRequirement.applied

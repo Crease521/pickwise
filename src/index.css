@@ -457,6 +457,18 @@ input[type='range'] {
   font-size: 13.5px;
 }
 
+/* 勾了品牌但预算内买不到时的说明 */
+.brand-fallback {
+  background: #fdf4e7;
+  border: 1px solid #f0dcc0;
+  color: #7a4a12;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 0 0 16px;
+}
+
 /* 备选为什么没被选中：一句话说清输在哪 */
 .why-not {
   margin: 8px 0 0;
