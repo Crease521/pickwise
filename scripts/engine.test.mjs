@@ -51,6 +51,28 @@ test('超预算的机型不会出现在推荐里，而是进"差一点"', () => 
   assert.ok(!result.nearMiss.every((n) => n.model.price <= 2600));
 });
 
+test('严格预算和弹性预算各自包含上限，旧作答继续使用弹性预算', () => {
+  const original = phones.models[0];
+  const category = {
+    ...phones,
+    models: [2000, 2000.05, 2240, 2241].map((price) => ({
+      ...original,
+      id: String(price),
+      price,
+      streetPrice: undefined,
+    })),
+  };
+  const answers = { ...base, budget: 2000, purchaseMode: 'new' };
+  const strict = recommend(category, { ...answers, allowOverBudget: false });
+  assert.deepEqual(strict.picked.map(({ model }) => model.price), [2000]);
+  assert.ok(strict.nearMiss.some(({ reason }) => reason === '超出预算 ¥0.05'));
+  assert.ok(strict.nearMiss.some(({ reason }) => reason === '超出预算 ¥240'));
+
+  const flexible = recommend(category, { ...answers, allowOverBudget: true });
+  assert.deepEqual(flexible.picked.map(({ model }) => model.price), [2000, 2000.05, 2240]);
+  assert.deepEqual(recommend(category, answers), flexible);
+});
+
 test('硬性要求是硬筛：缺一项就出局', () => {
   const result = recommend(phones, {
     ...base,
@@ -245,6 +267,13 @@ test('二手能参与排序：都看时按更便宜的那方式计价', () => {
   assert.deepEqual(onlyUsed.picked.map((x) => x.model.id), ['old']);
   assert.ok(onlyUsed.nearMiss.some((n) => n.model.id === 'newish'), '无二手报价的进差一点');
 
+  const noUsedQuote = recommend(cat, { ...base, purchaseMode: 'used', brands: ['B'] });
+  assert.deepEqual(noUsedQuote.brandFallback.requested, ['B']);
+  assert.equal(noUsedQuote.brandFallback.cheapest, undefined);
+
+  const strict = recommend(cat, { ...base, purchaseMode: 'any', allowOverBudget: false });
+  assert.deepEqual(strict.picked.map(({ model }) => model.id), ['old']);
+
   // 计价口径
   assert.deepEqual(priceBasis(cat.models[0], 'any'), { value: 1500, basis: 'used' });
   assert.deepEqual(priceBasis(cat.models[0], 'new'), { value: 3000, basis: 'new' });
@@ -300,6 +329,12 @@ test('备选要能说清输在哪，而不是只报个百分比', () => {
   assert.match(why.text, /补不回来/);
   // 便宜 400，超过 5%，应当提及
   assert.match(why.text, /便宜 ¥400/);
+
+  top.model.usedPrice = { low: 1400, high: 1500 };
+  second.model.streetPrice = { typical: 2300 };
+  const any = explainWhyNot(top, second, 'any');
+  assert.equal(any.priceGap, 800);
+  assert.match(any.text, /还贵 ¥800/);
 
   // 完全并列时不该硬编一个理由
   assert.equal(explainWhyNot(top, mk('c', 'C', 3000, 90, [['battery', '续航', 25, 0.25]])), null);

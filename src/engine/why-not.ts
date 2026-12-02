@@ -1,4 +1,5 @@
-import type { Recommendation } from '../types';
+import type { PurchaseMode, Recommendation } from '../types';
+import { priceBasis } from './effective-price.ts';
 
 export interface AxisDelta {
   axisId: string;
@@ -33,6 +34,7 @@ const DROP_EPSILON = 0.5; // 小于半分不值得拿来解释，噪音
 export function explainWhyNot(
   top: Recommendation,
   candidate: Recommendation,
+  mode?: PurchaseMode,
 ): WhyNot | null {
   const gap = Math.round((top.match - candidate.match) * 10) / 10;
   if (gap <= 0) return null; // 并列第一没有"为什么不是"
@@ -60,7 +62,8 @@ export function explainWhyNot(
 
   if (weaker.length === 0) return null;
 
-  const priceGap = candidate.model.price - top.model.price;
+  const topPrice = priceBasis(top.model, mode).value;
+  const priceGap = priceBasis(candidate.model, mode).value - topPrice;
   const fmt = (n: number) => Math.abs(n).toFixed(1);
 
   const parts: string[] = [];
@@ -84,12 +87,9 @@ export function explainWhyNot(
     );
   }
 
-  if (Math.abs(priceGap) >= top.model.price * 0.05) {
-    parts.push(
-      priceGap > 0
-        ? `还贵 ¥${Math.round(priceGap).toLocaleString()}`
-        : `便宜 ¥${Math.round(-priceGap).toLocaleString()}`,
-    );
+  if (Math.abs(priceGap) >= topPrice * 0.05) {
+    const amount = Math.abs(priceGap).toLocaleString('zh-CN', { maximumFractionDigits: 2 });
+    parts.push(priceGap > 0 ? `还贵 ¥${amount}` : `便宜 ¥${amount}`);
   }
 
   return {
