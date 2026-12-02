@@ -21,3 +21,10 @@ android/capacitor-cordova-android-plugins/
 
 # TypeScript 增量构建缓存
 *.tsbuildinfo
+
+# 签名密钥与配置（绝不提交）
+android/keystore.properties
+android/*.jks
+android/*.keystore
+*.jks
+*.keystore

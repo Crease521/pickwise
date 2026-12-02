@@ -1,4 +1,4 @@
-name: 构建安卓 APK
+name: 构建安卓签名包
 
 on:
   workflow_dispatch:
@@ -6,8 +6,11 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: write # 打 tag 时自动创建/更新 Release 并附上安装包
+
 jobs:
-  apk:
+  android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,9 +26,8 @@ jobs:
           java-version: 21
 
       - name: 准备 Android SDK
-        # GitHub 的 ubuntu runner 已预装 Android SDK，这里只补工程需要的平台与构建工具。
-        # 两个坑：
-        #  1) 不要用 android-actions/setup-android@v3，它会装已下线的旧版 tools 包并直接失败；
+        # 两个坑都踩过：
+        #  1) android-actions/setup-android@v3 会装已下线的旧版 tools 包，直接失败；
         #  2) sdkmanager 不在 PATH 上（exit 127），要用 $ANDROID_HOME 下的完整路径。
         run: |
           SDKMANAGER=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -n1)
@@ -34,7 +36,6 @@ jobs:
             yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
             "$SDKMANAGER" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0" || true
           fi
-          echo "--- 已安装的平台:"
           ls "$ANDROID_HOME/platforms" || true
           if [ ! -d "$ANDROID_HOME/platforms/android-36" ]; then
             echo "::error::缺少 platforms;android-36，Gradle 无法按 compileSdk 36 构建"
@@ -44,18 +45,65 @@ jobs:
       - run: npm ci
       - run: npm run validate
       - run: npm run build
+      - run: npx cap sync android
 
-      - name: 同步产物到安卓工程
-        run: npx cap sync android
-
-      - name: 打包 debug APK
+      # 密钥库以 base64 存在 Secrets 里，构建时还原到 android/ 下，用完随 runner 一起销毁。
+      # keystore.properties 与 *.jks 都在 .gitignore 里，不会进仓库。
+      - name: 还原签名密钥
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::error::未配置 ANDROID_KEYSTORE_BASE64，无法产出签名包"
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_B64" | base64 -d > keystore.jks
+          printf 'storeFile=keystore.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > keystore.properties
+          echo "密钥库 $(stat -c%s keystore.jks) 字节"
 
-      # 上架需要的 release 包必须自己签名。把 keystore 放进仓库 Secrets，
-      # 这里只演示 debug 包，用于内部测试和侧载。
+      - name: 构建签名 APK 与 AAB
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease bundleRelease --no-daemon
+
+      # 签名必须验一次：签错的包装到用户手机上会覆盖不了旧版本
+      - name: 校验签名
+        working-directory: android
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n1)
+          "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/app-release.apk
+
+      - name: 整理产物
+        run: |
+          NAME="${GITHUB_REF_NAME}"
+          case "$NAME" in
+            v*) ;;
+            *) NAME="dev-${GITHUB_SHA::7}" ;;
+          esac
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/app-release.apk "out/pickwise-${NAME}.apk"
+          cp android/app/build/outputs/bundle/release/app-release.aab "out/pickwise-${NAME}.aab"
+          ls -lh out
+
       - uses: actions/upload-artifact@v4
         with:
-          name: pickwise-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          name: pickwise-android-release
+          path: out/*
           if-no-files-found: error
+
+      - name: 附加到 GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="$GITHUB_REF_NAME"
+          if ! gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release create "$VERSION" --title "$VERSION" --generate-notes
+          fi
+          gh release upload "$VERSION" out/*.apk out/*.aab --clobber
