@@ -1,0 +1,12 @@
+# 统一用 LF，否则 Windows 上提交的 gradlew / *.sh 在 Linux CI 里会因 CRLF 报 \r: not found
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+gradlew text eol=lf
+*.sh text eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.jar binary

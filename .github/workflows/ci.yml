@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # 数据格式先挡一道：PR 里最常见的错误是少打一项分、价格没标版本
+      - name: 校验数据
+        run: npm run validate
+
+      # 引擎行为测试：超预算不入选、硬性要求是硬筛、品牌偏好不硬砍
+      - name: 测试推荐引擎
+        run: npm test
+
+      - name: 构建
+        run: npm run build

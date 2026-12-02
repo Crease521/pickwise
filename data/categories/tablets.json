@@ -1,0 +1,202 @@
+{
+  "id": "tablets",
+  "name": "平板",
+  "tagline": "它是替代手机还是替代电脑，先想明白",
+  "icon": "📲",
+  "dataVersion": "2025-06",
+  "currency": "CNY",
+  "budget": {
+    "min": 1000,
+    "max": 10000,
+    "step": 200,
+    "default": 3000,
+    "presets": [
+      { "label": "2000 以内", "value": 2000 },
+      { "label": "3000 左右", "value": 3000 },
+      { "label": "4000-5000", "value": 4800 },
+      { "label": "6000 以上", "value": 7000 }
+    ]
+  },
+  "axes": [
+    { "id": "performance", "label": "性能", "hint": "多任务、画图、玩游戏会不会卡" },
+    { "id": "screen", "label": "屏幕", "hint": "看片够不够爽、写画跟不跟手、大太阳下能不能看清" },
+    { "id": "battery", "label": "续航", "hint": "上课一天不充电撑不撑得住" },
+    { "id": "portability", "label": "便携", "hint": "装书包里重不重、端着看剧累不累" },
+    { "id": "ecosystem", "label": "软件适配", "hint": "常用 App 有没有平板版、会不会只是被放大的手机界面" },
+    { "id": "accessory", "label": "笔和键盘", "hint": "手写笔延迟、键盘好不好用、配件贵不贵" }
+  ],
+  "profiles": [
+    {
+      "id": "notes",
+      "label": "记笔记上课",
+      "desc": "看课件、写笔记、批注 PDF，笔和软件适配最关键",
+      "weights": { "accessory": 0.3, "ecosystem": 0.2, "screen": 0.2, "portability": 0.18, "battery": 0.12 }
+    },
+    {
+      "id": "video",
+      "label": "追剧看片",
+      "desc": "床上沙发上刷剧，屏幕和续航最重要",
+      "weights": { "screen": 0.35, "battery": 0.25, "portability": 0.2, "performance": 0.1, "ecosystem": 0.1 }
+    },
+    {
+      "id": "gaming",
+      "label": "打游戏",
+      "desc": "玩手游、串流，要性能和高刷",
+      "weights": { "performance": 0.35, "screen": 0.28, "battery": 0.17, "portability": 0.1, "ecosystem": 0.1 }
+    },
+    {
+      "id": "drawing",
+      "label": "画画设计",
+      "desc": "插画、草图、修图，笔的手感和屏幕色彩是命门",
+      "weights": { "accessory": 0.3, "screen": 0.3, "performance": 0.2, "ecosystem": 0.12, "portability": 0.08 }
+    },
+    {
+      "id": "kids",
+      "label": "网课/给孩子",
+      "desc": "上网课、看动画、家长能管住使用时间",
+      "weights": { "battery": 0.25, "ecosystem": 0.2, "portability": 0.2, "screen": 0.2, "performance": 0.15 }
+    }
+  ],
+  "fallbackProfile": "notes",
+  "features": [
+    { "id": "pencil", "label": "支持手写笔", "hint": "记笔记、画画必需，注意笔要另外买" },
+    { "id": "keyboard", "label": "支持键盘", "hint": "想当轻办公电脑用就得有" },
+    { "id": "cellular", "label": "蜂窝版可插卡", "hint": "经常在没有 Wi-Fi 的地方用才需要，一般贵 800-1000" },
+    { "id": "oled", "label": "OLED 屏", "hint": "黑得下去、色彩艳，看片体验明显好" },
+    { "id": "desktop_app", "label": "能跑桌面级软件", "hint": "比如完整版 PS、Office、编程工具" }
+  ],
+  "models": [
+    {
+      "id": "ipad-air-m3",
+      "name": "iPad Air 11 (M3)",
+      "brand": "苹果",
+      "price": 4799,
+      "priceNote": "128GB Wi-Fi 版 官方价",
+      "released": "2025-03",
+      "scores": { "performance": 92, "screen": 86, "battery": 86, "portability": 88, "ecosystem": 96, "accessory": 92 },
+      "features": ["pencil", "keyboard"],
+      "fitFor": "想用平板记笔记、画画，又要兼顾看剧和轻办公的人",
+      "notFor": "只想花 2000 块追剧的人，它的溢价在生态和笔上",
+      "pros": ["平板 App 生态最完整，专业绘画软件都有", "M3 芯片性能过剩，剪 4K 都不卡", "笔的延迟和压感是目前最好的之一"],
+      "cons": ["笔和键盘要另买，一套下来多花 2000+", "60Hz 屏幕在 2025 年显得落后", "文件管理不如 Windows 直观"],
+      "specs": [
+        { "label": "屏幕", "value": "11 英寸 2360×1640 60Hz" },
+        { "label": "重量", "value": "460g" },
+        { "label": "续航", "value": "官方 10 小时" },
+        { "label": "芯片", "value": "Apple M3" }
+      ],
+      "sources": [{ "label": "Apple 官网", "url": "https://www.apple.com.cn/ipad-air/" }],
+      "confidence": "medium"
+    },
+    {
+      "id": "ipad-11-a16",
+      "name": "iPad 11 (A16)",
+      "brand": "苹果",
+      "price": 2999,
+      "priceNote": "128GB Wi-Fi 版 官方价",
+      "released": "2025-03",
+      "scores": { "performance": 74, "screen": 76, "battery": 88, "portability": 86, "ecosystem": 90, "accessory": 76 },
+      "features": ["pencil", "keyboard"],
+      "fitFor": "预算 3000、主要看片刷课偶尔记笔记的学生",
+      "notFor": "要画画、要跑重负载软件的人",
+      "pros": ["3000 元买到完整 iPadOS 生态", "续航扎实，上课一天没问题", "系统干净，给长辈孩子用省心"],
+      "cons": ["非全贴合屏，写字有隔层感", "只支持一代 Apple Pencil，充电方式别扭", "屏幕色彩和亮度都一般"],
+      "specs": [
+        { "label": "屏幕", "value": "11 英寸 2360×1640" },
+        { "label": "重量", "value": "477g" },
+        { "label": "续航", "value": "官方 10 小时" },
+        { "label": "芯片", "value": "Apple A16" }
+      ],
+      "sources": [{ "label": "Apple 官网", "url": "https://www.apple.com.cn/ipad/" }],
+      "confidence": "medium"
+    },
+    {
+      "id": "ipad-pro-m4-11",
+      "name": "iPad Pro 11 (M4)",
+      "brand": "苹果",
+      "price": 8999,
+      "priceNote": "256GB Wi-Fi 版 官方价",
+      "released": "2024-05",
+      "scores": { "performance": 96, "screen": 98, "battery": 84, "portability": 90, "ecosystem": 96, "accessory": 96 },
+      "features": ["pencil", "keyboard", "oled"],
+      "fitFor": "专业插画师、后期，预算不设限的人",
+      "notFor": "只是追剧记笔记的人，这钱花得冤枉",
+      "pros": ["串联 OLED 屏，是目前最好的平板屏幕", "5.1mm 厚度，比很多手机还薄", "M4 性能接近笔记本，能干活"],
+      "cons": ["价格接近一台好笔记本", "配件加起来轻松破万", "iPadOS 仍然限制专业工作流"],
+      "specs": [
+        { "label": "屏幕", "value": "11 英寸 OLED 120Hz" },
+        { "label": "重量", "value": "444g" },
+        { "label": "续航", "value": "官方 10 小时" },
+        { "label": "芯片", "value": "Apple M4" }
+      ],
+      "sources": [{ "label": "Apple 官网", "url": "https://www.apple.com.cn/ipad-pro/" }],
+      "confidence": "medium"
+    },
+    {
+      "id": "xiaomi-pad-7-pro",
+      "name": "小米平板 7 Pro",
+      "brand": "小米",
+      "price": 2599,
+      "priceNote": "12GB+256GB 官方价",
+      "released": "2024-10",
+      "scores": { "performance": 82, "screen": 90, "battery": 88, "portability": 82, "ecosystem": 66, "accessory": 74 },
+      "features": ["pencil", "keyboard"],
+      "fitFor": "预算 2500、想追剧看 B 站又要一块好屏的人",
+      "notFor": "需要专业绘画和办公软件的人",
+      "pros": ["3.2K 144Hz 屏，看片打游戏都爽", "续航好，轻度用能撑两天", "价格只有同尺寸 iPad 的一半"],
+      "cons": ["平板专用 App 少，很多只是手机界面放大", "手写笔体验和 iPad 差距明显", "系统广告和推荐内容多"],
+      "specs": [
+        { "label": "屏幕", "value": "12.1 英寸 3.2K 144Hz" },
+        { "label": "重量", "value": "500g" },
+        { "label": "续航", "value": "实测 8-9 小时" },
+        { "label": "芯片", "value": "骁龙 7+ Gen3" }
+      ],
+      "sources": [{ "label": "小米官网", "url": "https://www.mi.com/" }],
+      "confidence": "low"
+    },
+    {
+      "id": "matepad-pro-13",
+      "name": "华为 MatePad Pro 13.2",
+      "brand": "华为",
+      "price": 5199,
+      "priceNote": "12GB+256GB 官方价",
+      "released": "2023-09",
+      "scores": { "performance": 84, "screen": 92, "battery": 86, "portability": 78, "ecosystem": 74, "accessory": 86 },
+      "features": ["pencil", "keyboard", "oled"],
+      "fitFor": "用华为手机、要大屏办公和手写体验的人",
+      "notFor": "依赖大量专业 App（尤其国外软件）的人",
+      "pros": ["13.2 英寸 OLED 大屏，办公分屏很爽", "星闪笔延迟低，接近纸感", "和华为手机、电脑互传文件方便"],
+      "cons": ["鸿蒙平板 App 生态仍在补齐", "13 寸端着看剧很累", "重量接近 600g"],
+      "specs": [
+        { "label": "屏幕", "value": "13.2 英寸 OLED 144Hz" },
+        { "label": "重量", "value": "580g" },
+        { "label": "续航", "value": "实测 8 小时" },
+        { "label": "系统", "value": "HarmonyOS" }
+      ],
+      "sources": [{ "label": "华为官网", "url": "https://consumer.huawei.com/cn/tablets/" }],
+      "confidence": "low"
+    },
+    {
+      "id": "lenovo-xiaoxin-pad-pro",
+      "name": "联想小新 Pad Pro 12.7",
+      "brand": "联想",
+      "price": 1699,
+      "priceNote": "8GB+128GB 参考价",
+      "released": "2023-08",
+      "scores": { "performance": 70, "screen": 80, "battery": 90, "portability": 62, "ecosystem": 55, "accessory": 60 },
+      "features": ["pencil", "keyboard"],
+      "fitFor": "预算 1700、只想给孩子上网课或在家追剧的人",
+      "notFor": "想当生产力工具用的人，系统和配件都撑不起来",
+      "pros": ["1700 元给到 12.7 英寸大屏", "10200mAh，续航非常顶", "支持手写笔和键盘，价格便宜"],
+      "cons": ["系统更新慢，App 适配差", "性能只够轻负载，多任务会卡", "外放和做工一般"],
+      "specs": [
+        { "label": "屏幕", "value": "12.7 英寸 2.9K 144Hz" },
+        { "label": "重量", "value": "620g" },
+        { "label": "电池", "value": "10200mAh" },
+        { "label": "芯片", "value": "骁龙 870" }
+      ],
+      "sources": [{ "label": "联想官网", "url": "https://www.lenovo.com.cn/" }],
+      "confidence": "low"
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+import { useState } from 'react';
+import type { Answers, Category, Recommendation, RecommendResult } from '../types';
+import { verdict } from '../engine/recommend';
+import { monthsSince } from '../data';
+import { CompareTable } from './CompareTable';
+
+interface Props {
+  category: Category;
+  answers: Answers;
+  result: RecommendResult;
+  onAdjust: () => void;
+  onRestart: () => void;
+}
+
+const pct = (weight: number) => Math.round(weight * 100);
+
+function labelOf(category: Category, id: string) {
+  return category.features.find((f) => f.id === id)?.label ?? id;
+}
+
+export function ResultView({ category, answers, result, onAdjust, onRestart }: Props) {
+  const [openDetail, setOpenDetail] = useState<string | null>(null);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [showCompare, setShowCompare] = useState(false);
+
+  const staleMonths = monthsSince(category.dataVersion);
+  const compareModels = result.picked
+    .filter((r) => compareIds.includes(r.model.id))
+    .map((r) => r.model);
+
+  const toggleCompare = (id: string) => {
+    setCompareIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : prev.length >= 3 ? prev : [...prev, id],
+    );
+  };
+
+  return (
+    <>
+      <div className="result-head">
+        <h2>{verdict(result)}</h2>
+        <p>
+          按预算 ¥{answers.budget.toLocaleString()}、场景
+          {answers.profiles
+            .map((id) => category.profiles.find((p) => p.id === id)?.label ?? id)
+            .filter(Boolean)
+            .map((label) => `「${label}」`)
+            .join('')}
+          从 {category.models.length} 款里筛出 {result.picked.length} 款
+          {result.screenedOut > 0 && `，另有 ${result.screenedOut} 款因条件不符被排除`}。
+        </p>
+        {staleMonths > 6 && (
+          <div className="data-note">
+            这份 {category.name} 数据的最近校准是 {category.dataVersion}（约 {staleMonths} 个月前），
+            价格和参数可能已变化。下单前请核对电商实时价与最新型号。
+          </div>
+        )}
+      </div>
+
+      {result.picked.length === 0 ? (
+        <div className="empty">
+          没有机型同时满足预算和硬性要求。试着提高预算、或去掉一个硬性条件再看。
+        </div>
+      ) : (
+        <div className="cards">
+          {result.picked.map((item, index) => (
+            <ModelCard
+              key={item.model.id}
+              item={item}
+              rank={index}
+              category={category}
+              answers={answers}
+              detailOpen={openDetail === item.model.id}
+              onToggleDetail={() =>
+                setOpenDetail(openDetail === item.model.id ? null : item.model.id)
+              }
+              compareSelected={compareIds.includes(item.model.id)}
+              onToggleCompare={() => toggleCompare(item.model.id)}
+            />
+          ))}
+        </div>
+      )}
+
+      {result.nearMiss.length > 0 && (
+        <section className="nearmiss">
+          <h3>差一点就入选的</h3>
+          <p className="sub">它们某方面不错，但没完全对上你的条件——如果愿意让步，可以看看。</p>
+          {result.nearMiss.map((item) => (
+            <div key={item.model.id} className="nm-item">
+              <span>
+                {item.model.name}
+                <span style={{ color: 'var(--muted)', marginLeft: 8 }}>
+                  ¥{item.model.price.toLocaleString()}
+                </span>
+              </span>
+              <span className="reason">{item.reason}</span>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {compareIds.length >= 2 && (
+        <div className="compare-bar">
+          <span>已选 {compareIds.length} 款</span>
+          <button onClick={() => setShowCompare(true)}>开始对比</button>
+        </div>
+      )}
+
+      <div className="actions">
+        <button className="btn btn-secondary" onClick={onAdjust}>
+          改条件重选
+        </button>
+        <button className="btn btn-primary" onClick={onRestart}>
+          换个品类
+        </button>
+      </div>
+
+      {showCompare && (
+        <CompareTable
+          category={category}
+          models={compareModels}
+          onClose={() => setShowCompare(false)}
+        />
+      )}
+    </>
+  );
+}
+
+interface CardProps {
+  item: Recommendation;
+  rank: number;
+  category: Category;
+  answers: Answers;
+  detailOpen: boolean;
+  onToggleDetail: () => void;
+  compareSelected: boolean;
+  onToggleCompare: () => void;
+}
+
+function ModelCard({
+  item,
+  rank,
+  category,
+  answers,
+  detailOpen,
+  onToggleDetail,
+  compareSelected,
+  onToggleCompare,
+}: CardProps) {
+  const { model } = item;
+  const wanted = answers.features;
+
+  return (
+    <article className={`card${rank === 0 ? ' top' : ''}`}>
+      <div className="card-head">
+        <div>
+          <div className="rank">{rank === 0 ? '最匹配' : `备选 ${rank}`}</div>
+          <h3 className="model-name">{model.name}</h3>
+          <div className="price-line">
+            <span>
+              <b>¥{model.price.toLocaleString()}</b>
+            </span>
+            <span> · {model.priceNote}</span>
+            <span style={{ color: 'var(--muted)' }}> · {model.released} 上市</span>
+          </div>
+        </div>
+        <div className="match">
+          <div className="num">
+            {Math.round(item.match)}
+            <small>%</small>
+          </div>
+          <div className="cap">匹配度</div>
+        </div>
+      </div>
+
+      <div className="match-bar">
+        <i style={{ width: `${item.match}%` }} />
+      </div>
+
+      <div className="why">
+        <div className="kicker">为什么适合你</div>
+        <p style={{ margin: '0 0 8px' }}>{model.fitFor}</p>
+        <ul>
+          {item.strengths.map((s) => (
+            <li key={s.axisId}>
+              <b style={{ fontWeight: 600 }}>{s.label}</b> {s.score} 分 · 你给了它{' '}
+              {pct(s.weight)}% 的权重
+            </li>
+          ))}
+        </ul>
+
+        <div className="kicker">要想清楚的地方</div>
+        <ul>
+          {model.cons.map((con) => (
+            <li key={con} className="neg">
+              {con}
+            </li>
+          ))}
+        </ul>
+        {model.notFor && (
+          <p style={{ color: 'var(--muted)', fontSize: 12.5, margin: 0 }}>
+            不适合：{model.notFor}
+          </p>
+        )}
+      </div>
+
+      {wanted.length > 0 && (
+        <div className="pill-row">
+          {wanted.map((id) => {
+            const has = model.features.includes(id);
+            return (
+              <span key={id} className={`pill${has ? ' have' : ''}`}>
+                {has ? '✓' : '✗'} {labelOf(category, id)}
+              </span>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="spec-chips">
+        {model.specs.map((spec) => (
+          <span key={spec.label}>
+            {spec.label} <b>{spec.value}</b>
+          </span>
+        ))}
+      </div>
+
+      <button className="linkless-btn" onClick={onToggleDetail} aria-expanded={detailOpen}>
+        {detailOpen ? '收起评分明细 ↑' : '看评分明细 ↓'}
+      </button>
+
+      {detailOpen && (
+        <div className="detail">
+          {item.contributions.map((c) => (
+            <div className="axis-row" key={c.axisId}>
+              <span>{c.label}</span>
+              <span className="track">
+                <i
+                  className={c.weight >= 0.15 ? 'hot' : ''}
+                  style={{ width: `${c.score}%` }}
+                />
+              </span>
+              <span className="val">
+                {c.score}
+                <span className="w"> /{pct(c.weight)}%</span>
+              </span>
+            </div>
+          ))}
+          {item.adjustments.length > 0 && (
+            <div className="adj">
+              {item.adjustments
+                .map((a) => `${a.label} ${a.delta > 0 ? '+' : ''}${a.delta.toFixed(1)}`)
+                .join(' · ')}
+            </div>
+          )}
+          <div className="adj">
+            加权得分 {item.baseScore}，修正后匹配度 {item.match}。
+            {model.sources?.[0] && (
+              <>
+                {' '}
+                参数来源：
+                <a href={model.sources[0].url} target="_blank" rel="noreferrer noopener">
+                  {model.sources[0].label}
+                </a>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
+      <button className="compare-pick" aria-pressed={compareSelected} onClick={onToggleCompare}>
+        <span className="box" aria-hidden="true">
+          {compareSelected ? '✓' : ''}
+        </span>
+        加入对比
+      </button>
+    </article>
+  );
+}

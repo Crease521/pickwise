@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/components/categorypicker.tsx","./src/components/comparetable.tsx","./src/components/quiz.tsx","./src/components/resultview.tsx","./src/data/index.ts","./src/engine/recommend.ts"],"version":"5.9.3"}

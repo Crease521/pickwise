@@ -1,0 +1,203 @@
+// 推荐引擎的行为测试：这些断言就是产品承诺，改算法时必须一起改。
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { recommend, normalizeWeights } from '../src/engine/recommend.ts';
+
+const load = (name) =>
+  JSON.parse(readFileSync(new URL(`../data/categories/${name}.json`, import.meta.url), 'utf8'));
+
+const phones = load('phones');
+const laptops = load('laptops');
+const headphones = load('headphones');
+const tablets = load('tablets');
+const all = [phones, laptops, headphones, tablets];
+
+const base = { budget: 5000, profiles: ['daily'], features: [], brands: [] };
+
+test('权重归一化后总和为 1', () => {
+  for (const category of all) {
+    const weights = normalizeWeights(category, [category.fallbackProfile]);
+    const total = Object.values(weights).reduce((a, b) => a + b, 0);
+    assert.ok(Math.abs(total - 1) < 1e-9, `${category.id} 权重和 ${total}`);
+  }
+});
+
+test('选两个场景时权重仍然归一化，且两个场景都被照顾到', () => {
+  const weights = normalizeWeights(phones, ['gaming', 'photo']);
+  const total = Object.values(weights).reduce((a, b) => a + b, 0);
+  assert.ok(Math.abs(total - 1) < 1e-9);
+  // 游戏偏性能和屏幕，拍照偏影像，各自都应保留可观权重
+  assert.ok(weights.performance > 0.15, `性能权重 ${weights.performance}`);
+  assert.ok(weights.camera > 0.15, `影像权重 ${weights.camera}`);
+});
+
+test('未知场景退化为等权，不会抛错', () => {
+  const weights = normalizeWeights(phones, ['不存在的场景']);
+  const total = Object.values(weights).reduce((a, b) => a + b, 0);
+  assert.ok(Math.abs(total - 1) < 1e-9);
+});
+
+test('超预算的机型不会出现在推荐里，而是进"差一点"', () => {
+  const result = recommend(phones, { ...base, budget: 2600 });
+  for (const item of result.picked) {
+    assert.ok(item.model.price <= 2600 * 1.12, `${item.model.name} 不该入选`);
+  }
+  assert.ok(result.nearMiss.some((n) => /超出预算/.test(n.reason)));
+  assert.ok(!result.nearMiss.every((n) => n.model.price <= 2600));
+});
+
+test('硬性要求是硬筛：缺一项就出局', () => {
+  const result = recommend(phones, {
+    ...base,
+    budget: 10000,
+    features: ['satellite'],
+  });
+  for (const item of result.picked) {
+    assert.ok(item.model.features.includes('satellite'));
+  }
+  const excluded = result.nearMiss.filter((n) => /没有/.test(n.reason));
+  assert.ok(excluded.length > 0, '应该有因缺少卫星通信被排除的机型');
+});
+
+test('换了场景，排序会变——这是"按用途推荐"的核心', () => {
+  // 用合成数据测引擎，避免依赖真实数据的具体排名（真实数据会随维护变化）
+  const synthetic = {
+    id: 'test',
+    name: '测试品类',
+    tagline: '',
+    icon: '',
+    dataVersion: '2025-01',
+    currency: 'CNY',
+    budget: { min: 100, max: 10000, step: 100, default: 5000, presets: [] },
+    axes: [
+      { id: 'performance', label: '性能', hint: '' },
+      { id: 'camera', label: '拍照', hint: '' },
+    ],
+    profiles: [
+      { id: 'gaming', label: '游戏', desc: '', weights: { performance: 1 } },
+      { id: 'photo', label: '拍照', desc: '', weights: { camera: 1 } },
+    ],
+    fallbackProfile: 'gaming',
+    features: [],
+    models: [
+      {
+        id: 'perf-king',
+        name: '性能机',
+        brand: 'A',
+        price: 5000,
+        priceNote: '',
+        released: '2025-01',
+        scores: { performance: 95, camera: 60 },
+        features: [],
+        fitFor: '',
+        notFor: '',
+        pros: ['', ''],
+        cons: ['', ''],
+        specs: [],
+      },
+      {
+        id: 'camera-king',
+        name: '影像机',
+        brand: 'B',
+        price: 5000,
+        priceNote: '',
+        released: '2025-01',
+        scores: { performance: 60, camera: 95 },
+        features: [],
+        fitFor: '',
+        notFor: '',
+        pros: ['', ''],
+        cons: ['', ''],
+        specs: [],
+      },
+    ],
+  };
+
+  const gaming = recommend(synthetic, { ...base, profiles: ['gaming'] });
+  const photo = recommend(synthetic, { ...base, profiles: ['photo'] });
+  assert.equal(gaming.picked[0].model.id, 'perf-king');
+  assert.equal(photo.picked[0].model.id, 'camera-king');
+
+  // 同时选两个场景时，两者分数应当接近（权重被摊平）
+  const both = recommend(synthetic, { ...base, profiles: ['gaming', 'photo'] });
+  const gap = Math.abs(both.picked[0].match - both.picked[1].match);
+  assert.ok(gap < 20, `双场景下不该过度偏向某一边，实际差距 ${gap}`);
+});
+
+test('品牌偏好是加分项，不会把其他品牌全砍掉', () => {
+  const noBrand = recommend(phones, { ...base, budget: 6000, profiles: ['daily'] });
+  const withBrand = recommend(phones, {
+    ...base,
+    budget: 6000,
+    profiles: ['daily'],
+    brands: ['苹果'],
+  });
+  assert.ok(withBrand.picked.length > 1);
+  assert.ok(withBrand.picked.some((p) => p.model.brand !== '苹果'));
+  const appleRank = withBrand.picked.findIndex((p) => p.model.brand === '苹果');
+  const appleRankBefore = noBrand.picked.findIndex((p) => p.model.brand === '苹果');
+  if (appleRankBefore >= 0) {
+    assert.ok(appleRank <= appleRankBefore, '偏好品牌应该排名上升，不该下降');
+  }
+});
+
+test('每款结果都带可解释信息：强项、短板或缺点、加减分明细', () => {
+  for (const category of all) {
+    const result = recommend(category, {
+      budget: category.budget.default,
+      profiles: [category.fallbackProfile],
+      features: [],
+      brands: [],
+    });
+    assert.ok(result.picked.length > 0, `${category.id} 没推荐出东西`);
+    for (const item of result.picked) {
+      assert.ok(item.strengths.length > 0, `${item.model.name} 没有强项说明`);
+      assert.ok(item.model.cons.length >= 2);
+      assert.ok(Array.isArray(item.adjustments));
+      assert.ok(item.match > 0 && item.match <= 99, `${item.model.name} 匹配度 ${item.match}`);
+      assert.ok(Math.abs(item.match - item.baseScore) <= 8, '修正幅度不该超过 ±11 分');
+    }
+    // 结果必须按匹配度降序
+    for (let i = 1; i < result.picked.length; i += 1) {
+      assert.ok(result.picked[i - 1].match >= result.picked[i].match);
+    }
+  }
+});
+
+test('预算极低时不硬凑，如实返回空推荐 + 差一点', () => {
+  const result = recommend(phones, { ...base, budget: 500 });
+  assert.equal(result.picked.length, 0);
+  assert.ok(result.nearMiss.length > 0);
+});
+
+test('相同输入结果稳定（纯函数，无随机）', () => {
+  const a = recommend(laptops, { budget: 8000, profiles: ['office'], features: [], brands: [] });
+  const b = recommend(laptops, { budget: 8000, profiles: ['office'], features: [], brands: [] });
+  assert.deepEqual(
+    a.picked.map((p) => p.model.id),
+    b.picked.map((p) => p.model.id),
+  );
+});
+
+test('四个品类的数据都能跑出结果且不缺评分', () => {
+  for (const category of all) {
+    for (const model of category.models) {
+      for (const axis of category.axes) {
+        assert.equal(
+          typeof model.scores[axis.id],
+          'number',
+          `${category.id} / ${model.name} 缺 ${axis.id}`,
+        );
+      }
+    }
+    // 耳机场景里缺降噪这种极端情况也要能算：取最便宜的也应有结果
+    const result = recommend(category, {
+      budget: category.budget.max,
+      profiles: [category.profiles[0].id],
+      features: [],
+      brands: [],
+    });
+    assert.ok(result.picked.length >= 1);
+  }
+});

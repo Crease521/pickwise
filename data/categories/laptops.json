@@ -1,0 +1,203 @@
+{
+  "id": "laptops",
+  "name": "笔记本",
+  "tagline": "别买游戏本当办公本，先看你怎么用",
+  "icon": "💻",
+  "dataVersion": "2025-06",
+  "currency": "CNY",
+  "budget": {
+    "min": 3000,
+    "max": 20000,
+    "step": 500,
+    "default": 6000,
+    "presets": [
+      { "label": "5000 以内", "value": 5000 },
+      { "label": "6000-8000", "value": 7000 },
+      { "label": "8000-12000", "value": 10000 },
+      { "label": "12000 以上", "value": 14000 }
+    ]
+  },
+  "axes": [
+    { "id": "performance", "label": "性能", "hint": "开多个网页会不会卡、剪视频渲染快不快、能不能跑大型游戏" },
+    { "id": "portability", "label": "便携重量", "hint": "装包里沉不沉、天天背着通勤累不累" },
+    { "id": "battery", "label": "续航", "hint": "不插电能不能撑过一天上课或开会" },
+    { "id": "screen", "label": "屏幕", "hint": "色彩准不准、看久了累不累、亮度够不够" },
+    { "id": "build", "label": "做工品质", "hint": "机身刚性、键盘手感、风扇吵不吵" },
+    { "id": "expand", "label": "扩展与升级", "hint": "接口够不够用、以后能不能自己加内存硬盘" }
+  ],
+  "profiles": [
+    {
+      "id": "office",
+      "label": "办公/上课",
+      "desc": "写文档、做 PPT、开网页会议、看网课",
+      "weights": { "battery": 0.25, "portability": 0.25, "screen": 0.18, "performance": 0.17, "build": 0.15 }
+    },
+    {
+      "id": "code",
+      "label": "编程开发",
+      "desc": "跑编译器、开虚拟机、一堆 Docker 和浏览器标签",
+      "weights": { "performance": 0.3, "battery": 0.2, "screen": 0.18, "expand": 0.17, "build": 0.15 }
+    },
+    {
+      "id": "design",
+      "label": "修图剪辑",
+      "desc": "PS、Lightroom、剪 4K 视频，色彩要准",
+      "weights": { "screen": 0.3, "performance": 0.28, "build": 0.15, "portability": 0.15, "battery": 0.12 }
+    },
+    {
+      "id": "gaming",
+      "label": "打游戏",
+      "desc": "3A 大作、电竞网游，要高帧率和高刷屏",
+      "weights": { "performance": 0.42, "screen": 0.22, "build": 0.12, "expand": 0.12, "portability": 0.12 }
+    },
+    {
+      "id": "portable",
+      "label": "天天背出门",
+      "desc": "通勤、出差、图书馆，越轻越好，续航越长越好",
+      "weights": { "portability": 0.38, "battery": 0.27, "build": 0.15, "screen": 0.12, "performance": 0.08 }
+    }
+  ],
+  "fallbackProfile": "office",
+  "features": [
+    { "id": "dgpu", "label": "独立显卡", "hint": "要打游戏或剪视频才有必要，纯办公是浪费电" },
+    { "id": "upgradeable", "label": "可自己加内存硬盘", "hint": "以后想升级省钱，不用换整机" },
+    { "id": "thunderbolt", "label": "雷电/USB4 接口", "hint": "接外接显卡坞、高速硬盘、多屏" },
+    { "id": "touch", "label": "触控屏", "hint": "手写笔记、给别人讲方案时方便" },
+    { "id": "numpad", "label": "带数字小键盘", "hint": "财务、经常录数据的人效率差别很大" },
+    { "id": "macos", "label": "macOS 系统", "hint": "做设计、写代码省心，但部分行业软件没有 Mac 版" }
+  ],
+  "models": [
+    {
+      "id": "mba-m4-13",
+      "name": "MacBook Air 13 (M4)",
+      "brand": "苹果",
+      "price": 7999,
+      "priceNote": "16GB+256GB 官方价",
+      "released": "2025-03",
+      "scores": { "performance": 88, "portability": 96, "battery": 96, "screen": 88, "build": 96, "expand": 40 },
+      "features": ["thunderbolt", "macos"],
+      "fitFor": "文科/商科学生、文字工作者、天天背着电脑跑的人",
+      "notFor": "要打 3A 游戏、跑 Windows 专用软件、需要大内存虚拟机的",
+      "pros": ["1.24kg 加风扇都没有，装包里几乎无感", "不插电能真的一天，上课不用抢插座", "静音、不发烫，被窝里用也不会烫腿"],
+      "cons": ["只有两个接口，扩展坞基本必买", "内存硬盘焊死，买的时候就得一次到位", "玩游戏基本别想"],
+      "specs": [
+        { "label": "屏幕", "value": "13.6 英寸 2560×1664" },
+        { "label": "重量", "value": "1.24kg" },
+        { "label": "续航", "value": "官方 18 小时" },
+        { "label": "芯片", "value": "Apple M4" }
+      ],
+      "sources": [{ "label": "Apple 官网", "url": "https://www.apple.com.cn/macbook-air/" }],
+      "confidence": "medium"
+    },
+    {
+      "id": "mbp-m4-14",
+      "name": "MacBook Pro 14 (M4)",
+      "brand": "苹果",
+      "price": 12999,
+      "priceNote": "16GB+512GB 官方价",
+      "released": "2024-11",
+      "scores": { "performance": 96, "portability": 78, "battery": 94, "screen": 96, "build": 96, "expand": 45 },
+      "features": ["thunderbolt", "macos"],
+      "fitFor": "专业剪片、做设计、写代码且预算充足的人",
+      "notFor": "预算卡在 8000 的学生，多花的钱买不到对应的收益",
+      "pros": ["XDR 屏色彩和亮度是目前笔记本里的天花板", "M4 剪 4K 多轨不卡，风扇很少转起来", "接口比 Air 全，HDMI 和卡槽都回来了"],
+      "cons": ["1.6kg，比 Air 沉一档", "贵，同性能的 Windows 本便宜三四千", "不可升级，配置必须一次买够"],
+      "specs": [
+        { "label": "屏幕", "value": "14.2 英寸 Mini-LED 120Hz" },
+        { "label": "重量", "value": "1.55kg" },
+        { "label": "续航", "value": "官方 24 小时" },
+        { "label": "芯片", "value": "Apple M4" }
+      ],
+      "sources": [{ "label": "Apple 官网", "url": "https://www.apple.com.cn/macbook-pro/" }],
+      "confidence": "medium"
+    },
+    {
+      "id": "thinkbook-14p",
+      "name": "ThinkBook 14+ 2025",
+      "brand": "联想",
+      "price": 5499,
+      "priceNote": "Ultra 5 / 32GB+1TB 参考价",
+      "released": "2025-03",
+      "scores": { "performance": 78, "portability": 82, "battery": 78, "screen": 86, "build": 76, "expand": 88 },
+      "features": ["upgradeable", "thunderbolt", "numpad"],
+      "fitFor": "预算 5000 出头、要 Windows 又要接口全的学生和上班族",
+      "notFor": "追求质感和静音的人，它的风扇和塑料感还是有的",
+      "pros": ["接口给得足，网口、HDMI、读卡器都有", "内存硬盘可换，用三年能自己升级", "32GB 大内存版本价格也没离谱"],
+      "cons": ["满载风扇声明显", "机身偏厚，做工不如苹果和华为"],
+      "specs": [
+        { "label": "屏幕", "value": "14.5 英寸 3K 120Hz" },
+        { "label": "重量", "value": "1.4kg" },
+        { "label": "续航", "value": "实测 6-7 小时" },
+        { "label": "芯片", "value": "酷睿 Ultra 5" }
+      ],
+      "sources": [{ "label": "联想官网", "url": "https://www.lenovo.com.cn/" }],
+      "confidence": "medium"
+    },
+    {
+      "id": "legion-y7000p",
+      "name": "联想拯救者 Y7000P",
+      "brand": "联想",
+      "price": 7499,
+      "priceNote": "i7 / RTX 4060 参考价",
+      "released": "2024-04",
+      "scores": { "performance": 95, "portability": 42, "battery": 45, "screen": 88, "build": 74, "expand": 82 },
+      "features": ["dgpu", "upgradeable", "numpad"],
+      "fitFor": "宿舍里打 3A、兼顾跑渲染和剪辑的学生",
+      "notFor": "需要天天背着去教室的人，2.4kg 加砖头电源会劝退你",
+      "pros": ["同价位性能最强一档，3A 高画质能稳", "散热规格足，长时间游戏不降频", "屏幕高刷，射击游戏跟手"],
+      "cons": ["又重又厚，续航两小时级别", "风扇噪音大，图书馆用会尴尬"],
+      "specs": [
+        { "label": "屏幕", "value": "16 英寸 2.5K 165Hz" },
+        { "label": "重量", "value": "2.4kg（不含电源）" },
+        { "label": "续航", "value": "约 2-3 小时" },
+        { "label": "显卡", "value": "RTX 4060" }
+      ],
+      "sources": [{ "label": "联想官网", "url": "https://www.lenovo.com.cn/" }],
+      "confidence": "low"
+    },
+    {
+      "id": "matebook-x-pro",
+      "name": "华为 MateBook X Pro",
+      "brand": "华为",
+      "price": 10999,
+      "priceNote": "Ultra 7 / 16GB+1TB 参考价",
+      "released": "2024-04",
+      "scores": { "performance": 76, "portability": 94, "battery": 78, "screen": 92, "build": 94, "expand": 38 },
+      "features": ["touch", "thunderbolt"],
+      "fitFor": "商务出差、看重轻薄质感和多设备协同的人",
+      "notFor": "要打游戏、跑重负载渲染的人",
+      "pros": ["不到 1kg，13 寸机身做出 14.2 寸屏", "触控屏加多屏协同，和华为手机配合好用", "做工和外观在国产里第一梯队"],
+      "cons": ["性能释放保守，重活干不了", "价格高，同配置 Windows 本便宜一半", "接口少，扩展靠转接"],
+      "specs": [
+        { "label": "屏幕", "value": "14.2 英寸 3.1K 触控" },
+        { "label": "重量", "value": "980g" },
+        { "label": "续航", "value": "实测 7-8 小时" },
+        { "label": "芯片", "value": "酷睿 Ultra 7" }
+      ],
+      "sources": [{ "label": "华为官网", "url": "https://consumer.huawei.com/cn/laptops/" }],
+      "confidence": "low"
+    },
+    {
+      "id": "asus-vivobook-pro15",
+      "name": "华硕无畏 Pro 15",
+      "brand": "华硕",
+      "price": 5999,
+      "priceNote": "Ultra 7 / 16GB+1TB 参考价",
+      "released": "2024-06",
+      "scores": { "performance": 80, "portability": 62, "battery": 62, "screen": 90, "build": 72, "expand": 80 },
+      "features": ["dgpu", "upgradeable", "numpad"],
+      "fitFor": "要一块好 OLED 屏做设计、预算 6000 的人",
+      "notFor": "需要长续航和轻便通勤的人",
+      "pros": ["OLED 屏色彩和对比度在这个价位罕见", "带独显，剪视频和轻度建模都能跑", "15.6 寸大屏加小键盘，做表格舒服"],
+      "cons": ["机身 1.8kg，续航一般", "塑料感偏重，转轴做工一般"],
+      "specs": [
+        { "label": "屏幕", "value": "15.6 英寸 2.8K OLED" },
+        { "label": "重量", "value": "1.8kg" },
+        { "label": "续航", "value": "实测 5 小时" },
+        { "label": "显卡", "value": "RTX 3050" }
+      ],
+      "sources": [{ "label": "华硕官网", "url": "https://www.asus.com.cn/" }],
+      "confidence": "low"
+    }
+  ]
+}

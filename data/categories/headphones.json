@@ -1,0 +1,225 @@
+{
+  "id": "headphones",
+  "name": "耳机",
+  "tagline": "先想清楚在哪戴，比看音质评测有用",
+  "icon": "🎧",
+  "dataVersion": "2025-06",
+  "currency": "CNY",
+  "budget": {
+    "min": 200,
+    "max": 3500,
+    "step": 100,
+    "default": 1500,
+    "presets": [
+      { "label": "500 以内", "value": 500 },
+      { "label": "1000 左右", "value": 1000 },
+      { "label": "1500-2000", "value": 1800 },
+      { "label": "3000 以上", "value": 3000 }
+    ]
+  },
+  "axes": [
+    { "id": "sound", "label": "音质", "hint": "低音够不够、人声清不清楚、细节多不多" },
+    { "id": "anc", "label": "降噪", "hint": "地铁、飞机、办公室的嗡嗡声能压掉多少" },
+    { "id": "comfort", "label": "佩戴舒适", "hint": "戴两小时耳朵疼不疼、会不会夹头、掉不掉" },
+    { "id": "battery", "label": "续航", "hint": "一次充电能用几天，忘充电会不会焦虑" },
+    { "id": "call", "label": "通话效果", "hint": "对方听你说话清不清楚，风大时会不会糊" },
+    { "id": "portability", "label": "便携", "hint": "能不能塞口袋、通勤带着麻烦不麻烦" },
+    { "id": "connection", "label": "连接稳定", "hint": "会不会断连、能不能同时连手机和电脑" }
+  ],
+  "profiles": [
+    {
+      "id": "commute",
+      "label": "通勤降噪",
+      "desc": "地铁公交飞机上听点东西，最重要是隔绝噪音",
+      "weights": { "anc": 0.34, "sound": 0.2, "comfort": 0.18, "battery": 0.14, "portability": 0.14 }
+    },
+    {
+      "id": "work",
+      "label": "办公专注",
+      "desc": "办公室或图书馆，一戴两三个小时，要安静又不闷",
+      "weights": { "anc": 0.3, "comfort": 0.22, "battery": 0.18, "call": 0.15, "sound": 0.15 }
+    },
+    {
+      "id": "sports",
+      "label": "运动跑步",
+      "desc": "跑步健身戴，不能掉、要防汗、能听见环境声",
+      "weights": { "comfort": 0.3, "portability": 0.25, "battery": 0.2, "connection": 0.15, "sound": 0.1 }
+    },
+    {
+      "id": "music",
+      "label": "听歌为主",
+      "desc": "安静环境下认真听音乐，音质和细节优先",
+      "weights": { "sound": 0.45, "comfort": 0.2, "connection": 0.15, "anc": 0.1, "battery": 0.1 }
+    },
+    {
+      "id": "calls",
+      "label": "开会通话",
+      "desc": "线上会议、打游戏开黑，对方要听清你说话",
+      "weights": { "call": 0.35, "connection": 0.2, "comfort": 0.18, "battery": 0.15, "anc": 0.12 }
+    }
+  ],
+  "fallbackProfile": "commute",
+  "features": [
+    { "id": "anc", "label": "主动降噪", "hint": "按键就能把环境噪音压下去" },
+    { "id": "transparency", "label": "通透/环境声模式", "hint": "不摘耳机也能听见报站和同事说话" },
+    { "id": "multipoint", "label": "双设备同时连接", "hint": "手机和电脑之间自动切换，不用重新配对" },
+    { "id": "waterproof", "label": "防水防汗", "hint": "运动出汗、下小雨不怕" },
+    { "id": "wired", "label": "支持有线连接", "hint": "没电也能听，或者接电脑降低延迟" }
+  ],
+  "models": [
+    {
+      "id": "sony-wh1000xm5",
+      "name": "索尼 WH-1000XM5",
+      "brand": "索尼",
+      "price": 2499,
+      "priceNote": "头戴式 官方价",
+      "released": "2022-05",
+      "scores": { "sound": 90, "anc": 95, "comfort": 90, "battery": 90, "call": 82, "portability": 62, "connection": 88 },
+      "features": ["anc", "transparency", "multipoint", "wired"],
+      "fitFor": "长时间通勤、飞航班、需要一戴一整天的人",
+      "notFor": "运动戴、夏天出门怕闷的人",
+      "pros": ["降噪依然是标杆，飞机引擎声几乎消失", "30 小时续航，一周充一次", "耳罩软，戴眼镜也不夹"],
+      "cons": ["收纳盒大，装包里占地方", "夏天戴久了耳朵发热", "通话抗风噪一般"],
+      "specs": [
+        { "label": "类型", "value": "头戴式" },
+        { "label": "续航", "value": "30 小时（开降噪）" },
+        { "label": "重量", "value": "250g" },
+        { "label": "连接", "value": "蓝牙 5.2 / 3.5mm" }
+      ],
+      "sources": [{ "label": "索尼中国", "url": "https://www.sony.com.cn/" }],
+      "confidence": "medium"
+    },
+    {
+      "id": "airpods-pro-2",
+      "name": "AirPods Pro 2",
+      "brand": "苹果",
+      "price": 1899,
+      "priceNote": "USB-C 版 官方价",
+      "released": "2023-09",
+      "scores": { "sound": 86, "anc": 92, "comfort": 84, "battery": 72, "call": 90, "portability": 96, "connection": 92 },
+      "features": ["anc", "transparency", "waterproof"],
+      "fitFor": "用 iPhone、想随手塞口袋、经常打电话的人",
+      "notFor": "用安卓手机的人，很多功能用不上，性价比打折",
+      "pros": ["入耳降噪里第一梯队，地铁上能静下来", "和 iPhone/Mac 切换几乎无感", "通话拾音好，开会在路上也能听清"],
+      "cons": ["单次续航只有 5-6 小时", "耳塞戴久了耳道会胀", "安卓上功能被砍一半"],
+      "specs": [
+        { "label": "类型", "value": "入耳式" },
+        { "label": "续航", "value": "6 小时（配合仓 30 小时）" },
+        { "label": "防护", "value": "IP54" },
+        { "label": "连接", "value": "蓝牙 5.3" }
+      ],
+      "sources": [{ "label": "Apple 官网", "url": "https://www.apple.com.cn/airpods-pro/" }],
+      "confidence": "medium"
+    },
+    {
+      "id": "sony-wf1000xm5",
+      "name": "索尼 WF-1000XM5",
+      "brand": "索尼",
+      "price": 1899,
+      "priceNote": "真无线 官方价",
+      "released": "2023-07",
+      "scores": { "sound": 90, "anc": 88, "comfort": 74, "battery": 76, "call": 78, "portability": 94, "connection": 86 },
+      "features": ["anc", "transparency", "waterproof"],
+      "fitFor": "安卓用户里想要最好音质的真无线",
+      "notFor": "耳道小、戴不住入耳式的人",
+      "pros": ["真无线里音质第一档，支持 LDAC", "体积比上代小一圈，塞口袋无感", "降噪接近头戴水平"],
+      "cons": ["耳塞偏硬，久戴不适", "通话质量一般", "App 设置项太杂，小白劝退"],
+      "specs": [
+        { "label": "类型", "value": "入耳式真无线" },
+        { "label": "续航", "value": "8 小时（配合仓 24 小时）" },
+        { "label": "防护", "value": "IPX4" },
+        { "label": "编码", "value": "LDAC / AAC" }
+      ],
+      "sources": [{ "label": "索尼中国", "url": "https://www.sony.com.cn/" }],
+      "confidence": "medium"
+    },
+    {
+      "id": "bose-qc-ultra",
+      "name": "Bose QC Ultra 头戴",
+      "brand": "Bose",
+      "price": 2999,
+      "priceNote": "头戴式 官方价",
+      "released": "2023-10",
+      "scores": { "sound": 88, "anc": 96, "comfort": 93, "battery": 86, "call": 80, "portability": 58, "connection": 84 },
+      "features": ["anc", "transparency", "multipoint", "wired"],
+      "fitFor": "对降噪和舒适度要求到极致、预算不敏感的人",
+      "notFor": "预算 2000 以内的人，多花的钱主要在降噪和舒适上",
+      "pros": ["降噪和佩戴舒适度双料第一，飞机上最舒服", "耳压感小，不容易头晕", "空间音频沉浸感强"],
+      "cons": ["贵，比索尼贵 500", "App 稳定性一般", "收纳盒更大更占地方"],
+      "specs": [
+        { "label": "类型", "value": "头戴式" },
+        { "label": "续航", "value": "24 小时（开降噪）" },
+        { "label": "重量", "value": "253g" },
+        { "label": "连接", "value": "蓝牙 5.3 / 3.5mm" }
+      ],
+      "sources": [{ "label": "Bose 中国", "url": "https://www.bose.cn/" }],
+      "confidence": "medium"
+    },
+    {
+      "id": "huawei-freebuds-pro4",
+      "name": "华为 FreeBuds Pro 4",
+      "brand": "华为",
+      "price": 1499,
+      "priceNote": "真无线 官方价",
+      "released": "2024-11",
+      "scores": { "sound": 84, "anc": 88, "comfort": 82, "battery": 80, "call": 86, "portability": 94, "connection": 84 },
+      "features": ["anc", "transparency", "waterproof", "multipoint"],
+      "fitFor": "用华为手机、想要降噪和通话都不差的通勤党",
+      "notFor": "用 iPhone 的人，协同优势用不上",
+      "pros": ["国产真无线里降噪第一梯队", "通话降噪做得好，骑车打电话对方能听清", "和华为手机弹窗连接很顺"],
+      "cons": ["音质调校偏流行，细节不如索尼", "非华为手机上功能受限"],
+      "specs": [
+        { "label": "类型", "value": "入耳式真无线" },
+        { "label": "续航", "value": "7 小时（配合仓 33 小时）" },
+        { "label": "防护", "value": "IP54" },
+        { "label": "连接", "value": "蓝牙 5.2" }
+      ],
+      "sources": [{ "label": "华为官网", "url": "https://consumer.huawei.com/cn/audio/" }],
+      "confidence": "low"
+    },
+    {
+      "id": "shokz-openrun-pro2",
+      "name": "韶音 OpenRun Pro 2",
+      "brand": "韶音",
+      "price": 1298,
+      "priceNote": "骨传导 官方价",
+      "released": "2024-08",
+      "scores": { "sound": 65, "anc": 20, "comfort": 88, "battery": 80, "call": 60, "portability": 90, "connection": 82 },
+      "features": ["waterproof", "multipoint"],
+      "fitFor": "跑步、骑行，必须听见环境声才安全的人",
+      "notFor": "想在安静环境认真听歌、或者需要降噪的人",
+      "pros": ["不入耳，跑马拉松也不会掉、不闷耳朵", "能听见车流和队友说话，户外更安全", "出汗下雨都不怕"],
+      "cons": ["没有降噪，地铁里基本听不清", "低音薄，音质不是它的战场", "安静环境下旁边人能听到漏音"],
+      "specs": [
+        { "label": "类型", "value": "骨传导" },
+        { "label": "续航", "value": "12 小时" },
+        { "label": "重量", "value": "30g" },
+        { "label": "防护", "value": "IP55" }
+      ],
+      "sources": [{ "label": "韶音官网", "url": "https://www.shokz.com.cn/" }],
+      "confidence": "low"
+    },
+    {
+      "id": "edifier-w820nb",
+      "name": "漫步者 W820NB",
+      "brand": "漫步者",
+      "price": 399,
+      "priceNote": "头戴式 参考价",
+      "released": "2022-06",
+      "scores": { "sound": 72, "anc": 70, "comfort": 76, "battery": 88, "call": 66, "portability": 58, "connection": 74 },
+      "features": ["anc", "transparency", "wired"],
+      "fitFor": "预算 500 以内、想先试试头戴降噪的学生",
+      "notFor": "对音质和降噪有要求的人，它只是入门水平",
+      "pros": ["400 元就有主动降噪和 49 小时续航", "轻，戴久了压力不大", "支持有线，接电脑看剧不延迟"],
+      "cons": ["降噪只能压掉低频，人声照样进来", "塑料感强，头梁夹力偏大", "通话质量差"],
+      "specs": [
+        { "label": "类型", "value": "头戴式" },
+        { "label": "续航", "value": "49 小时（关降噪）" },
+        { "label": "重量", "value": "220g" },
+        { "label": "连接", "value": "蓝牙 5.0 / 3.5mm" }
+      ],
+      "sources": [{ "label": "漫步者官网", "url": "https://www.edifier.com/cn/" }],
+      "confidence": "low"
+    }
+  ]
+}

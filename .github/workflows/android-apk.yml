@@ -1,0 +1,45 @@
+name: 构建安卓 APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: 配置 Android SDK
+        uses: android-actions/setup-android@v3
+
+      - run: npm ci
+      - run: npm run validate
+      - run: npm run build
+
+      - name: 同步产物到安卓工程
+        run: npx cap sync android
+
+      - name: 打包 debug APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+
+      # 上架需要的 release 包必须自己签名。把 keystore 放进仓库 Secrets，
+      # 这里只演示 debug 包，用于内部测试和侧载。
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pickwise-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
