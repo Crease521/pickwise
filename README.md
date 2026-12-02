@@ -1,23 +1,63 @@
-# 挑明白 · PickWise
+<p align="center">
+  <img src="assets/branding/store-icon-512.png" width="144" height="144" alt="挑明白应用图标">
+</p>
 
-> 不懂参数的人，也能买到不后悔的电子产品。
+<h1 align="center">挑明白 · PickWise</h1>
 
-**在线试用** → <https://crease521.github.io/pickwise/>
-**安卓安装包** → [最新 Release](https://github.com/Crease521/pickwise/releases/latest)：`.apk` 侧载安装，`.aab` 提交应用商店（Android 7.0+，release 签名）
-**隐私政策** → <https://crease521.github.io/pickwise/privacy.html>（不收集任何数据，可对照源码核实）
-**变更记录** → [CHANGELOG.md](CHANGELOG.md)
+<p align="center"><strong>不懂参数，也能挑到适合自己的电子产品。</strong></p>
 
-通过三步问答帮非数码爱好者做购买决策。填写预算、用途和选购条件后，最多推荐 5 款机型，并说明「为什么适合你」和「哪里会踩坑」。
+<p align="center">
+  一款开源的数码选购助手，支持手机、笔记本、耳机和平板。<br>
+  填写预算、用途和选购条件，最多推荐 5 款机型，并说明推荐理由和需要取舍的地方。
+</p>
 
-不做参数罗列，不做全网比价，不做导购返利。只回答一个问题：**在我这个情况下，该买哪台。**
+<p align="center">
+  <a href="https://github.com/Crease521/pickwise/releases/latest"><img src="https://img.shields.io/github/v/release/Crease521/pickwise?style=flat-square&amp;color=19735f" alt="最新版本"></a>
+  <a href="https://github.com/Crease521/pickwise/stargazers"><img src="https://img.shields.io/github/stars/Crease521/pickwise?style=flat-square&amp;logo=github&amp;color=19735f" alt="GitHub 星标"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-19735f?style=flat-square" alt="MIT 许可证"></a>
+  <a href="https://crease521.github.io/pickwise/"><img src="https://img.shields.io/badge/platform-Web%20%7C%20Android-19735f?style=flat-square" alt="支持 Web 和 Android"></a>
+  <img src="https://img.shields.io/badge/React-TypeScript-3178c6?style=flat-square&amp;logo=react" alt="React 和 TypeScript">
+  <img src="https://img.shields.io/badge/Capacitor-Android-119eff?style=flat-square&amp;logo=capacitor" alt="Android 由 Capacitor 打包">
+</p>
 
-Web 与安卓共用一份代码、一份数据。
+<p align="center">
+  <a href="https://crease521.github.io/pickwise/"><strong>在线试用</strong></a> ·
+  <a href="https://github.com/Crease521/pickwise/releases/latest"><strong>下载最新版</strong></a> ·
+  <a href="#界面预览">界面预览</a> ·
+  <a href="#功能与推荐逻辑">功能</a> ·
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#参与贡献">参与贡献</a>
+</p>
 
-![首页](docs/screenshots/home.png)
+<p align="center">
+  <a href="https://crease521.github.io/pickwise/privacy.html">隐私政策</a> ·
+  <a href="CHANGELOG.md">变更记录</a>
+</p>
 
 ---
 
+## 界面预览
+
+<p align="center">
+  <img src="docs/screenshots/home.png" width="880" alt="挑明白首页，提供手机、笔记本、耳机和平板四个入口">
+</p>
+
+<details>
+<summary>查看问答和推荐结果</summary>
+
+<p align="center">
+  <img src="docs/screenshots/quiz.png" width="320" alt="手机端问答界面，可输入预算上限或选择快捷金额">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/result.png" width="880" alt="推荐结果界面，显示首选、参考价和选购取舍">
+</p>
+
+</details>
+
 ## 为什么值得做
+
+不做参数罗列，不做全网比价，不做导购返利。只回答一个问题：**在我这个情况下，该买哪台。**
 
 现有的选购内容有两个问题：
 
@@ -28,7 +68,7 @@ Web 与安卓共用一份代码、一份数据。
 
 ---
 
-## 它是怎么算的
+## 功能与推荐逻辑
 
 推荐分三步，全部在浏览器本地执行（不联网、不上传任何作答）：
 
@@ -49,11 +89,13 @@ Web 与安卓共用一份代码、一份数据。
 
 排序逻辑在 [`src/engine/recommend.ts`](src/engine/recommend.ts)，只有 200 行，带完整测试。
 
-![推荐结果](docs/screenshots/result.png)
-
 ---
 
 ## 快速开始
+
+可以直接[在线试用](https://crease521.github.io/pickwise/)，也可以在 [GitHub Releases](https://github.com/Crease521/pickwise/releases/latest) 下载签名安装包。`.apk` 可侧载到 Android 7.0 及以上设备，`.aab` 用于提交应用商店。Web 与安卓共用一份代码和数据。
+
+仓库要求 Node.js 22.18 或更高版本。
 
 ```bash
 git clone https://github.com/Crease521/pickwise.git
