@@ -220,7 +220,14 @@
         }
       ],
       "confidence": "medium",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 3500,
+        "high": 4000,
+        "grade": "95新 12+256",
+        "checkedAt": "2026-12",
+        "source": "https://cj.sina.cn/articles/view/7879923048/1d5ae156806801e6nw"
+      }
     },
     {
       "id": "xiaomi-17",
@@ -278,7 +285,14 @@
         }
       ],
       "confidence": "medium",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 2600,
+        "high": 3000,
+        "grade": "95新 12+256",
+        "checkedAt": "2026-12",
+        "source": "https://m.toutiao.com/article/7690191132654895616"
+      }
     },
     {
       "id": "xiaomi-15",
@@ -403,7 +417,14 @@
         }
       ],
       "confidence": "medium",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 4200,
+        "high": 4800,
+        "grade": "95新 128G",
+        "checkedAt": "2026-12",
+        "source": "https://cj.sina.com.cn/articles/view/5426766895/14375e42f00103137c"
+      }
     },
     {
       "id": "vivo-x200",
@@ -462,7 +483,14 @@
         }
       ],
       "confidence": "medium",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 1900,
+        "high": 2200,
+        "grade": "95新 12+256",
+        "checkedAt": "2026-12",
+        "source": "https://post.smzdm.com/p/ad79kozd/"
+      }
     },
     {
       "id": "oneplus-13",
@@ -651,7 +679,14 @@
         }
       ],
       "confidence": "medium",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 2100,
+        "high": 2300,
+        "grade": "95新 12+256",
+        "checkedAt": "2026-12",
+        "source": "https://m.toutiao.com/article/7622474352526197288/"
+      }
     },
     {
       "id": "huawei-mate70",
@@ -712,7 +747,14 @@
         }
       ],
       "confidence": "low",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 1900,
+        "high": 2400,
+        "grade": "9-95新 12+512",
+        "checkedAt": "2026-12",
+        "source": "https://www.toutiao.com/article/7707562155171709459/"
+      }
     },
     {
       "id": "iqoo-neo10",

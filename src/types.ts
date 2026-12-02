@@ -21,6 +21,8 @@ export interface UsedPrice {
   grade: string;
   /** 最后核对月份（YYYY-MM） */
   checkedAt: string;
+  /** 报价出处，便于日后复查 */
+  source?: string;
 }
 
 export interface Profile {

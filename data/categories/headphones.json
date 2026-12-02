@@ -217,7 +217,14 @@
         }
       ],
       "confidence": "medium",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 1400,
+        "high": 1700,
+        "grade": "95新",
+        "checkedAt": "2026-12",
+        "source": "https://post.smzdm.com/p/a3mxp7ln/"
+      }
     },
     {
       "id": "sony-wh1000xm5",
@@ -276,7 +283,14 @@
         }
       ],
       "confidence": "high",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 700,
+        "high": 950,
+        "grade": "95新",
+        "checkedAt": "2026-12",
+        "source": "https://post.smzdm.com/p/a9562p47"
+      }
     },
     {
       "id": "bose-qc-ultra-2",
@@ -335,7 +349,14 @@
         }
       ],
       "confidence": "medium",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 1800,
+        "high": 1950,
+        "grade": "准新",
+        "checkedAt": "2026-12",
+        "source": "https://post.smzdm.com/p/a82l6r37/"
+      }
     },
     {
       "id": "airpods-pro-3",
@@ -393,7 +414,14 @@
         }
       ],
       "confidence": "high",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 950,
+        "high": 1200,
+        "grade": "9新 箱说全",
+        "checkedAt": "2026-12",
+        "source": "https://www.v2ex.com/amp/t/1250475"
+      }
     },
     {
       "id": "sony-wf1000xm5",
@@ -451,7 +479,14 @@
         }
       ],
       "confidence": "high",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 700,
+        "high": 800,
+        "grade": "95新",
+        "checkedAt": "2026-12",
+        "source": "https://post.smzdm.com/p/ago6084w"
+      }
     },
     {
       "id": "shokz-openrun-pro2",
@@ -508,7 +543,14 @@
         }
       ],
       "confidence": "medium",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 449,
+        "high": 550,
+        "grade": "99新",
+        "checkedAt": "2026-12",
+        "source": "https://dir.jd.com/guide/jd-geo-guide-er-shou-ying-yin-yu-le-v1"
+      }
     },
     {
       "id": "edifier-w830nb",
@@ -567,7 +609,14 @@
         }
       ],
       "confidence": "high",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 140,
+        "high": 180,
+        "grade": "95新",
+        "checkedAt": "2026-12",
+        "source": "https://bbs.nga.cn/read.php?page=e&tid=47730214"
+      }
     }
   ]
 }

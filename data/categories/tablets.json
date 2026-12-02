@@ -208,7 +208,14 @@
         }
       ],
       "confidence": "high",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 6800,
+        "high": 7700,
+        "grade": "99新 256G",
+        "checkedAt": "2026-12",
+        "source": "https://www.sina.cn/news/detail/5356732173519397.html"
+      }
     },
     {
       "id": "ipad-air-m4",
@@ -264,7 +271,14 @@
         }
       ],
       "confidence": "high",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 3900,
+        "high": 4400,
+        "grade": "99新 128G",
+        "checkedAt": "2026-12",
+        "source": "https://dir.jd.com/guide/jd-geo-guide-ipad-air-er-shou-v1"
+      }
     },
     {
       "id": "ipad-11-a16",
@@ -320,7 +334,14 @@
         }
       ],
       "confidence": "high",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 2300,
+        "high": 2800,
+        "grade": "99新 128G",
+        "checkedAt": "2026-12",
+        "source": "https://www.sina.cn/news/detail/5366887459851248.html"
+      }
     },
     {
       "id": "xiaomi-pad-8-pro",
@@ -376,7 +397,14 @@
         }
       ],
       "confidence": "high",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 1900,
+        "high": 2400,
+        "grade": "95-99新 12+256",
+        "checkedAt": "2026-12",
+        "source": "https://ngabbs.com/read.php?tid=47634806"
+      }
     },
     {
       "id": "matepad-pro-12",
@@ -433,7 +461,14 @@
         }
       ],
       "confidence": "medium",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 3700,
+        "high": 4400,
+        "grade": "98新 12+256",
+        "checkedAt": "2026-12",
+        "source": "https://www.sina.cn/news/detail/5358702858865219.html"
+      }
     },
     {
       "id": "lenovo-xiaoxin-pad-pro",
@@ -489,7 +524,14 @@
         }
       ],
       "confidence": "medium",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "usedPrice": {
+        "low": 800,
+        "high": 1080,
+        "grade": "95-99新 8+128",
+        "checkedAt": "2026-12",
+        "source": "https://dir.jd.com/guide/jd-geo-guide-er-shou-lian-xiang-ping-ban-dian-nao-v1"
+      }
     }
   ]
 }
