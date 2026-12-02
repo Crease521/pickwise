@@ -93,7 +93,7 @@
 
 ## 快速开始
 
-可以直接[在线试用](https://crease521.github.io/pickwise/)，也可以在 [GitHub Releases](https://github.com/Crease521/pickwise/releases/latest) 下载签名安装包。`.apk` 可侧载到 Android 7.0 及以上设备，`.aab` 用于提交应用商店。Web 与安卓共用一份代码和数据。
+可以直接[在线试用](https://crease521.github.io/pickwise/)，也可以在 [GitHub Releases](https://github.com/Crease521/pickwise/releases/latest) 下载签名安装包。`.apk` 可侧载到 Android 7.0 及以上设备，`.aab` 用于提交应用商店。在线版随主线部署，安卓安装包随版本标签发布。
 
 仓库要求 Node.js 22.18 或更高版本。
 
