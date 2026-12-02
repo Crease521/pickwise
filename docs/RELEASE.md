@@ -74,6 +74,21 @@ git push origin v0.1.1
 | `ANDROID_KEY_ALIAS` | `pickwise` |
 | `ANDROID_KEY_PASSWORD` | key 口令（PKCS12 下与 store 口令相同） |
 
+生成密钥库的 base64（在密钥库所在目录执行）：
+
+```bash
+base64 -w0 pickwise-release.jks    # macOS 用 base64 -i pickwise-release.jks
+```
+
+新增或更换密钥库后，用 GitHub CLI 写入 Secrets：
+
+```bash
+gh secret set ANDROID_KEYSTORE_BASE64 < <(base64 -w0 pickwise-release.jks)
+gh secret set ANDROID_KEYSTORE_PASSWORD
+gh secret set ANDROID_KEY_ALIAS --body pickwise
+gh secret set ANDROID_KEY_PASSWORD
+```
+
 **版本号规则**：`versionCode` 每次上架必须递增（改 `android/app/build.gradle`），`versionName` 与 git tag 保持一致。商店会拒收 versionCode 不增的包。
 
 ## 四、上架前必须具备的材料
