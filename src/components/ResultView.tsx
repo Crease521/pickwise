@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Answers, Category, Recommendation, RecommendResult } from '../types';
 import { verdict } from '../engine/recommend';
-import { monthsSince } from '../data';
+import { freshness } from '../data';
 import { CompareTable } from './CompareTable';
 
 interface Props {
@@ -23,7 +23,7 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [showCompare, setShowCompare] = useState(false);
 
-  const staleMonths = monthsSince(category.dataVersion);
+  const fresh = freshness(category);
   const compareModels = result.picked
     .filter((r) => compareIds.includes(r.model.id))
     .map((r) => r.model);
@@ -48,10 +48,12 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
           从 {category.models.length} 款里筛出 {result.picked.length} 款
           {result.screenedOut > 0 && `，另有 ${result.screenedOut} 款因条件不符被排除`}。
         </p>
-        {staleMonths > 6 && (
+        {fresh.stale > 0 && (
           <div className="data-note">
-            这份 {category.name} 数据的最近校准是 {category.dataVersion}（约 {staleMonths} 个月前），
-            价格和参数可能已变化。下单前请核对电商实时价与最新型号。
+            {fresh.fresh > 0
+              ? `本页 ${fresh.total} 款机型中，${fresh.fresh} 款的价格近期核过，另有 ${fresh.stale} 款尚未更新。`
+              : `本页 ${fresh.total} 款机型的价格尚未重新核对。`}
+            价格随渠道和促销波动，下单前请以电商实时价为准。
           </div>
         )}
       </div>

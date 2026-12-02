@@ -120,6 +120,13 @@ function check(file, category) {
     if (!model.confidence) {
       warnings.push(`${file}: 机型 ${tag} 未标注 confidence`);
     }
+    // 价格时效按机型记录：核过价的写 priceCheckedAt，没核过的留空（界面会如实提示）
+    if (model.priceCheckedAt !== undefined && !/^\d{4}-\d{2}$/.test(model.priceCheckedAt)) {
+      at(`机型 ${tag} 的 priceCheckedAt 需形如 2026-12，当前为 ${model.priceCheckedAt}`);
+    }
+    if (!model.priceCheckedAt) {
+      warnings.push(`${file}: 机型 ${tag} 尚未标注 priceCheckedAt（价格未核对）`);
+    }
   }
 
   if ((category.models ?? []).length < 3) {

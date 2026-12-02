@@ -12,13 +12,8 @@ export function getCategory(id: string): Category | undefined {
 }
 
 /** 数据版本距今天数，用来提示"价格可能已变" */
-export function monthsSince(version: string): number {
-  const [year, month] = version.split('-').map(Number);
-  if (!year || !month) return 0;
-  const then = new Date(year, month - 1, 1).getTime();
-  const now = Date.now();
-  return Math.max(0, Math.floor((now - then) / (1000 * 60 * 60 * 24 * 30.4)));
-}
+export { monthsSince, freshness } from '../engine/freshness';
+export type { Freshness } from '../engine/freshness';
 
 /** 从机型里反推出品牌列表，加新品牌不用改代码 */
 export function brandsOf(category: Category): string[] {

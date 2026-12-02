@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { recommend, normalizeWeights } from '../src/engine/recommend.ts';
+import { freshness } from '../src/engine/freshness.ts';
 
 const load = (name) =>
   JSON.parse(readFileSync(new URL(`../data/categories/${name}.json`, import.meta.url), 'utf8'));
@@ -178,6 +179,24 @@ test('相同输入结果稳定（纯函数，无随机）', () => {
     a.picked.map((p) => p.model.id),
     b.picked.map((p) => p.model.id),
   );
+});
+
+test('价格时效按机型统计，不按品类一刀切', () => {
+  const base = { models: [], axes: [], profiles: [], features: [], dataVersion: '2025-01' };
+  const mk = (id, at) => ({ id, name: id, brand: 'B', price: 100, priceNote: '', released: '2026-01',
+    scores: {}, features: [], fitFor: '', notFor: '', pros: [], cons: [], specs: [], priceCheckedAt: at });
+
+  const mixed = { ...base, models: [mk('a', '2026-12'), mk('b', '2025-01'), mk('c', '2026-12'), mk('d', undefined)] };
+  const f = freshness(mixed);
+  assert.equal(f.total, 4);
+  assert.equal(f.fresh, 2, '两款近期核过');
+  assert.equal(f.stale, 2, '一款过期、一款从未核过');
+  assert.equal(f.oldest, '2025-01');
+
+  // 全部未核价时，不能假装新鲜
+  const none = { ...base, models: [mk('x', undefined), mk('y', undefined)] };
+  assert.equal(freshness(none).fresh, 0);
+  assert.equal(freshness(none).stale, 2);
 });
 
 test('四个品类的数据都能跑出结果且不缺评分', () => {

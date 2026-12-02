@@ -11,198 +11,513 @@
     "step": 100,
     "default": 4000,
     "presets": [
-      { "label": "2000 以内", "value": 2000 },
-      { "label": "3000 左右", "value": 3000 },
-      { "label": "4000-5000", "value": 4500 },
-      { "label": "6000 以上", "value": 6500 }
+      {
+        "label": "2000 以内",
+        "value": 2000
+      },
+      {
+        "label": "3000 左右",
+        "value": 3000
+      },
+      {
+        "label": "4000-5000",
+        "value": 4500
+      },
+      {
+        "label": "6000 以上",
+        "value": 6500
+      }
     ]
   },
   "axes": [
-    { "id": "performance", "label": "性能流畅度", "hint": "开 App 快不快、玩大型游戏会不会掉帧、用三年会不会卡" },
-    { "id": "camera", "label": "拍照录像", "hint": "白天色彩、夜景、长焦拍远处、拍视频稳不稳" },
-    { "id": "battery", "label": "续航充电", "hint": "满电能用多久、充满要多久、电池衰减" },
-    { "id": "display", "label": "屏幕素质", "hint": "亮度够不够户外看、看久了眼睛累不累、色彩准不准" },
-    { "id": "build", "label": "做工质感", "hint": "手感、边框材质、耐摔防水、长期使用的扎实程度" },
-    { "id": "portability", "label": "轻便手感", "hint": "单手能不能操作、放口袋沉不沉" },
-    { "id": "system", "label": "系统与更新", "hint": "广告多不多、功能好不好用、能更新几年" }
+    {
+      "id": "performance",
+      "label": "性能流畅度",
+      "hint": "开 App 快不快、玩大型游戏会不会掉帧、用三年会不会卡"
+    },
+    {
+      "id": "camera",
+      "label": "拍照录像",
+      "hint": "白天色彩、夜景、长焦拍远处、拍视频稳不稳"
+    },
+    {
+      "id": "battery",
+      "label": "续航充电",
+      "hint": "满电能用多久、充满要多久、电池衰减"
+    },
+    {
+      "id": "display",
+      "label": "屏幕素质",
+      "hint": "亮度够不够户外看、看久了眼睛累不累、色彩准不准"
+    },
+    {
+      "id": "build",
+      "label": "做工质感",
+      "hint": "手感、边框材质、耐摔防水、长期使用的扎实程度"
+    },
+    {
+      "id": "portability",
+      "label": "轻便手感",
+      "hint": "单手能不能操作、放口袋沉不沉"
+    },
+    {
+      "id": "system",
+      "label": "系统与更新",
+      "hint": "广告多不多、功能好不好用、能更新几年"
+    }
   ],
   "profiles": [
     {
       "id": "daily",
       "label": "日常主力机",
       "desc": "微信、短视频、拍照记录、偶尔玩小游戏，什么都要够用",
-      "weights": { "system": 0.25, "battery": 0.25, "camera": 0.2, "display": 0.15, "performance": 0.15 }
+      "weights": {
+        "system": 0.25,
+        "battery": 0.25,
+        "camera": 0.2,
+        "display": 0.15,
+        "performance": 0.15
+      }
     },
     {
       "id": "gaming",
       "label": "重度游戏",
       "desc": "王者/原神/三角洲每天打，在意帧率、发热和跟手",
-      "weights": { "performance": 0.35, "display": 0.22, "battery": 0.22, "build": 0.11, "system": 0.1 }
+      "weights": {
+        "performance": 0.35,
+        "display": 0.22,
+        "battery": 0.22,
+        "build": 0.11,
+        "system": 0.1
+      }
     },
     {
       "id": "photo",
       "label": "拍照拍视频",
       "desc": "旅行、拍娃、拍 vlog，出片好看比什么都重要",
-      "weights": { "camera": 0.42, "display": 0.18, "performance": 0.15, "battery": 0.13, "build": 0.12 }
+      "weights": {
+        "camera": 0.42,
+        "display": 0.18,
+        "performance": 0.15,
+        "battery": 0.13,
+        "build": 0.12
+      }
     },
     {
       "id": "business",
       "label": "商务长续航",
       "desc": "开会、出差、一天在外不方便充电，要稳定省心",
-      "weights": { "system": 0.28, "battery": 0.26, "build": 0.18, "camera": 0.15, "performance": 0.13 }
+      "weights": {
+        "system": 0.28,
+        "battery": 0.26,
+        "build": 0.18,
+        "camera": 0.15,
+        "performance": 0.13
+      }
     },
     {
       "id": "compact",
       "label": "小屏好手感",
       "desc": "手小或者讨厌大砖头，想单手操作、放口袋不硌",
-      "weights": { "portability": 0.35, "performance": 0.2, "camera": 0.15, "display": 0.15, "build": 0.15 }
+      "weights": {
+        "portability": 0.35,
+        "performance": 0.2,
+        "camera": 0.15,
+        "display": 0.15,
+        "build": 0.15
+      }
     },
     {
       "id": "elder",
       "label": "给长辈用",
       "desc": "字要大、声音要大、别卡别复杂，最好耐造",
-      "weights": { "system": 0.3, "battery": 0.25, "build": 0.25, "display": 0.1, "performance": 0.1 }
+      "weights": {
+        "system": 0.3,
+        "battery": 0.25,
+        "build": 0.25,
+        "display": 0.1,
+        "performance": 0.1
+      }
     }
   ],
   "fallbackProfile": "daily",
   "features": [
-    { "id": "ip68", "label": "防水防尘", "hint": "下雨、洗手溅水、掉水里不慌" },
-    { "id": "wireless", "label": "无线充电", "hint": "车里/床头放上去就充，不用插线" },
-    { "id": "satellite", "label": "卫星通信", "hint": "没信号的地方也能发求救消息，常跑野外才需要" },
-    { "id": "nfc", "label": "NFC 刷卡", "hint": "手机当公交卡、门禁卡、银行卡" }
+    {
+      "id": "ip68",
+      "label": "防水防尘",
+      "hint": "下雨、洗手溅水、掉水里不慌"
+    },
+    {
+      "id": "wireless",
+      "label": "无线充电",
+      "hint": "车里/床头放上去就充，不用插线"
+    },
+    {
+      "id": "satellite",
+      "label": "卫星通信",
+      "hint": "没信号的地方也能发求救消息，常跑野外才需要"
+    },
+    {
+      "id": "nfc",
+      "label": "NFC 刷卡",
+      "hint": "手机当公交卡、门禁卡、银行卡"
+    }
   ],
   "models": [
     {
       "id": "xiaomi-15",
       "name": "小米 15",
       "brand": "小米",
-      "price": 4299,
-      "priceNote": "12GB+256GB 官方价",
+      "price": 3099,
+      "priceNote": "12GB+256GB 渠道价（清仓期波动 2300-3300）",
       "released": "2024-10",
-      "scores": { "performance": 93, "camera": 88, "battery": 88, "display": 90, "build": 86, "portability": 92, "system": 85 },
-      "features": ["ip68", "wireless", "nfc"],
+      "scores": {
+        "performance": 93,
+        "camera": 88,
+        "battery": 88,
+        "display": 90,
+        "build": 86,
+        "portability": 92,
+        "system": 85
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
       "fitFor": "手偏小、想要旗舰性能又不想拿大砖头的人",
       "notFor": "需要两天一充的重度用户，5400mAh 只能算一天够用",
-      "pros": ["6.36 英寸小屏，单手能摸到对角", "骁龙 8 至尊版，三年内不会觉得卡", "徕卡影调直出好看，不用修图"],
-      "cons": ["屏幕亮度户外略逊于国产同价位 2K 屏", "系统内置广告需要手动关"],
-      "specs": [
-        { "label": "屏幕", "value": "6.36 英寸 1.5K" },
-        { "label": "重量", "value": "191g" },
-        { "label": "电池/充电", "value": "5400mAh / 90W 有线" },
-        { "label": "芯片", "value": "骁龙 8 至尊版" }
+      "pros": [
+        "6.36 英寸小屏，单手能摸到对角",
+        "骁龙 8 至尊版，三年内不会觉得卡",
+        "徕卡影调直出好看，不用修图"
       ],
-      "sources": [{ "label": "小米官网", "url": "https://www.mi.com/xiaomi-15" }],
-      "confidence": "medium"
+      "cons": [
+        "屏幕亮度户外略逊于国产同价位 2K 屏",
+        "已进入清仓期，小米 17 系列已发布，2026 年新机电池普遍更大"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.36 英寸 1.5K"
+        },
+        {
+          "label": "重量",
+          "value": "191g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "5400mAh / 90W 有线"
+        },
+        {
+          "label": "芯片",
+          "value": "骁龙 8 至尊版"
+        }
+      ],
+      "sources": [
+        {
+          "label": "小米官网",
+          "url": "https://www.mi.com/xiaomi-15"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
     },
     {
       "id": "iphone-16",
       "name": "iPhone 16",
       "brand": "苹果",
       "price": 5999,
-      "priceNote": "128GB 官方价",
+      "priceNote": "128GB 官网零售价（未随新机下调）",
       "released": "2024-09",
-      "scores": { "performance": 90, "camera": 86, "battery": 78, "display": 84, "build": 92, "portability": 95, "system": 95 },
-      "features": ["ip68", "wireless", "nfc"],
+      "scores": {
+        "performance": 90,
+        "camera": 86,
+        "battery": 78,
+        "display": 84,
+        "build": 92,
+        "portability": 95,
+        "system": 95
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
       "fitFor": "已经在用苹果全家桶、看重省心和保值的人",
       "notFor": "预算卡在 4000、或者需要长续航和快充的人",
-      "pros": ["系统干净无广告，长辈也能快速上手", "二手保值率是同价位最高的一档", "视频拍摄稳定性仍是标杆"],
-      "cons": ["128GB 起步，装几个游戏就紧张", "充电速度明显慢于同价位安卓", "起售价偏高，性价比不占优"],
-      "specs": [
-        { "label": "屏幕", "value": "6.1 英寸 OLED" },
-        { "label": "重量", "value": "170g" },
-        { "label": "电池/充电", "value": "3561mAh / 20W 级" },
-        { "label": "芯片", "value": "A18" }
+      "pros": [
+        "系统干净无广告，长辈也能快速上手",
+        "二手保值率是同价位最高的一档",
+        "视频拍摄稳定性仍是标杆"
       ],
-      "sources": [{ "label": "Apple 官网", "url": "https://www.apple.com.cn/iphone-16/" }],
-      "confidence": "medium"
+      "cons": [
+        "128GB 起步，装几个游戏就紧张",
+        "充电速度明显慢于同价位安卓",
+        "iPhone 17/18 已上市，同价位有更新选择"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.1 英寸 OLED"
+        },
+        {
+          "label": "重量",
+          "value": "170g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "3561mAh / 20W 级"
+        },
+        {
+          "label": "芯片",
+          "value": "A18"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Apple 官网",
+          "url": "https://www.apple.com.cn/iphone-16/"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
     },
     {
       "id": "vivo-x200",
       "name": "vivo X200",
       "brand": "vivo",
-      "price": 4299,
-      "priceNote": "12GB+256GB 官方价",
+      "price": 3679,
+      "priceNote": "12GB+256GB 渠道价（近期 3599-3900）",
       "released": "2024-10",
-      "scores": { "performance": 92, "camera": 94, "battery": 93, "display": 88, "build": 88, "portability": 70, "system": 86 },
-      "features": ["ip68", "wireless", "nfc"],
+      "scores": {
+        "performance": 92,
+        "camera": 94,
+        "battery": 93,
+        "display": 88,
+        "build": 88,
+        "portability": 70,
+        "system": 86
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
       "fitFor": "以拍照为主、还要求续航扎实的人",
       "notFor": "在意单手操作和轻便的人，202g 加 6.67 英寸确实压手",
-      "pros": ["蔡司长焦很能打，拍远处演唱会人脸清楚", "5800mAh 大电池，重度一天半没问题", "天玑 9400 性能与功耗平衡得好"],
-      "cons": ["机身偏重，长时间单手握会酸", "系统预装应用偏多"],
-      "specs": [
-        { "label": "屏幕", "value": "6.67 英寸 1.5K" },
-        { "label": "重量", "value": "202g" },
-        { "label": "电池/充电", "value": "5800mAh / 90W 有线" },
-        { "label": "芯片", "value": "天玑 9400" }
+      "pros": [
+        "蔡司长焦很能打，拍远处演唱会人脸清楚",
+        "5800mAh 大电池，重度一天半没问题",
+        "天玑 9400 性能与功耗平衡得好"
       ],
-      "sources": [{ "label": "vivo 官网", "url": "https://www.vivo.com.cn/vivo/x200" }],
-      "confidence": "medium"
+      "cons": [
+        "机身偏重，长时间单手握会酸",
+        "vivo X300/X500 已上市，本机为两代前机型"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.67 英寸 1.5K"
+        },
+        {
+          "label": "重量",
+          "value": "202g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "5800mAh / 90W 有线"
+        },
+        {
+          "label": "芯片",
+          "value": "天玑 9400"
+        }
+      ],
+      "sources": [
+        {
+          "label": "vivo 官网",
+          "url": "https://www.vivo.com.cn/vivo/x200"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
     },
     {
       "id": "oneplus-13",
       "name": "一加 13",
       "brand": "一加",
-      "price": 4499,
-      "priceNote": "12GB+256GB 官方价",
+      "price": 3598,
+      "priceNote": "12GB+256GB 渠道价（自营标价 3869）",
       "released": "2024-10",
-      "scores": { "performance": 94, "camera": 85, "battery": 94, "display": 94, "build": 86, "portability": 66, "system": 84 },
-      "features": ["ip68", "wireless", "nfc"],
+      "scores": {
+        "performance": 94,
+        "camera": 85,
+        "battery": 94,
+        "display": 94,
+        "build": 86,
+        "portability": 66,
+        "system": 84
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "nfc"
+      ],
       "fitFor": "想要一块好屏和大电池、什么都能干的全能党",
       "notFor": "追求拍照天花板的人，影像不是它的第一卖点",
-      "pros": ["2K 东方屏，户外亮度高、看着通透", "6000mAh + 100W，充电 36 分钟回满", "游戏发热控制稳，长时间打不掉帧"],
-      "cons": ["机身 210g，偏大偏重", "拍照长焦弱于同价位竞品"],
-      "specs": [
-        { "label": "屏幕", "value": "6.82 英寸 2K" },
-        { "label": "重量", "value": "210g" },
-        { "label": "电池/充电", "value": "6000mAh / 100W 有线" },
-        { "label": "芯片", "value": "骁龙 8 至尊版" }
+      "pros": [
+        "2K 东方屏，户外亮度高、看着通透",
+        "6000mAh + 100W，充电 36 分钟回满",
+        "游戏发热控制稳，长时间打不掉帧"
       ],
-      "sources": [{ "label": "一加官网", "url": "https://www.oneplus.com/cn/13" }],
-      "confidence": "medium"
+      "cons": [
+        "机身 210g，偏大偏重",
+        "一加 15/16 已上市，本机处于清仓阶段"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.82 英寸 2K"
+        },
+        {
+          "label": "重量",
+          "value": "210g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "6000mAh / 100W 有线"
+        },
+        {
+          "label": "芯片",
+          "value": "骁龙 8 至尊版"
+        }
+      ],
+      "sources": [
+        {
+          "label": "一加官网",
+          "url": "https://www.oneplus.com/cn/13"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
     },
     {
       "id": "redmi-k80",
       "name": "REDMI K80",
       "brand": "小米",
-      "price": 2499,
-      "priceNote": "12GB+256GB 官方价",
+      "price": 2579,
+      "priceNote": "12GB+256GB 渠道价（近期 2479-2909）",
       "released": "2024-11",
-      "scores": { "performance": 89, "camera": 72, "battery": 96, "display": 90, "build": 78, "portability": 65, "system": 80 },
-      "features": ["ip68", "nfc"],
+      "scores": {
+        "performance": 89,
+        "camera": 72,
+        "battery": 96,
+        "display": 90,
+        "build": 78,
+        "portability": 65,
+        "system": 80
+      },
+      "features": [
+        "ip68",
+        "nfc"
+      ],
       "fitFor": "预算 2500、主要看重性能和续航的人",
       "notFor": "爱拍照发朋友圈的人，它的相机只是够用",
-      "pros": ["同价位性能天花板，打游戏帧率稳", "6550mAh，轻轻松松一天半", "2K 屏在这个价位很少见"],
-      "cons": ["拍照夜景和长焦明显弱一档", "做工和扬声器属于成本妥协项"],
-      "specs": [
-        { "label": "屏幕", "value": "6.67 英寸 2K" },
-        { "label": "重量", "value": "206g" },
-        { "label": "电池/充电", "value": "6550mAh / 90W 有线" },
-        { "label": "芯片", "value": "骁龙 8 Gen3" }
+      "pros": [
+        "同价位性能天花板，打游戏帧率稳",
+        "6550mAh，轻轻松松一天半",
+        "2K 屏在这个价位很少见"
       ],
-      "sources": [{ "label": "小米官网", "url": "https://www.mi.com/redmi-k80" }],
-      "confidence": "medium"
+      "cons": [
+        "拍照夜景和长焦明显弱一档",
+        "存储涨价后价格反有回升，建议等大促"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.67 英寸 2K"
+        },
+        {
+          "label": "重量",
+          "value": "206g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "6550mAh / 90W 有线"
+        },
+        {
+          "label": "芯片",
+          "value": "骁龙 8 Gen3"
+        }
+      ],
+      "sources": [
+        {
+          "label": "小米官网",
+          "url": "https://www.mi.com/redmi-k80"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
     },
     {
       "id": "honor-magic7",
       "name": "荣耀 Magic7",
       "brand": "荣耀",
-      "price": 4499,
-      "priceNote": "12GB+256GB 官方价",
+      "price": 3599,
+      "priceNote": "12GB+256GB 渠道价（官方标价仍 4499）",
       "released": "2024-10",
-      "scores": { "performance": 93, "camera": 84, "battery": 90, "display": 92, "build": 87, "portability": 72, "system": 86 },
-      "features": ["ip68", "wireless", "satellite", "nfc"],
+      "scores": {
+        "performance": 93,
+        "camera": 84,
+        "battery": 90,
+        "display": 92,
+        "build": 87,
+        "portability": 72,
+        "system": 86
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "satellite",
+        "nfc"
+      ],
       "fitFor": "长时间看屏幕、在意护眼和出差续航的商务用户",
       "notFor": "追求极致拍照的人，影像调校偏保守",
-      "pros": ["护眼屏口碑好，晚上刷手机眼睛不那么干", "重量控制比同尺寸竞品略好", "系统 AI 功能落地得多，能直接省事"],
-      "cons": ["影像色彩偏素，喜欢浓郁直出的会失望", "机身设计偏商务，不够年轻"],
-      "specs": [
-        { "label": "屏幕", "value": "6.78 英寸 1.5K" },
-        { "label": "重量", "value": "199g" },
-        { "label": "电池/充电", "value": "5650mAh / 100W 有线" },
-        { "label": "芯片", "value": "骁龙 8 至尊版" }
+      "pros": [
+        "护眼屏口碑好，晚上刷手机眼睛不那么干",
+        "重量控制比同尺寸竞品略好",
+        "系统 AI 功能落地得多，能直接省事"
       ],
-      "sources": [{ "label": "荣耀官网", "url": "https://www.honor.com/cn/phones/honor-magic7/" }],
-      "confidence": "medium"
+      "cons": [
+        "影像色彩偏素，喜欢浓郁直出的会失望",
+        "官方价未随渠道下调，购买时注意比价"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.78 英寸 1.5K"
+        },
+        {
+          "label": "重量",
+          "value": "199g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "5650mAh / 100W 有线"
+        },
+        {
+          "label": "芯片",
+          "value": "骁龙 8 至尊版"
+        }
+      ],
+      "sources": [
+        {
+          "label": "荣耀官网",
+          "url": "https://www.honor.com/cn/phones/honor-magic7/"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
     },
     {
       "id": "huawei-mate70",
@@ -211,19 +526,57 @@
       "price": 5499,
       "priceNote": "12GB+256GB 官方价",
       "released": "2024-11",
-      "scores": { "performance": 82, "camera": 93, "battery": 88, "display": 88, "build": 92, "portability": 74, "system": 90 },
-      "features": ["ip68", "wireless", "satellite", "nfc"],
+      "scores": {
+        "performance": 82,
+        "camera": 93,
+        "battery": 88,
+        "display": 88,
+        "build": 92,
+        "portability": 74,
+        "system": 90
+      },
+      "features": [
+        "ip68",
+        "wireless",
+        "satellite",
+        "nfc"
+      ],
       "fitFor": "看重信号、拍照和国产生态协同的人",
       "notFor": "重度游戏玩家，以及依赖某些特定安卓 App 的人",
-      "pros": ["信号和通话质量在国产里口碑最稳", "拍照色彩讨喜，人像直出好看", "与华为平板/手表/电脑协同顺畅"],
-      "cons": ["部分安卓应用兼容性需要确认", "同价位性能跑分不占优", "游戏高帧率支持不如骁龙旗舰"],
-      "specs": [
-        { "label": "屏幕", "value": "6.7 英寸 OLED" },
-        { "label": "重量", "value": "203g" },
-        { "label": "电池/充电", "value": "5300mAh / 66W 有线" },
-        { "label": "系统", "value": "HarmonyOS" }
+      "pros": [
+        "信号和通话质量在国产里口碑最稳",
+        "拍照色彩讨喜，人像直出好看",
+        "与华为平板/手表/电脑协同顺畅"
       ],
-      "sources": [{ "label": "华为官网", "url": "https://consumer.huawei.com/cn/phones/mate70/" }],
+      "cons": [
+        "部分安卓应用兼容性需要确认",
+        "同价位性能跑分不占优",
+        "游戏高帧率支持不如骁龙旗舰"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.7 英寸 OLED"
+        },
+        {
+          "label": "重量",
+          "value": "203g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "5300mAh / 66W 有线"
+        },
+        {
+          "label": "系统",
+          "value": "HarmonyOS"
+        }
+      ],
+      "sources": [
+        {
+          "label": "华为官网",
+          "url": "https://consumer.huawei.com/cn/phones/mate70/"
+        }
+      ],
       "confidence": "low"
     },
     {
@@ -233,19 +586,54 @@
       "price": 2299,
       "priceNote": "12GB+256GB 官方价",
       "released": "2024-11",
-      "scores": { "performance": 90, "camera": 70, "battery": 94, "display": 86, "build": 74, "portability": 66, "system": 78 },
-      "features": ["nfc"],
+      "scores": {
+        "performance": 90,
+        "camera": 70,
+        "battery": 94,
+        "display": 86,
+        "build": 74,
+        "portability": 66,
+        "system": 78
+      },
+      "features": [
+        "nfc"
+      ],
       "fitFor": "预算有限但只在乎游戏帧率的学生党",
       "notFor": "需要拍照出片、或者在意机身质感的人",
-      "pros": ["2300 元能买到旗舰级芯片", "6100mAh 大电池，宿舍一天不用找充电器", "散热堆料足，长时间游戏不烫手"],
-      "cons": ["相机只能扫码头水平", "塑料中框，手感和防水都一般", "系统广告偏多"],
-      "specs": [
-        { "label": "屏幕", "value": "6.78 英寸 1.5K" },
-        { "label": "重量", "value": "199g" },
-        { "label": "电池/充电", "value": "6100mAh / 120W 有线" },
-        { "label": "芯片", "value": "骁龙 8 Gen3" }
+      "pros": [
+        "2300 元能买到旗舰级芯片",
+        "6100mAh 大电池，宿舍一天不用找充电器",
+        "散热堆料足，长时间游戏不烫手"
       ],
-      "sources": [{ "label": "vivo 官网", "url": "https://www.vivo.com.cn/vivo/iqooneo10" }],
+      "cons": [
+        "相机只能扫码头水平",
+        "塑料中框，手感和防水都一般",
+        "系统广告偏多"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "6.78 英寸 1.5K"
+        },
+        {
+          "label": "重量",
+          "value": "199g"
+        },
+        {
+          "label": "电池/充电",
+          "value": "6100mAh / 120W 有线"
+        },
+        {
+          "label": "芯片",
+          "value": "骁龙 8 Gen3"
+        }
+      ],
+      "sources": [
+        {
+          "label": "vivo 官网",
+          "url": "https://www.vivo.com.cn/vivo/iqooneo10"
+        }
+      ],
       "confidence": "low"
     }
   ]

@@ -1,5 +1,5 @@
 import type { Category } from '../types';
-import { monthsSince } from '../data';
+import { freshness } from '../data';
 
 interface Props {
   categories: Category[];
@@ -24,7 +24,7 @@ export function CategoryPicker({ categories, onPick }: Props) {
       <p className="section-label">选择品类</p>
       <div className="cat-grid">
         {categories.map((category) => {
-          const stale = monthsSince(category.dataVersion) > 6;
+          const fresh = freshness(category);
           return (
             <button key={category.id} className="cat-card" onClick={() => onPick(category)}>
               <span className="icon" aria-hidden="true">
@@ -33,7 +33,8 @@ export function CategoryPicker({ categories, onPick }: Props) {
               <span className="name">{category.name}</span>
               <span className="tagline">{category.tagline}</span>
               <span className="count">
-                {category.models.length} 款精选{stale ? ' · 需更新' : ''}
+                {category.models.length} 款精选
+                {fresh.stale > 0 ? ` · ${fresh.stale} 款待核价` : ''}
               </span>
             </button>
           );

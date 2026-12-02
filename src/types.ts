@@ -61,6 +61,8 @@ export interface Model {
   sources?: ModelLink[];
   /** 数据可信度标记，见 DATA_GUIDE */
   confidence?: 'high' | 'medium' | 'low';
+  /** 该机型价格最后一次核对的月份（YYYY-MM）。缺省表示尚未核价。 */
+  priceCheckedAt?: string;
 }
 
 export interface Category {
