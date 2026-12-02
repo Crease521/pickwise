@@ -50,7 +50,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/result.png" width="880" alt="小屏手机推荐结果，展示 vivo X300 的参考价、推荐理由和选购取舍">
+  <img src="docs/screenshots/result.png" width="880" alt="手机推荐结果，展示 iPhone 18 Pro Max 和 iPhone 18 Pro 的参考价、续航与携带取舍">
 </p>
 
 </details>

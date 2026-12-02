@@ -4,6 +4,22 @@
 
 判断标准：**官方渠道还能正常买到就保留，只能在小店或二手平台找到的，换成同系列的当前在售款。**
 
+## 2026-12-02 手机 Pro 与 Pro Max
+
+新增 7 款国行机型，每款对应一个独立预算和评分。手机问答增加 ¥10,000 和 ¥12,000 快捷预算，滑块上限为 ¥15,000。
+
+| 机型 | 配置 | 全新参考价 | 来源 |
+| --- | --- | ---: | --- |
+| iPhone 18 Pro | 256GB | ¥9,999 | [Apple 中国大陆](https://www.apple.com.cn/shop/buy-iphone/iphone-18-pro) |
+| iPhone 18 Pro Max | 256GB | ¥10,999 | [Apple 中国大陆](https://www.apple.com.cn/shop/buy-iphone/iphone-18-pro/mjy64ch/a) |
+| vivo X500 Pro | 12GB+256GB | ¥6,499 | [vivo 国行规格与售价](https://www.vivo.com.cn/vivo/param/x500pro) |
+| vivo X500 Pro Max | 12GB+256GB 标准版 | ¥6,999 | [vivo 国行规格与售价](https://m.vivo.com.cn/vivo/param/x500promax) |
+| 小米 18 Pro | 12GB+256GB | ¥5,999 | [小米商城](https://www.mi.com/shop/aptitude/list?id=62) |
+| 小米 18 Pro Max | 12GB+256GB | ¥6,999 | [小米商城](https://www.mi.com/shop/aptitude/list?id=62) |
+| OPPO Find X10 Pro Max | 12GB+256GB | ¥6,799 | [OPPO 官方商城](https://www.opposhop.cn/cn/web/products/45198.html)、[国行价格记录](https://m.ithome.com/html/1005943.htm) |
+
+同代 iPhone Pro 和 Pro Max 的后摄配置相同，评分主要体现续航、屏幕与重量的差异。vivo X500 Pro Max 的标准版按 ¥6,999 计价，卫星通信取决于另售版本。
+
 ## 2026-12-02 到手价核对
 
 | 机型 | 推荐用的全新参考价 | 版本与条件 | 报价来源 |
