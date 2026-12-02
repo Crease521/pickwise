@@ -4,6 +4,7 @@ import { verdict } from '../engine/recommend';
 import { freshness } from '../data';
 import { usedPriceHint } from '../engine/used-price';
 import { hasStreetPrice } from '../engine/effective-price';
+import { explainWhyNot } from '../engine/why-not';
 import { CompareTable } from './CompareTable';
 
 interface Props {
@@ -91,6 +92,7 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
               }
               compareSelected={compareIds.includes(item.model.id)}
               onToggleCompare={() => toggleCompare(item.model.id)}
+              top={index > 0 ? result.picked[0] : null}
             />
           ))}
         </div>
@@ -150,6 +152,8 @@ interface CardProps {
   onToggleDetail: () => void;
   compareSelected: boolean;
   onToggleCompare: () => void;
+  /** 第一名，用于解释备选为什么没被选中 */
+  top: Recommendation | null;
 }
 
 function ModelCard({
@@ -161,8 +165,10 @@ function ModelCard({
   onToggleDetail,
   compareSelected,
   onToggleCompare,
+  top,
 }: CardProps) {
   const { model } = item;
+  const whyNot = top && rank > 0 ? explainWhyNot(top, item) : null;
   const wanted = answers.features;
 
   return (
@@ -186,6 +192,7 @@ function ModelCard({
             if (!hint) return null;
             return <p className={`used-hint ${hint.tone}`}>{hint.text}</p>;
           })()}
+          {whyNot && <p className="why-not">{whyNot.text}</p>}
         </div>
         <div className="match">
           <div className="num">

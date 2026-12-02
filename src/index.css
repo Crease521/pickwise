@@ -457,6 +457,18 @@ input[type='range'] {
   font-size: 13.5px;
 }
 
+/* 备选为什么没被选中：一句话说清输在哪 */
+.why-not {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  background: #f4f3ee;
+  border-left: 2px solid #cfcabb;
+  padding: 7px 10px;
+  border-radius: 0 6px 6px 0;
+}
+
 /* 到手价旁边的原标价，划掉表示参考 */
 .was-price {
   margin-left: 6px;

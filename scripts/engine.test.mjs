@@ -6,6 +6,7 @@ import { recommend, normalizeWeights } from '../src/engine/recommend.ts';
 import { freshness } from '../src/engine/freshness.ts';
 import { usedPriceHint } from '../src/engine/used-price.ts';
 import { effectivePrice } from '../src/engine/effective-price.ts';
+import { explainWhyNot } from '../src/engine/why-not.ts';
 
 const load = (name) =>
   JSON.parse(readFileSync(new URL(`../data/categories/${name}.json`, import.meta.url), 'utf8'));
@@ -210,6 +211,32 @@ test('场景隐含要求会过滤候选，且不会给出空结果', () => {
   const poor = recommend(cat, { ...answers, budget: 5500 });
   assert.equal(poor.profileRequirement.applied, false);
   assert.deepEqual(poor.picked.map((p) => p.model.id), ['light']);
+});
+
+test('备选要能说清输在哪，而不是只报个百分比', () => {
+  const mk = (id, name, price, match, cs) => ({
+    model: { id, name, brand: 'B', price, priceNote: '', released: '2026',
+      scores: {}, features: [], fitFor: '', notFor: '', pros: [], cons: [], specs: [] },
+    match, baseScore: match,
+    contributions: cs.map(([axisId, label, points, weight]) => ({ axisId, label, points, score: points / weight, weight })),
+    strengths: [], weaknesses: [], adjustments: [],
+  });
+
+  const top = mk('a', 'A', 3000, 90, [['battery', '续航', 25, 0.25], ['camera', '影像', 20, 0.2], ['portability', '便携', 10, 0.12]]);
+  const second = mk('b', 'B', 2600, 86, [['battery', '续航', 18, 0.25], ['camera', '影像', 18, 0.2], ['portability', '便携', 12, 0.12]]);
+
+  const why = explainWhyNot(top, second);
+  assert.equal(why.matchGap, 4);
+  // 续航差 7 分，是最大短板，必须被点出来
+  assert.equal(why.weaker[0].label, '续航');
+  // 便携反超但权重低，要说明"补不回来"
+  assert.match(why.text, /便携比它强/);
+  assert.match(why.text, /补不回来/);
+  // 便宜 400，超过 5%，应当提及
+  assert.match(why.text, /便宜 ¥400/);
+
+  // 完全并列时不该硬编一个理由
+  assert.equal(explainWhyNot(top, mk('c', 'C', 3000, 90, [['battery', '续航', 25, 0.25]])), null);
 });
 
 test('预算按实际到手价筛，不按官方标价', () => {
