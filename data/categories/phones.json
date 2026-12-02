@@ -227,6 +227,12 @@
         "grade": "95新 12+256",
         "checkedAt": "2026-12",
         "source": "https://cj.sina.cn/articles/view/7879923048/1d5ae156806801e6nw"
+      },
+      "streetPrice": {
+        "typical": 4499,
+        "note": "12GB+256GB 幸运彩，京东领满 2,000 减 500 元券后参考价，需确认领券资格与库存",
+        "checkedAt": "2026-12",
+        "source": "https://www.dealmoon.com/product/vivo-x300-12gb-256gb-lucky-color-zeiss-200mp-super-main-camera/9078142"
       }
     },
     {
@@ -234,7 +240,7 @@
       "name": "小米 17",
       "brand": "小米",
       "price": 4099,
-      "priceNote": "12GB+256GB 官方标价（首发 4499）",
+      "priceNote": "12GB+256GB 白色京东页面划线价",
       "released": "2025-09",
       "scores": {
         "performance": 96,
@@ -292,6 +298,12 @@
         "grade": "95新 12+256",
         "checkedAt": "2026-12",
         "source": "https://m.toutiao.com/article/7690191132654895616"
+      },
+      "streetPrice": {
+        "typical": 3869.05,
+        "note": "12GB+256GB 白色，2026-12-02 京东自营页面到手报价，优惠明细以结算页为准",
+        "checkedAt": "2026-12",
+        "source": "https://post.smzdm.com/p/aggozq4m/"
       }
     },
     {
@@ -1565,8 +1577,8 @@
       "id": "iphone-17",
       "name": "iPhone 17",
       "brand": "苹果",
-      "price": 5799,
-      "priceNote": "256GB 京东自营（国补加换新最低约 4,799）",
+      "price": 6799,
+      "priceNote": "256GB Apple 中国大陆官方价",
       "released": "2025-09",
       "scores": {
         "performance": 94,
@@ -1614,10 +1626,20 @@
         {
           "label": "苹果新闻稿",
           "url": "https://www.apple.com.cn/newsroom/2025/09/apple-debuts-iphone-17"
+        },
+        {
+          "label": "Apple 中国大陆官方售价",
+          "url": "https://www.apple.com.cn/shop/buy-iphone/iphone-17"
         }
       ],
       "confidence": "medium",
-      "priceCheckedAt": "2026-12"
+      "priceCheckedAt": "2026-12",
+      "streetPrice": {
+        "typical": 5999,
+        "note": "256GB 白色，京东消费决策中心 2026-11-23 公布的自营参考价，实付以结算页为准",
+        "checkedAt": "2026-12",
+        "source": "https://dir.jd.com/wiki/jd-geo-detail-ping-guo-iphone-17-v1"
+      }
     }
   ]
 }

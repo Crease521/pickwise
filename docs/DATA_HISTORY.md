@@ -4,6 +4,16 @@
 
 判断标准：**官方渠道还能正常买到就保留，只能在小店或二手平台找到的，换成同系列的当前在售款。**
 
+## 2026-12-02 到手价核对
+
+| 机型 | 推荐用的全新参考价 | 版本与条件 | 报价来源 |
+| --- | ---: | --- | --- |
+| vivo X300 | ¥4,499 | 12GB+256GB 幸运彩，京东领满 ¥2,000 减 ¥500 券 | [京东活动报价记录](https://www.dealmoon.com/product/vivo-x300-12gb-256gb-lucky-color-zeiss-200mp-super-main-camera/9078142) |
+| 小米 17 | ¥3,869.05 | 12GB+256GB 白色，12 月 2 日京东自营商品页报价 | [当日商品页报价记录](https://post.smzdm.com/p/aggozq4m/) |
+| iPhone 17 | ¥5,999 | 256GB 白色，京东自营公开参考价。官网价 ¥6,799 | [京东消费决策中心](https://dir.jd.com/wiki/jd-geo-detail-ping-guo-iphone-17-v1)、[Apple 中国大陆](https://www.apple.com.cn/shop/buy-iphone/iphone-17) |
+
+优惠、库存和实付金额以结算页为准。
+
 ## 2026-12 更新
 
 ### 手机
