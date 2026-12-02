@@ -623,6 +623,360 @@
         "checkedAt": "2026-12",
         "source": "https://bbs.nga.cn/read.php?page=e&tid=47730214"
       }
+    },
+    {
+      "id": "sony-wf1000xm6",
+      "name": "索尼 WF-1000XM6",
+      "brand": "索尼",
+      "price": 1999,
+      "priceNote": "渠道价 1,649-1,999（官方 2,399）",
+      "released": "2026-03",
+      "scores": {
+        "sound": 92,
+        "anc": 91,
+        "comfort": 76,
+        "battery": 78,
+        "call": 80,
+        "portability": 94,
+        "connection": 90
+      },
+      "features": [
+        "anc",
+        "transparency",
+        "multipoint",
+        "waterproof"
+      ],
+      "fitFor": "安卓用户想要入耳降噪和音质都到顶",
+      "notFor": "耳朵偏小、戴大腔体容易掉的人",
+      "pros": [
+        "双芯方案，官方称降噪比 XM5 再提升约 25%，地铁飞机低频压得住",
+        "LDAC 加 360 空间音频，安卓侧功能完整"
+      ],
+      "cons": [
+        "腔体偏大，小耳用户佩戴易松动甚至掉落",
+        "嘈杂环境通话只算中等，续航与 XM5 持平没提升"
+      ],
+      "specs": [
+        {
+          "label": "形态",
+          "value": "入耳式，单只 6.5g"
+        },
+        {
+          "label": "降噪",
+          "value": "QN3e + V2 双芯"
+        },
+        {
+          "label": "续航",
+          "value": "单次约 8 小时，含盒 24 小时"
+        },
+        {
+          "label": "连接",
+          "value": "蓝牙 5.3 / LDAC"
+        }
+      ],
+      "sources": [
+        {
+          "label": "索尼中国",
+          "url": "https://www.sonystyle.com.cn/products/headphone/wf_1000xm6/wf_1000xm6_b.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "sennheiser-mtw5",
+      "name": "森海塞尔 MOMENTUM True Wireless 5",
+      "brand": "森海塞尔",
+      "price": 2199,
+      "priceNote": "到手 2,199-2,399（官方 2,399）",
+      "released": "2025-09",
+      "scores": {
+        "sound": 94,
+        "anc": 84,
+        "comfort": 82,
+        "battery": 92,
+        "call": 80,
+        "portability": 92,
+        "connection": 88
+      },
+      "features": [
+        "anc",
+        "transparency",
+        "multipoint",
+        "waterproof"
+      ],
+      "fitFor": "听歌为主、在意人声和声场的人",
+      "notFor": "把降噪深度当第一诉求的人",
+      "pros": [
+        "7mm 单元，人声温润声场开阔，调音口碑长期稳定",
+        "单次 12 小时、总 40 小时，耳塞和充电盒电池都能自己换"
+      ],
+      "cons": [
+        "充电盒易留划痕、转轴有间隙晃动",
+        "降噪只算中等，深度不及同价位索尼和 Bose"
+      ],
+      "specs": [
+        {
+          "label": "形态",
+          "value": "入耳式，单只 7g"
+        },
+        {
+          "label": "降噪",
+          "value": "自适应混合降噪"
+        },
+        {
+          "label": "续航",
+          "value": "单次 12 小时，含盒 40 小时"
+        },
+        {
+          "label": "连接",
+          "value": "蓝牙 6.0 / aptX Lossless"
+        }
+      ],
+      "sources": [
+        {
+          "label": "森海塞尔中国",
+          "url": "https://www.sennheiser-hearing.cn/zh/products/momentum-true-wireless-5"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "huawei-freebuds-pro5",
+      "name": "华为 FreeBuds Pro 5",
+      "brand": "华为",
+      "price": 1249,
+      "priceNote": "渠道 1,146-1,249（官方 1,499）",
+      "released": "2025-11",
+      "scores": {
+        "sound": 86,
+        "anc": 90,
+        "comfort": 88,
+        "battery": 80,
+        "call": 88,
+        "portability": 94,
+        "connection": 84
+      },
+      "features": [
+        "anc",
+        "transparency",
+        "multipoint",
+        "waterproof"
+      ],
+      "fitFor": "用华为手机，要降噪、通话和翻译功能",
+      "notFor": "用 iPhone 的人——星闪和母带传输都用不上",
+      "pros": [
+        "单只 5.5g 配贴耳腔体，久戴压力小、佩戴稳",
+        "录音转写和同声翻译实用，华为生态联动顺畅"
+      ],
+      "cons": [
+        "星闪和 4.6Mbps 无损仅限华为手机",
+        "户外大风和骑行时风噪明显"
+      ],
+      "specs": [
+        {
+          "label": "形态",
+          "value": "入耳式，单只 5.5g"
+        },
+        {
+          "label": "降噪",
+          "value": "双擎 AI 感知降噪"
+        },
+        {
+          "label": "续航",
+          "value": "单次 6 小时，含盒 25 小时"
+        },
+        {
+          "label": "连接",
+          "value": "蓝牙 6.0 + 星闪"
+        }
+      ],
+      "sources": [
+        {
+          "label": "华为官网",
+          "url": "https://consumer.huawei.com/hk/headphones/freebuds-pro-5/specs/"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "bose-qc-ultra-tws",
+      "name": "Bose QC 消噪耳塞 Ultra II",
+      "brand": "Bose",
+      "price": 1723,
+      "priceNote": "京东到手 1,719-1,723（官方 2,299）",
+      "released": "2025-06",
+      "scores": {
+        "sound": 87,
+        "anc": 95,
+        "comfort": 86,
+        "battery": 72,
+        "call": 80,
+        "portability": 92,
+        "connection": 84
+      },
+      "features": [
+        "anc",
+        "transparency",
+        "multipoint",
+        "waterproof"
+      ],
+      "fitFor": "通勤坐地铁高铁、降噪优先，还要戴着跑步",
+      "notFor": "在意续航、或不能接受拆封不退的人",
+      "pros": [
+        "低频噪音压制强，自适应消噪底噪控制好于前代",
+        "鲨鱼鳍耳托稳固，久戴不压耳，跑步不易掉"
+      ],
+      "cons": [
+        "少数个体有电流声、底噪或掉电快，品控有波动",
+        "国行拆封后不支持 7 天无理由，中奖退换成本高"
+      ],
+      "specs": [
+        {
+          "label": "形态",
+          "value": "入耳式，单只 7.3g"
+        },
+        {
+          "label": "降噪",
+          "value": "自适应 + ActiveSense"
+        },
+        {
+          "label": "续航",
+          "value": "单次 6 小时，含盒 18 小时"
+        },
+        {
+          "label": "连接",
+          "value": "蓝牙 5.3 / aptX Adaptive"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bose 中国",
+          "url": "https://www.bose.cn/content/dam/Bose_DAM/Web/consumer_electronics/global/pressroom/2025/bose_quietcomfort_ultra_earbuds_2nd_gen/Bose_QuietComfort_Ultra_Earbuds_2nd_Gen_Press_Release_cnCN_FINAL.pdf"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "beyerdynamic-amiron300",
+      "name": "拜雅 AMIRON 300",
+      "brand": "拜雅",
+      "price": 1499,
+      "priceNote": "京东旗舰店现价（首发 2,299）",
+      "released": "2024-10",
+      "scores": {
+        "sound": 92,
+        "anc": 78,
+        "comfort": 90,
+        "battery": 88,
+        "call": 74,
+        "portability": 94,
+        "connection": 86
+      },
+      "features": [
+        "anc",
+        "transparency",
+        "multipoint",
+        "waterproof"
+      ],
+      "fitFor": "在意佩戴舒适和声音解析，降噪够用就行",
+      "notFor": "要最强降噪、或常在嘈杂环境通话的人",
+      "pros": [
+        "单只 4.4g 配五副耳塞，长时间佩戴舒适度口碑好",
+        "10mm 单元加 LDAC，解析和声场在同价位评价较高"
+      ],
+      "cons": [
+        "降噪不是第一梯队，深度明显弱于索尼和 Bose",
+        "开降噪后的续航官方未公布，iPhone 用户用不上 LDAC"
+      ],
+      "specs": [
+        {
+          "label": "形态",
+          "value": "入耳式，单只 4.4g"
+        },
+        {
+          "label": "降噪",
+          "value": "自适应，1-5 级可调"
+        },
+        {
+          "label": "续航",
+          "value": "单次 10 小时，含盒 38 小时（关降噪）"
+        },
+        {
+          "label": "连接",
+          "value": "蓝牙 5.3 / LDAC"
+        }
+      ],
+      "sources": [
+        {
+          "label": "太平洋电脑网",
+          "url": "https://g.pconline.com.cn/ai/article/761236.html"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
+    },
+    {
+      "id": "redmi-buds-6-pro",
+      "name": "Redmi Buds 6 Pro",
+      "brand": "小米",
+      "price": 368,
+      "priceNote": "渠道 293-368（官方 399）",
+      "released": "2024-11",
+      "scores": {
+        "sound": 76,
+        "anc": 82,
+        "comfort": 78,
+        "battery": 84,
+        "call": 70,
+        "portability": 92,
+        "connection": 80
+      },
+      "features": [
+        "anc",
+        "transparency",
+        "multipoint",
+        "waterproof"
+      ],
+      "fitFor": "预算四百以内，想要降噪和双设备的安卓用户",
+      "notFor": "对音质和通话质量有要求的人",
+      "pros": [
+        "55dB 降噪加同轴三单元，三百元档硬件给得足",
+        "单只 5.2g，支持双设备连接、空间音频和低延迟模式"
+      ],
+      "cons": [
+        "续航评价两极，重度使用者觉得不够用",
+        "安静环境切换降噪和通透时右耳偶有持续风噪"
+      ],
+      "specs": [
+        {
+          "label": "形态",
+          "value": "入耳式，单只 5.2g"
+        },
+        {
+          "label": "降噪",
+          "value": "最高 55dB，20 级可调"
+        },
+        {
+          "label": "续航",
+          "value": "含盒约 36 小时"
+        },
+        {
+          "label": "连接",
+          "value": "蓝牙 5.3 / LHDC 5.0"
+        }
+      ],
+      "sources": [
+        {
+          "label": "小米官方规格",
+          "url": "https://www.mi.com/kh-en/product/redmi-buds-6-pro/specs"
+        }
+      ],
+      "confidence": "medium",
+      "priceCheckedAt": "2026-12"
     }
   ]
 }
