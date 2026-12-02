@@ -46,11 +46,11 @@
 <summary>查看问答和推荐结果</summary>
 
 <p align="center">
-  <img src="docs/screenshots/quiz.png" width="320" alt="手机端问答界面，可输入预算上限或选择快捷金额">
+  <img src="docs/screenshots/quiz.png" width="320" alt="手机选购的预算步骤，可输入金额或选择快捷档位">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/result.png" width="880" alt="推荐结果界面，显示首选、参考价和选购取舍">
+  <img src="docs/screenshots/result.png" width="880" alt="小屏手机推荐结果，展示 vivo X300 的参考价、推荐理由和选购取舍">
 </p>
 
 </details>
