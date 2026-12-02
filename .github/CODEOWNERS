@@ -1,0 +1,18 @@
+# 代码归属
+#
+# 注意：CODEOWNERS 的作用是「PR 自动请求 review」和「标记谁负责这块」，
+# 它不会自动 assign issue。issue 的自动指派在 data-freshness.yml 里用 --assignee 实现。
+#
+# 若要让这里的归属真正拦得住合并，需要在仓库设置里开启分支保护，
+# 并勾选 Require review from Code Owners。
+
+# 兜底：任何改动都先找维护者
+*                       @Crease521
+
+# 数据文件直接决定推荐结果，改错会误导用户
+/data/                  @Crease521
+
+# 签名、发布与自动化流程，误改的代价最大（密钥、版本号、上架包）
+/.github/workflows/     @Crease521
+/android/app/build.gradle @Crease521
+/docs/RELEASE.md        @Crease521

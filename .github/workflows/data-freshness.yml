@@ -44,15 +44,20 @@ jobs:
         if: steps.report.outputs.count != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ASSIGNEE: ${{ github.repository_owner }}
         run: |
           TITLE="数据核价提醒：${{ steps.report.outputs.count }} 款机型待核对"
           EXISTING=$(gh issue list --state open --search '数据核价提醒 in:title' \
             --json number --jq '.[0].number // empty')
           if [ -n "$EXISTING" ]; then
-            gh issue edit "$EXISTING" --title "$TITLE" --body-file freshness-report.md
+            # 老 Issue 可能没人认领，更新时一并补上指派
+            gh issue edit "$EXISTING" --title "$TITLE" --body-file freshness-report.md \
+              --add-assignee "$ASSIGNEE"
             echo "已更新 Issue #$EXISTING"
           else
-            gh issue create --title "$TITLE" --body-file freshness-report.md
+            # --assignee 才是 issue 的自动指派，CODEOWNERS 管不到 issue
+            gh issue create --title "$TITLE" --body-file freshness-report.md \
+              --assignee "$ASSIGNEE"
           fi
 
       # 全部新鲜时把上一轮的提醒关掉，免得 Issue 列表里挂着已经解决的问题
