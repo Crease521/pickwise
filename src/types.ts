@@ -135,6 +135,9 @@ export interface Category {
 }
 
 /** 用户在问答页的作答 */
+/** 购买方式：只看全新 / 都看（二手更便宜时按二手算）/ 只看二手 */
+export type PurchaseMode = 'new' | 'any' | 'used';
+
 export interface Answers {
   budget: number;
   /** 使用场景，1-2 个 */
@@ -143,6 +146,7 @@ export interface Answers {
   features: string[];
   /** 品牌偏好；空数组表示不限品牌 */
   brands: string[];
+  purchaseMode?: PurchaseMode;
 }
 
 export interface Contribution {

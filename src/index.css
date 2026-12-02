@@ -285,6 +285,11 @@ input[type='range'] {
   border-color: var(--border-strong);
 }
 
+.chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .chip[aria-pressed='true'] {
   background: var(--accent-tint);
   border-color: var(--accent);

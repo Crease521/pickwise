@@ -1,6 +1,7 @@
 import type {
   Answers,
   BrandFallback,
+  PurchaseMode,
   Category,
   Contribution,
   Model,
@@ -8,7 +9,7 @@ import type {
   RecommendResult,
   Recommendation,
 } from '../types';
-import { effectivePrice } from './effective-price.ts';
+import { priceBasis } from './effective-price.ts';
 
 /** 预算弹性：实际到手价常低于官方标价，允许超出预算 12% 仍参与推荐 */
 export const BUDGET_TOLERANCE = 0.12;
@@ -77,13 +78,16 @@ function contributionsOf(
 const baseOf = (list: Contribution[]) => list.reduce((sum, c) => sum + c.points, 0);
 
 /** 把一批候选项按"分/元"的比值排成 0-1 的百分位，用来判断性价比 */
-function valuePercentiles(scored: { model: Model; base: number }[]): Map<string, number> {
+function valuePercentiles(
+  scored: { model: Model; base: number }[],
+  mode: PurchaseMode,
+): Map<string, number> {
   const map = new Map<string, number>();
   if (scored.length < 3) return map;
   const ratios = scored
     .map((s) => {
       // 每元买到多少分，按实际到手价算 —— 用标价会让国补机型显得不划算
-      const spend = effectivePrice(s.model);
+      const spend = priceBasis(s.model, mode).value;
       return { id: s.model.id, ratio: spend > 0 ? s.base / spend : 0 };
     })
     .sort((a, b) => a.ratio - b.ratio);
@@ -134,7 +138,12 @@ export function recommend(category: Category, answers: Answers): RecommendResult
   const blocked: { model: Model; reason: string }[] = [];
   const eligible: Model[] = [];
   for (const model of category.models) {
-    const spend = effectivePrice(model);
+    // 只看二手时，没有二手数据的机型无法参与——不能拿新机价冒充
+    if (answers.purchaseMode === 'used' && !model.usedPrice) {
+      blocked.push({ model, reason: '暂无二手报价' });
+      continue;
+    }
+    const spend = priceBasis(model, answers.purchaseMode).value;
     if (spend > budgetCap) {
       blocked.push({ model, reason: `超出预算 ¥${Math.round(spend - answers.budget)}` });
       continue;
@@ -165,7 +174,7 @@ export function recommend(category: Category, answers: Answers): RecommendResult
     qualified.push({ model, base: baseOf(contributions), contributions });
   }
 
-  const percentiles = valuePercentiles(qualified);
+  const percentiles = valuePercentiles(qualified, answers.purchaseMode ?? 'new');
 
   const scored: Recommendation[] = qualified.map(({ model, base, contributions }) => {
     const adjustments: { label: string; delta: number }[] = [];
@@ -213,7 +222,9 @@ export function recommend(category: Category, answers: Answers): RecommendResult
    * 这样即便别家分数更高，也不会把用户已经选定的品牌挤下去。
    */
   const byMatch = (a: { match: number; model: Model }, b: { match: number; model: Model }) =>
-    b.match - a.match || effectivePrice(a.model) - effectivePrice(b.model);
+    b.match - a.match ||
+    priceBasis(a.model, answers.purchaseMode).value -
+      priceBasis(b.model, answers.purchaseMode).value;
   const wantedBrands = answers.brands;
   const preferred = scored.filter((r) => wantedBrands.includes(r.model.brand)).sort(byMatch);
   const others = scored.filter((r) => !wantedBrands.includes(r.model.brand)).sort(byMatch);
@@ -238,14 +249,19 @@ export function recommend(category: Category, answers: Answers): RecommendResult
   if (wantedBrands.length > 0 && preferred.length === 0) {
     const cheap = category.models
       .filter((m) => wantedBrands.includes(m.brand))
-      .sort((a, b) => effectivePrice(a) - effectivePrice(b));
+      .sort(
+        (a, b) =>
+          priceBasis(a, answers.purchaseMode).value - priceBasis(b, answers.purchaseMode).value,
+      );
     brandFallback = {
       requested: wantedBrands,
       cheapest: cheap[0]
         ? {
             name: cheap[0].name,
-            price: effectivePrice(cheap[0]),
-            gap: Math.round(effectivePrice(cheap[0]) - answers.budget),
+            price: priceBasis(cheap[0], answers.purchaseMode).value,
+            gap: Math.round(
+              priceBasis(cheap[0], answers.purchaseMode).value - answers.budget,
+            ),
           }
         : undefined,
     };

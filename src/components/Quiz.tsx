@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
-import type { Answers, Category } from '../types';
-import { brandsOf } from '../data';
+import type { Answers, Category, PurchaseMode } from '../types';
+import { brandsOf, hasUsedData } from '../data';
 
 interface Props {
   category: Category;
@@ -20,6 +20,10 @@ export function Quiz({ category, onSubmit, onBack, initial }: Props) {
   const [profiles, setProfiles] = useState<string[]>(initial?.profiles ?? []);
   const [features, setFeatures] = useState<string[]>(initial?.features ?? []);
   const [brands, setBrands] = useState<string[]>(initial?.brands ?? []);
+  const usedAvailable = useMemo(() => hasUsedData(category), [category]);
+  const [purchaseMode, setPurchaseMode] = useState<PurchaseMode>(
+    initial?.purchaseMode === 'used' && !usedAvailable ? 'any' : (initial?.purchaseMode ?? 'any'),
+  );
 
   const brandList = useMemo(() => brandsOf(category), [category]);
 
@@ -44,7 +48,7 @@ export function Quiz({ category, onSubmit, onBack, initial }: Props) {
   const isLast = step === 2;
 
   const submit = () => {
-    onSubmit({ budget, profiles, features, brands });
+    onSubmit({ budget, profiles, features, brands, purchaseMode });
   };
 
   return (
@@ -154,6 +158,37 @@ export function Quiz({ category, onSubmit, onBack, initial }: Props) {
                   >
                     {feature.label}
                     {feature.hint && <span className="hint">{feature.hint}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="field-block">
+            <h3>购买方式</h3>
+            <p className="sub">
+              {usedAvailable
+                ? '二手同款通常便宜三到五成，新品有保修。选「都看」时，二手更便宜就按二手价算。'
+                : '这个品类暂未收录二手报价，只能按全新推荐。'}
+            </p>
+            <div className="chips">
+              {(
+                [
+                  ['any', '都看'],
+                  ['new', '只要全新'],
+                  ['used', '只看二手'],
+                ] as [PurchaseMode, string][]
+              ).map(([id, label]) => {
+                const disabled = id === 'used' && !usedAvailable;
+                return (
+                  <button
+                    key={id}
+                    className="chip"
+                    aria-pressed={purchaseMode === id}
+                    disabled={disabled}
+                    onClick={() => setPurchaseMode(id)}
+                  >
+                    {label}
                   </button>
                 );
               })}

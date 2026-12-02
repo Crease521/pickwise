@@ -3,7 +3,7 @@ import type { Answers, Category, Recommendation, RecommendResult } from '../type
 import { verdict } from '../engine/recommend';
 import { freshness } from '../data';
 import { usedPriceHint } from '../engine/used-price';
-import { hasStreetPrice } from '../engine/effective-price';
+import { hasStreetPrice, priceBasis } from '../engine/effective-price';
 import { explainWhyNot } from '../engine/why-not';
 import { CompareTable } from './CompareTable';
 
@@ -88,7 +88,9 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
 
       {result.picked.length === 0 ? (
         <div className="empty">
-          没有机型同时满足预算和硬性要求。试着提高预算、或去掉一个硬性条件再看。
+          {answers.purchaseMode === 'used'
+            ? '这个品类没有可用的二手报价，试试「都看」或「只要全新」。'
+            : '没有机型同时满足预算和硬性要求。试着提高预算、或去掉一个硬性条件再看。'}
         </div>
       ) : (
         <div className="cards">
@@ -182,6 +184,8 @@ function ModelCard({
 }: CardProps) {
   const { model } = item;
   const whyNot = top && rank > 0 ? explainWhyNot(top, item) : null;
+  // 这张卡片是按二手价算的吗？是的话价格行要换口径，否则"¥1,700"会被当成全新价
+  const price = priceBasis(model, answers.purchaseMode ?? 'any');
   const wanted = answers.features;
 
   return (
@@ -192,9 +196,12 @@ function ModelCard({
           <h3 className="model-name">{model.name}</h3>
           <div className="price-line">
             <span>
-              <b>¥{(model.streetPrice?.typical ?? model.price).toLocaleString()}</b>
+              <b>¥{price.value.toLocaleString()}</b>
             </span>
-            <span> · {model.priceNote}</span>
+            <span>
+              {' '}
+              · {price.basis === 'used' ? `按二手价计算（${model.usedPrice?.grade}）` : model.priceNote}
+            </span>
             {hasStreetPrice(model) && (
               <span className="was-price">标价 ¥{model.price.toLocaleString()}</span>
             )}

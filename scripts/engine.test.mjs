@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { recommend, normalizeWeights } from '../src/engine/recommend.ts';
 import { freshness } from '../src/engine/freshness.ts';
 import { usedPriceHint } from '../src/engine/used-price.ts';
-import { effectivePrice } from '../src/engine/effective-price.ts';
+import { effectivePrice, priceBasis } from '../src/engine/effective-price.ts';
 import { explainWhyNot } from '../src/engine/why-not.ts';
 
 const load = (name) =>
@@ -211,6 +211,44 @@ test('场景隐含要求会过滤候选，且不会给出空结果', () => {
   const poor = recommend(cat, { ...answers, budget: 5500 });
   assert.equal(poor.profileRequirement.applied, false);
   assert.deepEqual(poor.picked.map((p) => p.model.id), ['light']);
+});
+
+test('二手能参与排序：都看时按更便宜的那方式计价', () => {
+  const cat = {
+    id: 't', name: '测试', fallbackProfile: 'p', dataVersion: '2026-12',
+    axes: [{ id: 'performance', label: '性能' }],
+    profiles: [{ id: 'p', label: '场景', weights: { performance: 1 } }],
+    features: [],
+    budget: { min: 0, max: 99999, step: 100, default: 5000, presets: [] },
+    models: [
+      // 全新 3,000 / 二手 1,500
+      { id: 'old', name: '老旗舰', brand: 'A', price: 3000, priceNote: '', released: '2024',
+        scores: { performance: 90 }, features: [], fitFor: '', notFor: '', pros: [], cons: [], specs: [],
+        usedPrice: { low: 1400, high: 1500, grade: '95新', checkedAt: '2026-12' } },
+      // 全新 2,200，无二手数据
+      { id: 'newish', name: '新中端', brand: 'B', price: 2200, priceNote: '', released: '2026',
+        scores: { performance: 80 }, features: [], fitFor: '', notFor: '', pros: [], cons: [], specs: [] },
+    ],
+  };
+  const base = { budget: 2000, profiles: ['p'], features: [], brands: [] };
+
+  // 只要全新：老旗舰 3,000 超预算，只有新中端
+  const onlyNew = recommend(cat, { ...base, purchaseMode: 'new' });
+  assert.deepEqual(onlyNew.picked.map((x) => x.model.id), ['newish']);
+
+  // 都看：老旗舰按二手 1,500 算，进预算且分更高
+  const any = recommend(cat, { ...base, purchaseMode: 'any' });
+  assert.deepEqual(any.picked.map((x) => x.model.id), ['old', 'newish']);
+
+  // 只看二手：没有二手数据的机型不参与
+  const onlyUsed = recommend(cat, { ...base, purchaseMode: 'used' });
+  assert.deepEqual(onlyUsed.picked.map((x) => x.model.id), ['old']);
+  assert.ok(onlyUsed.nearMiss.some((n) => n.model.id === 'newish'), '无二手报价的进差一点');
+
+  // 计价口径
+  assert.deepEqual(priceBasis(cat.models[0], 'any'), { value: 1500, basis: 'used' });
+  assert.deepEqual(priceBasis(cat.models[0], 'new'), { value: 3000, basis: 'new' });
+  assert.deepEqual(priceBasis(cat.models[1], 'any'), { value: 2200, basis: 'new' });
 });
 
 test('勾了品牌，该品牌必须排在前面', () => {
