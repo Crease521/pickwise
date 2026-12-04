@@ -10,15 +10,34 @@ import { ResultView } from './components/ResultView';
 
 const pages = ['pick', ...QUIZ_STEPS, 'result'] as const;
 type Page = (typeof pages)[number];
+const photoDemoAnswers: Answers = {
+  budget: 4000,
+  allowOverBudget: false,
+  profiles: ['photo'],
+  features: [],
+  brands: [],
+  purchaseMode: 'any',
+};
 
 export default function App() {
   const [page, setPage] = useState<Page>('pick');
+  const [demoActive, setDemoActive] = useState(() =>
+    !Capacitor.isNativePlatform() && new URLSearchParams(window.location.search).get('demo') === 'photo-phone',
+  );
   const [catalog, setCatalog] = useState<CatalogState>({ status: 'loading' });
   const [catalogAttempt, setCatalogAttempt] = useState(0);
   const [category, setCategory] = useState<Category | null>(null);
   const [draft, setDraft] = useState<Answers>({ budget: 0, profiles: [], features: [], brands: [] });
   const [submitted, setSubmitted] = useState<{ answers: Answers; result: RecommendResult } | null>(null);
   const [session] = useState(() => `${Date.now()}-${Math.random()}`);
+  const demoCategory = demoActive && catalog.status === 'ready'
+    ? catalog.categories.find((item) => item.id === 'phones' && item.profiles.some(({ id }) => id === 'photo'))
+    : undefined;
+  const visiblePage = demoCategory ? 'result' : page;
+  const resultCategory = demoCategory ?? category;
+  const visibleSubmission = demoCategory
+    ? { answers: photoDemoAnswers, result: recommend(demoCategory, photoDemoAnswers) }
+    : submitted;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -65,8 +84,8 @@ export default function App() {
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
-    if (page !== 'pick') document.getElementById('screen-heading')?.focus({ preventScroll: true });
-  }, [page]);
+    if (visiblePage !== 'pick') document.getElementById('screen-heading')?.focus({ preventScroll: true });
+  }, [visiblePage]);
 
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
@@ -99,14 +118,22 @@ export default function App() {
   };
 
   const goBack = () => window.history.back();
+  const leaveDemo = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('demo');
+    window.history.replaceState(window.history.state, '', url);
+    setDemoActive(false);
+  };
   const goHome = () => {
+    if (demoActive) leaveDemo();
     const offset = pages.indexOf(page);
     if (offset > 0) window.history.go(-offset);
   };
 
-  const startCategory = (picked: Category) => {
+  const startCategory = (picked: Category, initialAnswers?: Answers) => {
+    if (demoActive) leaveDemo();
     setCategory(picked);
-    setDraft({
+    setDraft(initialAnswers ?? {
       budget: picked.budget.default,
       allowOverBudget: false,
       profiles: [],
@@ -132,7 +159,7 @@ export default function App() {
           <span className="brand-mark" aria-hidden="true" />
           <span className="brand-name"><strong>挑明白</strong><small>PICKWISE</small></span>
         </button>
-        {page === 'pick' ? (
+        {visiblePage === 'pick' ? (
           <span className="topbar-note">数码选购指南</span>
         ) : (
           <button className="ghost-btn" onClick={goHome}>
@@ -142,7 +169,7 @@ export default function App() {
       </header>
 
       <main>
-        {page === 'pick' && <CategoryPicker catalog={catalog} onPick={startCategory} onRetry={retryCatalog} />}
+        {visiblePage === 'pick' && <CategoryPicker catalog={catalog} onPick={startCategory} onRetry={retryCatalog} />}
 
         {page !== 'pick' && page !== 'result' && category && (
           <Quiz
@@ -156,12 +183,13 @@ export default function App() {
           />
         )}
 
-        {page === 'result' && category && submitted && (
+        {visiblePage === 'result' && resultCategory && visibleSubmission && (
           <ResultView
-            category={category}
-            answers={submitted.answers}
-            result={submitted.result}
-            onAdjust={goBack}
+            category={resultCategory}
+            answers={visibleSubmission.answers}
+            result={visibleSubmission.result}
+            demo={Boolean(demoCategory)}
+            onAdjust={demoCategory ? () => startCategory(demoCategory, photoDemoAnswers) : goBack}
             onRestart={goHome}
           />
         )}

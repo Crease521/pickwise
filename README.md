@@ -22,6 +22,7 @@
 
 <p align="center">
   <a href="https://crease521.github.io/pickwise/"><strong>在线试用</strong></a> ·
+  <a href="https://crease521.github.io/pickwise/?demo=photo-phone">选购示例</a> ·
   <a href="https://github.com/Crease521/pickwise/releases/latest"><strong>下载最新版</strong></a> ·
   <a href="#界面预览">界面预览</a> ·
   <a href="#功能与推荐逻辑">功能</a> ·

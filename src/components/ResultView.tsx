@@ -12,6 +12,7 @@ interface Props {
   category: Category;
   answers: Answers;
   result: RecommendResult;
+  demo?: boolean;
   onAdjust: () => void;
   onRestart: () => void;
 }
@@ -24,7 +25,7 @@ function labelOf(category: Category, id: string) {
   return category.features.find((feature) => feature.id === id)?.label ?? id;
 }
 
-export function ResultView({ category, answers, result, onAdjust, onRestart }: Props) {
+export function ResultView({ category, answers, result, demo, onAdjust, onRestart }: Props) {
   const [openDetail, setOpenDetail] = useState<string | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [showCompare, setShowCompare] = useState(false);
@@ -59,6 +60,7 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
           {result.picked.length ? `${category.name}选购建议` : verdict(result)}
         </h1>
         <p className="result-meta">
+          {demo && '预设示例 · '}
           共检查 {category.models.length} 款机型，推荐 {result.picked.length} 款
           {result.screenedOut > 0 && `，${result.screenedOut} 款因条件不符被排除`}
           {sortOrder === 'recommended' && answers.brands.length > 0 && !result.brandFallback && '，优先展示偏好品牌'}。
