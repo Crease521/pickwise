@@ -17,8 +17,8 @@ export function CategoryPicker({ catalog, onPick, onRetry }: Props) {
     <>
       <section className="hero">
         <div className="hero-copy">
-          <h1>数码怎么选？<br /><em>按你的需求来。</em></h1>
-          <p>告诉我预算和用途。三步筛出适合你的机型，把为什么推荐、哪里要取舍说清楚。</p>
+          <h1>选数码，<br /><em>先看需求。</em></h1>
+          <p>选预算和用途，三步找到合适的机型。</p>
           <button
             className="btn btn-primary hero-button"
             onClick={() => {
@@ -30,7 +30,7 @@ export function CategoryPicker({ catalog, onPick, onRetry }: Props) {
           </button>
         </div>
         <div className="hero-media">
-          <img src="./images/pickwise-devices.webp" alt="" width={1536} height={1024} />
+          <img src="./images/pickwise-studio.webp" alt="" width={1200} height={800} fetchPriority="high" />
         </div>
       </section>
 
@@ -49,7 +49,6 @@ export function CategoryPicker({ catalog, onPick, onRetry }: Props) {
                     {category.models.length} 款精选
                     {fresh.stale > 0 ? ` · ${fresh.stale} 款待核价` : ''}
                   </span>
-                  <span className="card-arrow" aria-hidden="true">↗</span>
                 </button>
               );
             })}
