@@ -151,6 +151,21 @@ img { display: block; max-width: 100%; }
 .category-section h2 { margin-bottom: 14px; font-size: clamp(21px, 3vw, 27px); letter-spacing: -.045em; scroll-margin-top: 18px; }
 .cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 
+.catalog-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  min-height: 88px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.catalog-status p { color: var(--muted); }
+
 .cat-card {
   display: grid;
   position: relative;

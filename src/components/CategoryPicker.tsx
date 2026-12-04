@@ -1,14 +1,16 @@
 import { useRef } from 'react';
 import type { Category } from '../types';
 import { freshness } from '../data';
+import type { CatalogState } from '../data/catalog';
 import { CategoryIcon } from './CategoryIcon';
 
 interface Props {
-  categories: Category[];
+  catalog: CatalogState;
   onPick: (category: Category) => void;
+  onRetry: () => void;
 }
 
-export function CategoryPicker({ categories, onPick }: Props) {
+export function CategoryPicker({ catalog, onPick, onRetry }: Props) {
   const categoryHeading = useRef<HTMLHeadingElement>(null);
 
   return (
@@ -34,27 +36,51 @@ export function CategoryPicker({ categories, onPick }: Props) {
 
       <section className="category-section" aria-labelledby="category-heading">
         <h2 id="category-heading" ref={categoryHeading} tabIndex={-1}>你想买什么？</h2>
-        <div className="cat-grid">
-          {categories.map((category) => {
-            const fresh = freshness(category);
-            return (
-              <button key={category.id} className="cat-card" onClick={() => onPick(category)}>
-                <CategoryIcon category={category} />
-                <span className="name">{category.name}</span>
-                <span className="tagline">{category.tagline}</span>
-                <span className="count">
-                  {category.models.length} 款精选
-                  {fresh.stale > 0 ? ` · ${fresh.stale} 款待核价` : ''}
-                </span>
-                <span className="card-arrow" aria-hidden="true">↗</span>
+        {catalog.status === 'ready' ? (
+          <div className="cat-grid">
+            {catalog.categories.map((category) => {
+              const fresh = freshness(category);
+              return (
+                <button key={category.id} className="cat-card" onClick={() => onPick(category)}>
+                  <CategoryIcon category={category} />
+                  <span className="name">{category.name}</span>
+                  <span className="tagline">{category.tagline}</span>
+                  <span className="count">
+                    {category.models.length} 款精选
+                    {fresh.stale > 0 ? ` · ${fresh.stale} 款待核价` : ''}
+                  </span>
+                  <span className="card-arrow" aria-hidden="true">↗</span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="catalog-status">
+            <div role="status">
+              {catalog.status === 'loading' ? <p>正在加载在线机型库…</p> : (
+                <>
+                  <strong>暂时无法加载机型库</strong>
+                  <p>请检查网络连接，然后重试。</p>
+                </>
+              )}
+            </div>
+            {catalog.status === 'error' && (
+              <button
+                className="btn btn-secondary"
+                onClick={() => {
+                  categoryHeading.current?.focus();
+                  onRetry();
+                }}
+              >
+                重试
               </button>
-            );
-          })}
-        </div>
+            )}
+          </div>
+        )}
       </section>
 
       <footer className="home-note">
-        <p>社区维护 · 本地计算 · 无广告</p>
+        <p>机型库在线更新 · 本地计算 · 无广告</p>
         <a href="./privacy.html">隐私政策</a>
       </footer>
     </>
