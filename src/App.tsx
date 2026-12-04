@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 import type { Answers, Category, RecommendResult } from './types';
-import { categories } from './data';
+import { fetchCatalog, type CatalogState } from './data/catalog';
 import { recommend } from './engine/recommend';
 import { CategoryPicker } from './components/CategoryPicker';
 import { Quiz, QUIZ_STEPS } from './components/Quiz';
@@ -13,10 +13,38 @@ type Page = (typeof pages)[number];
 
 export default function App() {
   const [page, setPage] = useState<Page>('pick');
+  const [catalog, setCatalog] = useState<CatalogState>({ status: 'loading' });
+  const [catalogAttempt, setCatalogAttempt] = useState(0);
   const [category, setCategory] = useState<Category | null>(null);
   const [draft, setDraft] = useState<Answers>({ budget: 0, profiles: [], features: [], brands: [] });
   const [submitted, setSubmitted] = useState<{ answers: Answers; result: RecommendResult } | null>(null);
   const [session] = useState(() => `${Date.now()}-${Math.random()}`);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 12_000);
+    let disposed = false;
+
+    fetchCatalog(controller.signal)
+      .then((categories) => {
+        if (!disposed) setCatalog({ status: 'ready', categories });
+      })
+      .catch(() => {
+        if (!disposed) setCatalog({ status: 'error' });
+      })
+      .finally(() => window.clearTimeout(timeout));
+
+    return () => {
+      disposed = true;
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [catalogAttempt]);
+
+  const retryCatalog = () => {
+    setCatalog({ status: 'loading' });
+    setCatalogAttempt((attempt) => attempt + 1);
+  };
 
   // 历史记录只存步骤，作答留在内存里。刷新后，旧会话的步骤不能恢复。
   useEffect(() => {
@@ -114,7 +142,7 @@ export default function App() {
       </header>
 
       <main>
-        {page === 'pick' && <CategoryPicker categories={categories} onPick={startCategory} />}
+        {page === 'pick' && <CategoryPicker catalog={catalog} onPick={startCategory} onRetry={retryCatalog} />}
 
         {page !== 'pick' && page !== 'result' && category && (
           <Quiz

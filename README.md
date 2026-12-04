@@ -7,12 +7,12 @@
 <p align="center"><strong>不懂参数，也能挑到适合自己的电子产品。</strong></p>
 
 <p align="center">
-  一款开源的数码选购助手，支持手机、笔记本、耳机和平板。<br>
+  一款开源的在线数码选购助手，支持手机、笔记本、耳机和平板。<br>
   填写预算、用途和选购条件，最多推荐 5 款机型，并说明推荐理由和需要取舍的地方。
 </p>
 
 <p align="center">
-  <a href="https://github.com/Crease521/pickwise/releases/latest"><img src="https://img.shields.io/badge/release-v0.2.2-19735f?style=flat-square" alt="最新版本"></a>
+  <a href="https://github.com/Crease521/pickwise/releases/latest"><img src="https://img.shields.io/badge/release-v0.2.3-19735f?style=flat-square" alt="最新版本"></a>
   <a href="https://github.com/Crease521/pickwise/stargazers"><img src="https://img.shields.io/github/stars/Crease521/pickwise?style=flat-square&amp;logo=github&amp;color=19735f" alt="GitHub 星标"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-19735f?style=flat-square" alt="MIT 许可证"></a>
   <a href="https://crease521.github.io/pickwise/"><img src="https://img.shields.io/badge/platform-Web%20%7C%20Android-19735f?style=flat-square" alt="支持 Web 和 Android"></a>
@@ -70,7 +70,7 @@
 
 ## 功能与推荐逻辑
 
-推荐分三步，全部在浏览器本地执行（不联网、不上传任何作答）：
+网页和 Android 应用共用同一份在线机型库。打开网页或启动应用时会联网加载目录。选购作答留在设备上，推荐分三步在设备上计算。
 
 ```
 ① 硬筛  超过预算上限或缺少硬性要求的机型会被排除。主动开启预算弹性后，上限增加 12%。
@@ -129,7 +129,7 @@ cd android && ./gradlew bundleRelease     # 签名 AAB（上架）
 
 **只加一个 JSON 文件，不改任何前端代码。** 前端不认识「手机」或「耳机」，只认识评分轴、场景、硬性要求、机型。
 
-在 `data/categories/` 下新建 `your-category.json`，然后在 `src/data/index.ts` 里加一行 import，首页就会多一张卡片。
+在 `data/categories/` 下新建 `your-category.json`。通过数据校验并部署后，新品类会随在线目录出现在两端首页。
 
 ```jsonc
 {
@@ -185,6 +185,8 @@ docs/                数据手册、更新记录与截图
 
 哪些机型被换掉、价格怎么变的，都记在 [数据更新记录](docs/DATA_HISTORY.md) 里。
 
+[在线目录](https://crease521.github.io/pickwise/catalog/v1.json) 随 GitHub Pages 自动部署。维护者发布机型、评分或核价更新后，已安装的 Android 用户重新启动应用即可获取更新。清单价格是按核对月份记录的参考价。
+
 ---
 
 ## 路线图
@@ -194,7 +196,7 @@ docs/                数据手册、更新记录与截图
 - [x] 横向对比、差一点入选
 - [x] Web + 安卓共用一套代码
 - [ ] 条件生成分享链接（`?c=phones&b=4000&p=photo`），方便发给朋友
-- [ ] PWA 离线可用
+- [x] Web 和 Android 共用在线机型库
 - [ ] 机型版本追踪（同型号不同内存版本的价差）
 - [ ] 评分众包校准：同一机型多人打分，显示分歧度
 - [ ] 更多品类：相机、显示器、路由器、电动牙刷

@@ -44,8 +44,7 @@ jobs:
 
       - run: npm ci
       - run: npm run validate
-      - run: npm run build
-      - run: npx cap sync android
+      - run: npm run android:sync
 
       # 密钥库以 base64 存在 Secrets 里，构建时还原到 android/ 下，用完随 runner 一起销毁。
       # keystore.properties 与 *.jks 都在 .gitignore 里，不会进仓库。
