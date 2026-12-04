@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Crease521/pickwise/releases/latest"><img src="https://img.shields.io/badge/release-v0.2.3-19735f?style=flat-square" alt="最新版本"></a>
+  <a href="https://github.com/Crease521/pickwise/releases/latest"><img src="https://img.shields.io/badge/release-v0.2.4-19735f?style=flat-square" alt="最新版本"></a>
   <a href="https://github.com/Crease521/pickwise/stargazers"><img src="https://img.shields.io/github/stars/Crease521/pickwise?style=flat-square&amp;logo=github&amp;color=19735f" alt="GitHub 星标"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-19735f?style=flat-square" alt="MIT 许可证"></a>
   <a href="https://crease521.github.io/pickwise/"><img src="https://img.shields.io/badge/platform-Web%20%7C%20Android-19735f?style=flat-square" alt="支持 Web 和 Android"></a>
@@ -50,7 +50,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/result.png" width="880" alt="手机推荐结果，展示 iPhone 18 Pro Max 和 iPhone 18 Pro 的参考价、续航与携带取舍">
+  <img src="docs/screenshots/result.png" width="880" alt="手机推荐列表，逐行显示型号、参考价与匹配度，可展开详情或加入对比">
 </p>
 
 </details>
@@ -78,9 +78,9 @@
 ③ 修正  性价比分最多上下浮动 3 分。偏好品牌加 4 分，符合条件的偏好品牌优先显示。
 ```
 
-预算筛选、推荐卡和对比表采用同一参考价。全新价优先使用已核实的到手价，二手价取估价上限。选择「都看」时，每款机型按可用价格中较低的金额计算。
+预算筛选、推荐列表和对比表采用同一参考价。全新价优先使用已核实的到手价，二手价取估价上限。选择「都看」时，每款机型按可用价格中较低的金额计算。
 
-备选卡会标出主要得分差异和明显价差。可以选 2 至 3 款并排对比。
+推荐列表支持按推荐顺序、价格或匹配度排序。每款机型都能展开查看理由和评分，备选详情也会说明与首选的主要得分差异和明显价差。可以选 2 至 3 款并排对比。
 
 两个刻意的设计取舍：
 

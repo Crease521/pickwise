@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import type { Answers, Category, Recommendation, RecommendResult } from '../types';
 import { freshness } from '../data';
-import { hasStreetPrice, priceBasis, priceLabel } from '../engine/effective-price';
+import { hasStreetPrice, priceBasis, priceLabel, type PriceBasis } from '../engine/effective-price';
 import { budgetLimit, verdict } from '../engine/recommend';
 import { usedPriceHint } from '../engine/used-price';
 import { explainWhyNot } from '../engine/why-not';
 import { CompareTable } from './CompareTable';
+import { CategoryIcon } from './CategoryIcon';
 
 interface Props {
   category: Category;
@@ -17,6 +18,7 @@ interface Props {
 
 const pct = (weight: number) => Math.round(weight * 100);
 const MAX_COMPARE = 3;
+type SortOrder = 'recommended' | 'price' | 'match';
 
 function labelOf(category: Category, id: string) {
   return category.features.find((feature) => feature.id === id)?.label ?? id;
@@ -26,13 +28,17 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
   const [openDetail, setOpenDetail] = useState<string | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [showCompare, setShowCompare] = useState(false);
+  const [sortOrder, setSortOrder] = useState<SortOrder>('recommended');
 
   const fresh = freshness(category);
   const profileLabels = answers.profiles
     .map((id) => category.profiles.find((profile) => profile.id === id)?.label ?? id)
     .join('、');
-  const compareItems = result.picked.filter((item) => compareIds.includes(item.model.id));
   const mode = answers.purchaseMode;
+  const rows = result.picked.map((item, rank) => ({ item, rank, price: priceBasis(item.model, mode) }));
+  if (sortOrder === 'price') rows.sort((a, b) => a.price.value - b.price.value);
+  if (sortOrder === 'match') rows.sort((a, b) => b.item.match - a.item.match);
+  const compareItems = rows.filter(({ item }) => compareIds.includes(item.model.id)).map(({ item }) => item);
   const budget = `¥${answers.budget.toLocaleString()}`;
   const limit = budgetLimit(answers.budget, answers.allowOverBudget);
   const budgetPolicy = limit > answers.budget ? `可放宽至 ¥${limit.toLocaleString()}` : '严格上限';
@@ -54,8 +60,8 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
         </h1>
         <p className="result-meta">
           共检查 {category.models.length} 款机型，推荐 {result.picked.length} 款
-          {result.screenedOut > 0 && `，${result.screenedOut} 款因条件不符被排除`}。
-          {answers.brands.length > 0 && !result.brandFallback && '符合条件的偏好品牌已优先排列。'}
+          {result.screenedOut > 0 && `，${result.screenedOut} 款因条件不符被排除`}
+          {sortOrder === 'recommended' && answers.brands.length > 0 && !result.brandFallback && '，优先展示偏好品牌'}。
         </p>
       </header>
 
@@ -66,7 +72,7 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
         </div>
         <dl>
           <div><dt>预算</dt><dd><strong>{budget}</strong> · {budgetPolicy}</dd></div>
-          <div><dt>用途</dt><dd>{profileLabels}</dd></div>
+          {profileLabels && <div><dt>用途</dt><dd>{profileLabels}</dd></div>}
           <div><dt>购买方式</dt><dd>{modeLabel}</dd></div>
           {answers.features.length > 0 && (
             <div><dt>硬性要求</dt><dd>{answers.features.map((id) => labelOf(category, id)).join('、')}</dd></div>
@@ -110,23 +116,42 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
             <button className="btn btn-primary" onClick={onAdjust}>调整选购条件</button>
           </div>
         ) : (
-          <div className="cards">
-            {result.picked.map((item, index) => (
-              <ModelCard
-                key={item.model.id}
-                item={item}
-                rank={index}
-                category={category}
-                answers={answers}
-                detailOpen={openDetail === item.model.id}
-                onToggleDetail={() => setOpenDetail((current) => current === item.model.id ? null : item.model.id)}
-                compareSelected={compareIds.includes(item.model.id)}
-                compareDisabled={compareIds.length >= MAX_COMPARE && !compareIds.includes(item.model.id)}
-                onToggleCompare={() => toggleCompare(item.model.id)}
-                top={index > 0 ? result.picked[0] : null}
-              />
-            ))}
-          </div>
+          <section className="recommendations" aria-labelledby="recommendations-heading">
+            <div className="recommendations-head">
+              <h2 id="recommendations-heading">推荐机型</h2>
+              {rows.length > 1 && (
+                <select
+                  className="result-sort"
+                  aria-label="推荐排序"
+                  value={sortOrder}
+                  onChange={(event) => setSortOrder(event.target.value as SortOrder)}
+                >
+                  <option value="recommended">推荐顺序</option>
+                  <option value="price">价格从低到高</option>
+                  <option value="match">匹配度从高到低</option>
+                </select>
+              )}
+            </div>
+            <ol className="recommendation-list" role="list">
+              {rows.map(({ item, rank, price }) => (
+                <li key={item.model.id}>
+                  <ModelRow
+                    item={item}
+                    price={price}
+                    isTop={rank === 0}
+                    category={category}
+                    answers={answers}
+                    detailOpen={openDetail === item.model.id}
+                    onToggleDetail={() => setOpenDetail((current) => current === item.model.id ? null : item.model.id)}
+                    compareSelected={compareIds.includes(item.model.id)}
+                    compareDisabled={compareIds.length >= MAX_COMPARE && !compareIds.includes(item.model.id)}
+                    onToggleCompare={() => toggleCompare(item.model.id)}
+                    top={rank > 0 ? result.picked[0] : null}
+                  />
+                </li>
+              ))}
+            </ol>
+          </section>
         )}
 
         {result.nearMiss.length > 0 && (
@@ -170,9 +195,10 @@ export function ResultView({ category, answers, result, onAdjust, onRestart }: P
   );
 }
 
-interface CardProps {
+interface RowProps {
   item: Recommendation;
-  rank: number;
+  price: PriceBasis;
+  isTop: boolean;
   category: Category;
   answers: Answers;
   detailOpen: boolean;
@@ -183,25 +209,24 @@ interface CardProps {
   top: Recommendation | null;
 }
 
-function ModelCard({
-  item, rank, category, answers, detailOpen, onToggleDetail, compareSelected, compareDisabled, onToggleCompare, top,
-}: CardProps) {
+function ModelRow({
+  item, price, isTop, category, answers, detailOpen, onToggleDetail, compareSelected, compareDisabled, onToggleCompare, top,
+}: RowProps) {
   const { model } = item;
-  const isTop = rank === 0;
   const whyNot = top ? explainWhyNot(top, item, answers.purchaseMode) : null;
-  const price = priceBasis(model, answers.purchaseMode);
   const overBudget = price.value - answers.budget;
   const offer = price.basis === 'used' ? model.usedPrice : model.streetPrice;
   const checkedAt = offer?.checkedAt ?? model.priceCheckedAt;
   const priceNote = price.basis === 'used' ? model.usedPrice?.grade : model.streetPrice?.note ?? model.priceNote;
   const hint = usedPriceHint(model);
+  const detailsId = `model-detail-${model.id}`;
 
   const overview = (
     <>
       {hint && <p className={`used-hint ${hint.tone}`}>{hint.text}</p>}
       <div className="why">
         <section>
-          <h3>为什么适合你</h3>
+          <h4>为什么适合你</h4>
           <p>{model.fitFor}</p>
           <ul>
             {item.strengths.map((strength) => (
@@ -212,7 +237,7 @@ function ModelCard({
           </ul>
         </section>
         <section className="tradeoffs">
-          <h3>需要取舍的地方</h3>
+          <h4>需要取舍的地方</h4>
           <ul>{model.cons.map((con) => <li key={con}>{con}</li>)}</ul>
           {model.notFor && <p>不适合 {model.notFor}</p>}
         </section>
@@ -231,38 +256,31 @@ function ModelCard({
   );
 
   return (
-    <article className={`card${isTop ? ' top' : ''}`} aria-labelledby={`model-${model.id}`}>
-      <header className="card-head">
-        <div>
-          <p className="rank">{isTop ? '首选' : `备选 ${rank}`}</p>
-          <h2 className="model-name" id={`model-${model.id}`}>{model.name}</h2>
-          <div className="price-line">
-            <b>¥{price.value.toLocaleString()}</b>
-            <span>{priceLabel(model, price.basis)}</span>
-            {overBudget > 0 && <span className="over-budget">超预算 ¥{overBudget.toLocaleString()}</span>}
+    <article className="model-row" aria-labelledby={`model-${model.id}`}>
+      <div className="model-row-main">
+        <CategoryIcon category={category} />
+        <div className="model-main">
+          <div className="model-title">
+            <h3 className="model-name" id={`model-${model.id}`}>{model.name}</h3>
+            {isTop && <span className="model-first">首选</span>}
           </div>
-          <div className="price-meta">
-            {priceNote && <div>{priceNote}</div>}
-            {checkedAt && `${checkedAt} 核价 · `}{model.released} 上市
-            {price.basis === 'new' && hasStreetPrice(model) && ` · 标价 ¥${model.price.toLocaleString()}`}
-            {offer?.source && (
-              <>{' · '}<a href={offer.source} target="_blank" rel="noreferrer noopener">报价来源</a></>
-            )}
-          </div>
+          <p className="model-fit">{model.fitFor}</p>
         </div>
-        <div className="match">
-          <div className="num">{item.match}<small>%</small></div>
-          <div className="cap">匹配度</div>
-          <div className="match-bar" aria-hidden="true"><i style={{ width: `${item.match}%` }} /></div>
+        <div className="model-quote">
+          <strong className="model-price">¥{price.value.toLocaleString()}</strong>
+          <span className="model-price-label">{priceLabel(model, price.basis)}</span>
+          <span className="model-match">匹配度 <b>{item.match}%</b></span>
         </div>
-      </header>
-
-      <div className="card-body">
-        {isTop ? overview : <p className={whyNot ? 'why-not' : 'quick-fit'}>{whyNot?.text ?? model.fitFor}</p>}
-
-        <div className="card-controls">
-          <button className="linkless-btn" onClick={onToggleDetail} aria-expanded={detailOpen}>
-            {detailOpen ? '收起详情' : isTop ? '看评分明细' : '查看详情'} <span aria-hidden="true">{detailOpen ? '↑' : '↓'}</span>
+        {overBudget > 0 && <p className="over-budget">超预算 ¥{overBudget.toLocaleString()}</p>}
+        <div className="model-actions">
+          <button
+            className="linkless-btn"
+            onClick={onToggleDetail}
+            aria-expanded={detailOpen}
+            aria-controls={detailsId}
+            aria-label={`${detailOpen ? '收起详情' : '查看详情'} · ${model.name}`}
+          >
+            {detailOpen ? '收起详情' : '查看详情'} <span aria-hidden="true">{detailOpen ? '↑' : '↓'}</span>
           </button>
           <button
             className="compare-pick"
@@ -275,12 +293,23 @@ function ModelCard({
             {compareSelected ? '已加入对比' : '加入对比'}
           </button>
         </div>
+      </div>
 
+      <div id={detailsId} className="model-details" hidden={!detailOpen}>
         {detailOpen && (
-          <div className="card-expanded">
-            {!isTop && overview}
+          <>
+            <div className="price-meta">
+              {priceNote && <div>{priceNote}</div>}
+              {checkedAt && `${checkedAt} 核价 · `}{model.released} 上市
+              {price.basis === 'new' && hasStreetPrice(model) && ` · 标价 ¥${model.price.toLocaleString()}`}
+              {offer?.source && (
+                <>{' · '}<a href={offer.source} target="_blank" rel="noreferrer noopener">报价来源</a></>
+              )}
+            </div>
+            {whyNot && <p className="why-not">{whyNot.text}</p>}
+            {overview}
             <div className="detail">
-              <h3>各项评分与权重</h3>
+              <h4>各项评分与权重</h4>
               {item.contributions.map((contribution) => (
                 <div className="axis-row" key={contribution.axisId}>
                   <span>{contribution.label}</span>
@@ -300,7 +329,7 @@ function ModelCard({
                 </a>
               )}
             </div>
-          </div>
+          </>
         )}
       </div>
     </article>

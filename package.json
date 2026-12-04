@@ -1,7 +1,7 @@
 {
   "name": "pickwise",
   "private": true,
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "挑明白 PickWise - 用问答帮不懂数码的人挑到靠谱电子产品",
   "license": "MIT",
   "type": "module",
